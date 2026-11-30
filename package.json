@@ -12,7 +12,7 @@
   "dependencies": {
     "@bacons/apple-targets": "^5.0.0",
     "@expo/ui": "~57.0.21",
-    "@shopify/react-native-skia": "2.6.2",
+    "@shopify/react-native-skia": "2.14.0",
     "expo": "~57.0.26",
     "expo-asset": "~57.0.18",
     "expo-audio": "~57.0.5",
@@ -38,27 +38,27 @@
     "expo-system-ui": "~57.0.4",
     "expo-updates": "~57.0.24",
     "expo-web-browser": "~57.0.3",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-native": "0.86.3",
-    "react-native-gesture-handler": "~2.32.0",
-    "react-native-reanimated": "4.5.1",
-    "react-native-safe-area-context": "~5.7.0",
-    "react-native-screens": "~4.26.0",
-    "react-native-worklets": "0.10.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-native": "0.88.1",
+    "react-native-gesture-handler": "~2.33.0",
+    "react-native-reanimated": "4.8.0",
+    "react-native-safe-area-context": "~5.11.0",
+    "react-native-screens": "~4.30.0",
+    "react-native-worklets": "0.14.0",
     "zustand": "^5.0.15"
   },
   "devDependencies": {
-    "@alchemy.run/cloudflare": "2.0.0-beta.85",
-    "@effect/platform-node": "4.1.2",
+    "@alchemy.run/cloudflare": "2.0.0-beta.87",
+    "@effect/platform-node": "4.1.7",
     "@oxlint/plugins": "1.94.0",
     "@schnau/tsconfig": "^0.1.1",
     "@types/node": "^26.6.5",
-    "@types/react": "~19.2.2",
-    "alchemy": "2.0.0-beta.85",
-    "canvaskit-wasm": "0.41.0",
+    "@types/react": "~19.3.0",
+    "alchemy": "2.0.0-beta.87",
+    "canvaskit-wasm": "0.42.0",
     "eas-cli": "25.3.0",
-    "effect": "4.1.2",
+    "effect": "4.1.7",
     "fast-check": "^4.10.2",
     "tsrs": "7.1.0-beta.tsrs4",
     "vite-plus": "catalog:"
@@ -66,5 +66,5 @@
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "pnpm@12.9.0"
+  "packageManager": "pnpm@12.23.0"
 }
