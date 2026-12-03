@@ -27,13 +27,13 @@ import {
   withTiming,
 } from "react-native-reanimated";
 
-import { formatDuration, formatSignedDuration, type TargetLine, useOvertimeBalance } from "@/core";
-import { weekText } from "@/i18n/week";
+import { formatDuration, formatSignedDuration, type TargetLine, useOvertimeBalance } from "#/core";
+import { weekText } from "#/i18n/week";
 
-import { buzz, play } from "../feedback";
-import { useShowing } from "../showing";
-import { alpha, tabular, text, useTheme } from "../theme";
-import { Squishy } from "../ui";
+import { buzz, play } from "#/jelly/feedback";
+import { useShowing } from "#/jelly/showing";
+import { alpha, tabular, text, useTheme } from "#/jelly/theme";
+import { Squishy } from "#/jelly/ui";
 import { Confetti } from "./Confetti";
 
 const W = 96;

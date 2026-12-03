@@ -5,7 +5,7 @@
 
 import { Skia, type SkPath } from "@shopify/react-native-skia";
 
-import { around, closedSpline, hashSeed, random } from "../geometry";
+import { around, closedSpline, hashSeed, random } from "#/jelly/geometry";
 import type { Body } from "./traits";
 
 export const UNIT = 100;

@@ -4,11 +4,11 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { formatClock, type Hue } from "@/core";
-import { sheetsText } from "@/i18n/sheets";
+import { formatClock, type Hue } from "#/core";
+import { sheetsText } from "#/i18n/sheets";
 
-import { MaterialIcon, Pill, TimeDialog } from "../material";
-import { alpha, rounded, tabular, useTheme } from "../theme";
+import { MaterialIcon, Pill, TimeDialog } from "#/jelly/material";
+import { alpha, rounded, tabular, useTheme } from "#/jelly/theme";
 
 export function TimeWheel({
   value,

@@ -5,14 +5,14 @@ import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { formatClock, type Hue, MINUTE, type ResolvedContext } from "@/core";
-import { locale } from "@/i18n";
-import { sheetsText } from "@/i18n/sheets";
+import { formatClock, type Hue, MINUTE, type ResolvedContext } from "#/core";
+import { locale } from "#/i18n";
+import { sheetsText } from "#/i18n/sheets";
 
-import { Character } from "../Character";
-import { useFace, useLively } from "../Gummy";
-import { rounded, tabular, text, useTheme } from "../theme";
-import { CandySurface, Squishy } from "../ui";
+import { Character } from "#/jelly/Character";
+import { useFace, useLively } from "#/jelly/Gummy";
+import { rounded, tabular, text, useTheme } from "#/jelly/theme";
+import { CandySurface, Squishy } from "#/jelly/ui";
 
 export function SheetHeader({
   context,

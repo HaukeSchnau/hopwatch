@@ -25,17 +25,17 @@ import {
   useDayReport,
   useNow,
   useRunning,
-} from "@/core";
-import { dayText } from "@/i18n/day";
-import { shellText } from "@/i18n/shell";
+} from "#/core";
+import { dayText } from "#/i18n/day";
+import { shellText } from "#/i18n/shell";
 
-import { CandyDial, dayBeans } from "../dial/CandyDial";
-import { dialFrame, pointDeg, pointRadius, timeAtDeg } from "../dial/geometry";
-import { buzz } from "../feedback";
-import { HeaderTitle } from "../HeaderTitle";
-import { useHeaderIcon } from "../nav";
-import { rounded, tabular, text, useTheme } from "../theme";
-import { dayTitles } from "../titles";
+import { CandyDial, dayBeans } from "#/jelly/dial/CandyDial";
+import { dialFrame, pointDeg, pointRadius, timeAtDeg } from "#/jelly/dial/geometry";
+import { buzz } from "#/jelly/feedback";
+import { HeaderTitle } from "#/jelly/HeaderTitle";
+import { useHeaderIcon } from "#/jelly/nav";
+import { rounded, tabular, text, useTheme } from "#/jelly/theme";
+import { dayTitles } from "#/jelly/titles";
 import { DayOffPill } from "./DayOffPill";
 import { axisFor, Timeline, yOf } from "./Timeline";
 

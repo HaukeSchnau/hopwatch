@@ -1,8 +1,7 @@
-// The store screenshots, in store order: which raw capture each frame shows (raw/<locale>/<raw>
-// from the iOS simulator, raw/android/<set>/<locale>/<raw> from the Android emulator), its
-// caption per locale (the second line is the candy-colored one), whether the frame uses the
-// plum night background, and `only` for a shot one store leaves out. frame.html renders one
-// of them, render.sh renders them all. No em dashes in captions.
+// The store screenshots in store order: the raw capture each frame shows (raw/<locale>/<raw> from
+// the iOS simulator, raw/android/<set>/<locale>/<raw> from the Android emulator), its caption per
+// locale (the second line is the candy-colored one), the plum night background, and `only` for a
+// shot one store leaves out. frame.html renders one, render.sh all. No em dashes in captions.
 window.SHOTS = [
   {
     id: "now",

@@ -1,12 +1,10 @@
-// Jelly's look: a sunny cream day and a deep plum "night candy", both following the
-// system appearance, with saturated candy hues on top. Every context hue maps to a small
-// candy palette so gummies, beans, arcs and jars can shade themselves. Type is SF Pro
-// Rounded through the system font on iOS and the bundled Nunito on Android, with tabular
-// digits for anything that ticks.
+// Jelly's look: a sunny cream day and a deep plum "night candy" following the system appearance,
+// with saturated candy hues on top. Each context hue maps to a small candy palette. Type is SF Pro
+// Rounded on iOS and the bundled Nunito on Android, with tabular digits for anything that ticks.
 
 import { Platform, type TextStyle, useColorScheme } from "react-native";
 
-import { type Hue, hues } from "@/core";
+import { type Hue, hues } from "#/core";
 
 export type Scheme = "light" | "dark";
 

@@ -16,8 +16,8 @@ import {
 } from "@shopify/react-native-skia";
 import { useDerivedValue } from "react-native-reanimated";
 
-import type { Face } from "../Gummy";
-import { alpha } from "../theme";
+import type { Face } from "#/jelly/Gummy";
+import { alpha } from "#/jelly/theme";
 import { INK, TONGUE, type Tones } from "./paint";
 import type { Eyes, Mouth } from "./traits";
 

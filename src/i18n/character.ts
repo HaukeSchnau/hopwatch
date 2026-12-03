@@ -1,8 +1,8 @@
 // Strings for the jelly characters: the Look editor's trait and option names, the moods,
 // and color names. The prompts for Apple's on-device model stay English (character/ask.ts).
 
-import type { Hue } from "@/core/model";
-import type { Look, Motion, Trait } from "@/jelly/character/traits";
+import type { Hue } from "#/core/model";
+import type { Look, Motion, Trait } from "#/jelly/character/traits";
 
 import { localized } from ".";
 

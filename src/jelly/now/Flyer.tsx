@@ -11,10 +11,10 @@ import Animated, {
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
-import { type ResolvedContext, useTree } from "@/core";
+import { type ResolvedContext, useTree } from "#/core";
 
-import { Character } from "../Character";
-import { sleep, useFace, wake } from "../Gummy";
+import { Character } from "#/jelly/Character";
+import { sleep, useFace, wake } from "#/jelly/Gummy";
 import { FLIGHT_MS, type Flight, isFlying, land, useAnchor, useChoreo, warmed } from "./choreo";
 
 /** Full-screen, touch-transparent layer that hosts the flights. */

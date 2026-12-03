@@ -1,12 +1,7 @@
-// The timeline domain module. Every write to entries goes through these pure
-// functions, and each one preserves two invariants:
-//
-//   1. Live entries never overlap.
-//   2. At most one entry is open (endUtc === null).
-//
-// Closed entries shorter than MIN_ENTRY_MS are discarded whenever an operation
-// produces them. Each function returns the rows it changed, including soft deletes,
-// so the caller can persist them and derive an undo.
+// The timeline domain module. Every write to entries goes through these pure functions, which
+// keep live entries from overlapping and at most one entry open (endUtc === null). They discard
+// closed entries shorter than MIN_ENTRY_MS and return the rows they changed, soft deletes
+// included, so the caller can persist them and derive an undo.
 
 import { type ContextId, type Entry, type EntryId, MIN_ENTRY_MS } from "./model";
 import { MINUTE } from "./time";
@@ -323,12 +318,10 @@ export function fillGap(
 }
 
 /**
- * Logs `contextId` for [from, to] over whatever is already there: entries inside are
- * removed, entries hanging over an edge are trimmed, and one spanning the block is split
- * around it. Both times are clamped to now. The running entry goes on after a block that
- * ends before now, and stops at `from` when the block reaches now. Blocks under 30
- * seconds change nothing. A null `contextId` leaves the block untracked, like a lunch
- * break cut out of a workday.
+ * Logs `contextId` for [from, to], both clamped to now, over whatever is there: entries inside go,
+ * entries over an edge are trimmed, and one spanning the block is split around it. The running
+ * entry goes on after a block that ends before now and stops at `from` when the block reaches now.
+ * Blocks under 30 seconds change nothing; a null `contextId` leaves the block untracked.
  */
 export function place(
   entries: readonly Entry[],
@@ -480,3 +473,5 @@ export function applyRows(entries: readonly Entry[], rows: readonly Entry[]): En
 
   return [...byId.values()].sort((a, b) => a.startUtc - b.startUtc);
 }
+
+export * as Timeline from "./Timeline.ts";

@@ -16,13 +16,13 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-import { summaryText } from "@/i18n/summary";
+import { summaryText } from "#/i18n/summary";
 
-import { Character } from "../Character";
-import { useFace, useLively } from "../Gummy";
-import type { PreviewJelly } from "../preview";
-import { useShowing } from "../showing";
-import { alpha, rounded, springs, text, useTheme } from "../theme";
+import { Character } from "#/jelly/Character";
+import { useFace, useLively } from "#/jelly/Gummy";
+import type { PreviewJelly } from "#/jelly/preview";
+import { useShowing } from "#/jelly/showing";
+import { alpha, rounded, springs, text, useTheme } from "#/jelly/theme";
 import { type SummaryState, useWeekSummary } from "./summary";
 
 /** The app's mascot, the same jelly as in Settings and the icon. */

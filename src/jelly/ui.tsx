@@ -30,10 +30,10 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-import type { Hue } from "@/core";
+import type { Hue } from "#/core";
 
 import { buzz } from "./feedback";
-import { symbolWeight } from "./symbolWeight";
+import { symbolWeight } from "./symbol-weight";
 import { alpha, type Candy, rounded, springs, text, useTheme } from "./theme";
 
 /** An icon on both platforms: an SF Symbol for iOS and a Material Symbol for Android. */

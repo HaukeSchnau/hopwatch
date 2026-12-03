@@ -9,7 +9,7 @@ import {
   slackDue,
   slackPlan,
 } from "./slack";
-import { buildTree } from "./tree";
+import { Tree } from "./Tree";
 
 const context = (id: string, extra: Partial<Context> = {}): Context => ({
   id: id as ContextId,
@@ -33,7 +33,7 @@ const context = (id: string, extra: Partial<Context> = {}): Context => ({
 });
 
 describe("slack status in the tree", () => {
-  const tree = buildTree([
+  const tree = Tree.buildTree([
     context("job", { emoji: "🏡", slackStatus: { text: "Working remotely", emoji: null } }),
     context("meetings", {
       parentId: "job" as ContextId,

@@ -13,13 +13,13 @@ import {
   MINUTE,
   startOfDay,
 } from "./time";
-import { type ContextTree, pathLabel, type ResolvedContext, subtreeIds } from "./tree";
+import { Tree } from "./Tree";
 import { dailyTarget, isJobHours, noOffDays, type OffDays, weekTarget } from "./workdays";
 
 /** An entry clipped to a range. A running entry is clipped to now. */
 export interface Segment {
   entry: Entry;
-  context: ResolvedContext;
+  context: Tree.ResolvedContext;
   start: number;
   end: number;
   running: boolean;
@@ -35,7 +35,7 @@ export interface GapSegment {
 
 export function segmentsIn(
   entries: readonly Entry[],
-  tree: ContextTree,
+  tree: Tree.ContextTree,
   from: number,
   to: number,
   now: number,
@@ -100,7 +100,7 @@ export const REVIEW_GAP_MS = 15 * MINUTE;
  */
 export function reviewGaps(
   entries: readonly Entry[],
-  tree: ContextTree,
+  tree: Tree.ContextTree,
   dayStart: number,
   now: number,
   breaks: readonly Break[],
@@ -120,7 +120,7 @@ export function reviewGaps(
 }
 
 export interface TotalsNode {
-  context: ResolvedContext;
+  context: Tree.ResolvedContext;
   /** Time tracked on this node itself. */
   own: number;
   /** Time tracked on this node and its whole subtree. */
@@ -136,7 +136,7 @@ export interface Totals {
 }
 
 /** Rolls segment time up the tree. Archived nodes are included. */
-export function totals(tree: ContextTree, segments: readonly Segment[]): Totals {
+export function totals(tree: Tree.ContextTree, segments: readonly Segment[]): Totals {
   const own = new Map<ContextId, number>();
 
   for (const s of segments) own.set(s.context.id, (own.get(s.context.id) ?? 0) + (s.end - s.start));
@@ -196,7 +196,7 @@ export interface DayReport {
 
 export function dayReport(
   entries: readonly Entry[],
-  tree: ContextTree,
+  tree: Tree.ContextTree,
   dayStart: number,
   now: number,
 ): DayReport {
@@ -214,7 +214,7 @@ export function dayReport(
 }
 
 export interface TargetLine {
-  context: ResolvedContext;
+  context: Tree.ResolvedContext;
   actual: number;
   /** For job hours, already less the shares of the week's days off. */
   target: number;
@@ -235,7 +235,7 @@ export interface WeekReport {
 
 export function weekReport(
   entries: readonly Entry[],
-  tree: ContextTree,
+  tree: Tree.ContextTree,
   weekStart: number,
   now: number,
   offDays: OffDays = noOffDays,
@@ -273,13 +273,13 @@ export interface OvertimeBalance {
  */
 export function overtimeBalance(
   entries: readonly Entry[],
-  tree: ContextTree,
-  context: ResolvedContext,
+  tree: Tree.ContextTree,
+  context: Tree.ResolvedContext,
   offDays: OffDays,
   now: number,
 ): OvertimeBalance | null {
   if (!isJobHours(context) || context.balanceSince === null) return null;
-  const ids = subtreeIds(tree, context.id);
+  const ids = Tree.subtreeIds(tree, context.id);
 
   const tracked = (from: number, to: number) =>
     from >= to
@@ -315,7 +315,7 @@ export const formatTargetLine = (line: TargetLine) =>
  */
 export function totalsText(
   entries: readonly Entry[],
-  tree: ContextTree,
+  tree: Tree.ContextTree,
   contextId: ContextId,
   range: { start: number; end: number },
   now: number,
@@ -323,7 +323,7 @@ export function totalsText(
   const root = tree.byId.get(contextId);
 
   if (!root) return "";
-  const ids = subtreeIds(tree, contextId);
+  const ids = Tree.subtreeIds(tree, contextId);
 
   const segments = segmentsIn(entries, tree, range.start, range.end, now).filter((s) =>
     ids.has(s.context.id),
@@ -338,7 +338,7 @@ export function totalsText(
     ? formatWeekRange(range.start)
     : `${formatWeekday(range.start)} ${formatDayMonth(range.start)}`;
 
-  const lines = [`${pathLabel(root)} · ${label} · ${formatDuration(rootTotal)}`];
+  const lines = [`${Tree.pathLabel(root)} · ${label} · ${formatDuration(rootTotal)}`];
 
   const walk = (node: TotalsNode | undefined, indent: string) => {
     for (const child of node?.children ?? []) {

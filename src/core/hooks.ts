@@ -10,13 +10,13 @@ import { dayReport, overtimeBalance, weekReport } from "./reports";
 import { actions, type Json, type LastAction, useHopwatch } from "./store";
 import { addDays, dayKey } from "./time";
 import { holidayOn, type OffDays, offDaysOf } from "./workdays";
-import { findOpen, gapAt, previousContextId } from "./timeline";
-import { pickable, type ResolvedContext } from "./tree";
+import { Timeline } from "./Timeline";
+import { Tree } from "./Tree";
 
 export const useTree = () => useHopwatch((s) => s.tree);
 export const useEntries = () => useHopwatch((s) => s.entries);
 
-export function useContextById(id: ContextId | null | undefined): ResolvedContext | null {
+export function useContextById(id: ContextId | null | undefined): Tree.ResolvedContext | null {
   return useHopwatch((s) => (id ? (s.tree.byId.get(id) ?? null) : null));
 }
 
@@ -25,10 +25,10 @@ export function useEntry(id: EntryId | null | undefined) {
 }
 
 /** Contexts that can be started: not archived, not under an archived parent. */
-export function usePickableContexts(): ResolvedContext[] {
+export function usePickableContexts(): Tree.ResolvedContext[] {
   const tree = useTree();
 
-  return useMemo(() => pickable(tree), [tree]);
+  return useMemo(() => Tree.pickable(tree), [tree]);
 }
 
 /**
@@ -67,8 +67,8 @@ export function useNow(intervalMs: number | null = 1000): number {
 }
 
 export interface Running {
-  entry: NonNullable<ReturnType<typeof findOpen>>;
-  context: ResolvedContext;
+  entry: NonNullable<ReturnType<typeof Timeline.findOpen>>;
+  context: Tree.ResolvedContext;
 }
 
 /** The running entry and its context, or null. */
@@ -77,7 +77,7 @@ export function useRunning(): Running | null {
   const tree = useTree();
 
   return useMemo(() => {
-    const entry = findOpen(entries);
+    const entry = Timeline.findOpen(entries);
     const context = entry && tree.byId.get(entry.contextId);
 
     return entry && context ? { entry, context } : null;
@@ -88,17 +88,20 @@ export function useRunning(): Running | null {
  * What the big "back" button offers: "Back to X" while something runs, "Resume X"
  * when nothing does. Null when there is no sensible target. `actions.back()` starts it.
  */
-export function useSwitchTarget(): { kind: "back" | "resume"; context: ResolvedContext } | null {
+export function useSwitchTarget(): {
+  kind: "back" | "resume";
+  context: Tree.ResolvedContext;
+} | null {
   const entries = useEntries();
   const tree = useTree();
 
   return useMemo(() => {
-    const id = previousContextId(entries);
+    const id = Timeline.previousContextId(entries);
     const context = id && tree.byId.get(id);
 
     if (!context || context.hidden) return null;
 
-    return { kind: findOpen(entries) ? "back" : "resume", context };
+    return { kind: Timeline.findOpen(entries) ? "back" : "resume", context };
   }, [entries, tree]);
 }
 
@@ -106,16 +109,19 @@ export function useSwitchTarget(): { kind: "back" | "resume"; context: ResolvedC
  * Pinned contexts. `slots` keeps holes where a tile was unpinned, so the remaining
  * tiles never move; render `slots` for a muscle-memory grid.
  */
-export function usePinned(): { tiles: ResolvedContext[]; slots: (ResolvedContext | null)[] } {
+export function usePinned(): {
+  tiles: Tree.ResolvedContext[];
+  slots: (Tree.ResolvedContext | null)[];
+} {
   const tree = useTree();
 
   return useMemo(() => {
-    const tiles = pickable(tree)
+    const tiles = Tree.pickable(tree)
       .filter(isPinned)
       .sort((a, b) => a.pinPosition - b.pinPosition);
 
     const size = (tiles.at(-1)?.pinPosition ?? -1) + 1;
-    const slots: (ResolvedContext | null)[] = Array.from({ length: size }, () => null);
+    const slots: (Tree.ResolvedContext | null)[] = Array.from({ length: size }, () => null);
 
     for (const t of tiles) slots[t.pinPosition] = t;
 
@@ -123,18 +129,18 @@ export function usePinned(): { tiles: ResolvedContext[]; slots: (ResolvedContext
   }, [tree]);
 }
 
-const isPinned = (c: ResolvedContext): c is ResolvedContext & { pinPosition: number } =>
+const isPinned = (c: Tree.ResolvedContext): c is Tree.ResolvedContext & { pinPosition: number } =>
   c.pinPosition !== null;
 
 /** Recently used contexts, newest first, excluding pinned ones and the running one. */
-export function useRecents(limit = 6): ResolvedContext[] {
+export function useRecents(limit = 6): Tree.ResolvedContext[] {
   const entries = useEntries();
   const tree = useTree();
 
   return useMemo(() => {
-    const running = findOpen(entries)?.contextId;
+    const running = Timeline.findOpen(entries)?.contextId;
     const seen = new Set<ContextId>();
-    const result: ResolvedContext[] = [];
+    const result: Tree.ResolvedContext[] = [];
 
     for (let i = entries.length - 1; i >= 0 && result.length < limit; i--) {
       const id = entries[i]?.contextId;
@@ -224,7 +230,7 @@ export function useGapAt(at: number | null) {
   const entries = useEntries();
   const now = useNow(60_000);
 
-  return useMemo(() => (at === null ? null : gapAt(entries, at, now)), [entries, at, now]);
+  return useMemo(() => (at === null ? null : Timeline.gapAt(entries, at, now)), [entries, at, now]);
 }
 
 export interface UndoToast {

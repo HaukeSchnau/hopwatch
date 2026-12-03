@@ -1,17 +1,14 @@
-// Typed logging: "2h deep work this morning" or "lunch 12:30 to 13:15" becomes a plan for
-// the timeline. Apple's on-device model only extracts what the sentence says (an action,
-// a jelly, clock times, minutes, a day, a part of the day) as plain strings. This module
-// builds that request and does everything else in code: date math, a.m./p.m., where a
-// block without times goes, clamping to now and validation. Small models are bad at time
-// arithmetic; code isn't. Nothing here calls the model or writes entries. The request
-// stays in English; sentences and names may be English or German.
+// Typed logging: "2h deep work this morning" becomes a plan for the timeline. Apple's on-device
+// model only extracts what the sentence says, as plain strings; code does the date math, a.m. and
+// p.m., blocks without times, clamping to now and validation, since small models are bad at time
+// arithmetic. Nothing here calls the model or writes entries. The request stays in English.
 
-import { coreText } from "@/i18n/core";
+import { coreText } from "#/i18n/core";
 
 import { type ContextId, type Entry, MIN_ENTRY_MS } from "./model";
 import { addDays, formatClock, HOUR, MINUTE, startOfDay } from "./time";
-import { type Block, findOpen, isLive } from "./timeline";
-import { type ContextTree, pathLabel, pickable, type ResolvedContext } from "./tree";
+import { Timeline } from "./Timeline";
+import { Tree } from "./Tree";
 
 /** What typed logging can do: switch (maybe backdated), log a past block, or stop. */
 export type Plan =
@@ -33,14 +30,17 @@ const NONE = "none";
 const LONGEST = 16 * HOUR;
 
 /** The jellies the model picks from: names, or paths where a name repeats. */
-export function jellyChoices(tree: ContextTree): Map<string, ContextId> {
-  const list = pickable(tree);
+export function jellyChoices(tree: Tree.ContextTree): Map<string, ContextId> {
+  const list = Tree.pickable(tree);
   const count = new Map<string, number>();
 
   for (const c of list) count.set(c.name.toLowerCase(), (count.get(c.name.toLowerCase()) ?? 0) + 1);
 
   return new Map(
-    list.map((c) => [(count.get(c.name.toLowerCase()) ?? 0) > 1 ? pathLabel(c) : c.name, c.id]),
+    list.map((c) => [
+      (count.get(c.name.toLowerCase()) ?? 0) > 1 ? Tree.pathLabel(c) : c.name,
+      c.id,
+    ]),
   );
 }
 
@@ -101,7 +101,7 @@ export type SentenceAnswer = Record<FieldName, string>;
  * The on-device model request for `sentence`. It leaves out the current time on purpose:
  * code does all the date math, and given the time, the model copies it into answers.
  */
-export function sentenceRequest(sentence: string, tree: ContextTree) {
+export function sentenceRequest(sentence: string, tree: Tree.ContextTree) {
   return {
     instructions: INSTRUCTIONS,
     prompt: sentence.trim(),
@@ -224,7 +224,7 @@ function writtenRange(sentence: string): [ClockTime, ClockTime] | null {
 
   // Not lengths like "2-3 hours".
   const range = new RegExp(
-    `${time}\\s*(?:-|–|—|to|till|until|bis)\\s*${time}(?!\\d|\\s*(?:h\\b|hours?|hrs?|min|std|stunden?))`,
+    `${time}\\s*(?:-|\\u2013|\\u2014|to|till|until|bis)\\s*${time}(?!\\d|\\s*(?:h\\b|hours?|hrs?|min|std|stunden?))`,
     "i",
   );
 
@@ -254,14 +254,14 @@ function writtenAgo(sentence: string): number | null {
 function namedJelly(
   sentence: string,
   picked: ContextId | undefined,
-  tree: ContextTree,
+  tree: Tree.ContextTree,
 ): ContextId | undefined {
-  const score = (c: ResolvedContext) =>
+  const score = (c: Tree.ResolvedContext) =>
     [...c.ancestors, c].filter((a) => sentence.includes(plain(a.name))).length;
 
-  const named = pickable(tree).filter((c) => sentence.includes(plain(c.name)));
+  const named = Tree.pickable(tree).filter((c) => sentence.includes(plain(c.name)));
 
-  const best = named.reduce<ResolvedContext | null>(
+  const best = named.reduce<Tree.ResolvedContext | null>(
     (a, b) => (a && score(a) >= score(b) ? a : b),
     null,
   );
@@ -345,7 +345,7 @@ function nearestFit(
   let cursor = lo;
 
   for (const e of entries) {
-    if (!isLive(e)) continue;
+    if (!Timeline.isLive(e)) continue;
     const end = e.endUtc ?? now;
 
     if (end <= cursor) continue;
@@ -395,7 +395,7 @@ function placeLength(
 export function readSentence(
   sentence: string,
   answer: SentenceAnswer,
-  { tree, entries, now }: { tree: ContextTree; entries: readonly Entry[]; now: number },
+  { tree, entries, now }: { tree: Tree.ContextTree; entries: readonly Entry[]; now: number },
 ): Reading | null {
   const problem = (text: string): Reading => ({ problem: text });
 
@@ -444,7 +444,7 @@ export function readSentence(
   };
 
   if (answer.action === "stop") {
-    const open = findOpen(entries);
+    const open = Timeline.findOpen(entries);
 
     if (!open) return problem(problems.nothingRunning);
     // A model may put the stop time in either field.
@@ -479,7 +479,7 @@ export function readSentence(
     return { plan: { kind: "start", contextId, at } };
   }
 
-  let range: Block;
+  let range: Timeline.Block;
 
   if (from && (to || untilNow)) {
     const start = blockTime(day, from, now);

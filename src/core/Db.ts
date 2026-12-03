@@ -327,3 +327,5 @@ export function setMeta(key: string, value: string | null): void {
 export function eraseAll(): void {
   open().execSync("DELETE FROM entries; DELETE FROM contexts; DELETE FROM days_off;");
 }
+
+export * as Db from "./Db.ts";

@@ -2,8 +2,8 @@ import { assert, describe, expect, it } from "vite-plus/test";
 
 import type { Context, ContextId, Entry, EntryId } from "./model";
 import { parseCommand, type RemoteCommand, replay, snapshotOf } from "./remote";
-import * as timeline from "./timeline";
-import { buildTree } from "./tree";
+import { Timeline } from "./Timeline";
+import { Tree } from "./Tree";
 
 const MIN = 60_000;
 const T0 = Date.UTC(2026, 9, 15, 7, 0);
@@ -29,20 +29,20 @@ const context = (id: string, extra: Partial<Context> = {}): Context => ({
   ...extra,
 });
 
-const tree = buildTree([context("job"), context("dog"), context("old", { archivedAt: 1 })]);
+const tree = Tree.buildTree([context("job"), context("dog"), context("old", { archivedAt: 1 })]);
 const job = "job" as ContextId;
 const dog = "dog" as ContextId;
 const old = "old" as ContextId;
 
 let n = 0;
 
-const clock = (now: number): timeline.Clock => ({
+const clock = (now: number): Timeline.Clock => ({
   now,
   offsetAt: () => 120,
   newId: () => `local${n++}` as EntryId,
 });
 
-const apply = (entries: Entry[], rows: Entry[] | null) => timeline.applyRows(entries, rows ?? []);
+const apply = (entries: Entry[], rows: Entry[] | null) => Timeline.applyRows(entries, rows ?? []);
 
 const start = (
   contextId: ContextId,
@@ -61,7 +61,7 @@ const start = (
 
 describe("replaying taps from outside the app", () => {
   // Job runs since 07:00.
-  const running = apply([], timeline.start([], job, clock(T0)));
+  const running = apply([], Timeline.start([], job, clock(T0)));
   const [jobRow] = running;
   assert(jobRow);
   const jobEntry = jobRow.id;
@@ -82,7 +82,7 @@ describe("replaying taps from outside the app", () => {
     const command = start(dog, "tap1", jobEntry, T0 + 30 * MIN);
     const once = apply(running, replay(running, tree, command, clock(T0 + 40 * MIN)));
     expect(replay(once, tree, command, clock(T0 + 41 * MIN))).toBeNull();
-    const switchedInApp = apply(running, timeline.start(running, dog, clock(T0 + 35 * MIN)));
+    const switchedInApp = apply(running, Timeline.start(running, dog, clock(T0 + 35 * MIN)));
     expect(replay(switchedInApp, tree, command, clock(T0 + 40 * MIN))).toBeNull();
   });
 
@@ -118,11 +118,11 @@ describe("replaying taps from outside the app", () => {
 
   it("drops a tap the app has recorded time past, rather than cutting that time away", () => {
     // A Resume tapped at 08:00 that the app never replayed, then Dog tracked in the app until 09:00.
-    const stopped = apply(running, timeline.stop(running, clock(T0 + 30 * MIN)));
+    const stopped = apply(running, Timeline.stop(running, clock(T0 + 30 * MIN)));
 
     const dogLater = apply(
       stopped,
-      timeline.place(stopped, dog, T0 + 50 * MIN, T0 + 120 * MIN, clock(T0 + 120 * MIN)),
+      Timeline.place(stopped, dog, T0 + 50 * MIN, T0 + 120 * MIN, clock(T0 + 120 * MIN)),
     );
 
     expect(
@@ -162,8 +162,8 @@ describe("replaying taps from outside the app", () => {
 
 describe("the snapshot", () => {
   it("names the running entry, where Back goes, and leaves archived jellies out", () => {
-    let entries = apply([], timeline.start([], dog, clock(T0)));
-    entries = apply(entries, timeline.start(entries, job, clock(T0 + 30 * MIN)));
+    let entries = apply([], Timeline.start([], dog, clock(T0)));
+    entries = apply(entries, Timeline.start(entries, job, clock(T0 + 30 * MIN)));
     const pair = ["#fff", "#000"] as const;
 
     const colors = () => ({

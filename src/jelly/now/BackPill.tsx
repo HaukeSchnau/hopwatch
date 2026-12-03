@@ -4,14 +4,14 @@
 
 import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 
-import { actions, type ResolvedContext, useNow, useSwitchTarget } from "@/core";
-import { menuText } from "@/i18n/menus";
-import { nowText } from "@/i18n/now";
+import { actions, type ResolvedContext, useNow, useSwitchTarget } from "#/core";
+import { menuText } from "#/i18n/menus";
+import { nowText } from "#/i18n/now";
 
-import { Menu } from "../Menu";
-import { onStartMenu, useStartMenu } from "../menus";
-import { rounded, useTheme } from "../theme";
-import { CandySurface, Icon, Squishy } from "../ui";
+import { Menu } from "#/jelly/Menu";
+import { onStartMenu, useStartMenu } from "#/jelly/menus";
+import { rounded, useTheme } from "#/jelly/theme";
+import { CandySurface, Icon, Squishy } from "#/jelly/ui";
 import { noteSource, useAnchor } from "./choreo";
 
 export function BackPill() {

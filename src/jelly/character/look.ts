@@ -1,10 +1,9 @@
-// Resolving a context's look, trait by trait: a custom look someone picked in the editor,
-// then the automatic look: the seeded base dressed for the topic and traits Apple's
-// on-device model picked for its current name and emoji (see suggest.ts), or for the topic
-// its emoji or name points at (derive.ts). All of it is stored as device-local
-// preferences, so nothing here touches tracking data.
+// A context's look, trait by trait: a custom look someone picked in the editor, else the seeded
+// base dressed for the topic and traits Apple's on-device model picked (suggest.ts), or for the
+// topic its emoji or name points at (derive.ts). Looks are device-local preferences, so nothing
+// here touches tracking data.
 
-import { actions, type Json, usePref } from "@/core";
+import { actions, type Json, usePref } from "#/core";
 
 import { freshPick, parseSuggestion, type StoredSuggestion } from "./ask";
 import { type LookSource, lookFor } from "./derive";

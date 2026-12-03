@@ -8,18 +8,18 @@ import { type ReactNode, useEffect, useState } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { actions, type Hue, loadSampleData, useHopwatch, useTree } from "@/core";
-import { optionNames } from "@/i18n/character";
+import { actions, type Hue, loadSampleData, useHopwatch, useTree } from "#/core";
+import { optionNames } from "#/i18n/character";
 
-import { Character } from "../Character";
-import { around } from "../geometry";
-import { useFace, useLively, wake } from "../Gummy";
+import { Character } from "#/jelly/Character";
+import { around } from "#/jelly/geometry";
+import { useFace, useLively, wake } from "#/jelly/Gummy";
 import type { LookSource } from "./derive";
 import { parseSuggestion, SUGGESTION_VERSION } from "./ask";
 import { suggestedKey } from "./look";
 import { LookEditor } from "./LookEditor";
 import { suggestForContext, useDressUp } from "./suggest";
-import { rounded, useTheme } from "../theme";
+import { rounded, useTheme } from "#/jelly/theme";
 import { bodies, type Look, member, traitOptions } from "./traits";
 
 type Sample = LookSource & { hue: Hue; name: string };

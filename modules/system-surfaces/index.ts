@@ -1,9 +1,7 @@
-// Surfaces outside the app. On both platforms: the snapshot the app writes for widgets,
-// controls and Siri, and the queue of taps it replays (src/core/remote.ts,
-// src/widgets/surfaces.ts). On iOS also the Slack client; on Android the running entry's
-// ongoing notification and the launcher's shortcuts (src/widgets/running-notification.ts,
-// shortcuts.ts).
-// Swift in ios/, Kotlin in android/.
+// Surfaces outside the app: the snapshot for widgets, controls and Siri, and the queue of taps
+// the app replays (src/core/remote.ts, src/widgets/surfaces.ts). On iOS also the Slack client;
+// on Android the running entry's notification and the launcher's shortcuts. Swift in ios/,
+// Kotlin in android/.
 
 import type { NativeModule } from "expo";
 import { requireOptionalNativeModule } from "expo";
@@ -49,6 +47,7 @@ export interface Shortcut {
   icon: Icon;
 }
 
+// oxlint-disable-next-line typescript/consistent-type-definitions -- EventsMap is a Record, which only a type alias satisfies
 type Events = {
   /** A tap queued a command while the app runs: replay it now. */
   onCommands: () => void;

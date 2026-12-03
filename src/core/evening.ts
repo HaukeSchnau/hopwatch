@@ -1,15 +1,14 @@
-// The evening check: one optional notification at a time the user picks, sent only when the
-// day has gaps worth a look ("Today has 2 gaps"). Tapping it opens the day. Like the nudge,
-// it's rescheduled whenever entries, the tree or the setting change, and when the app comes
-// back, so its count is as of the last change; nothing runs in the background. Gaps the
-// user marked as breaks don't count (see `markBreak`).
+// The evening check: one optional notification at a time the user picks, sent only when the day
+// has gaps worth a look ("Today has 2 gaps"), marked breaks aside. Like the nudge, it's rescheduled
+// whenever entries, the tree or the setting change and when the app comes back, so its count is
+// as of the last change; nothing runs in the background.
 
 import * as Notifications from "expo-notifications";
 import { AppState, Platform } from "react-native";
 
-import { coreText } from "@/i18n/core";
+import { coreText } from "#/i18n/core";
 
-import * as db from "./db";
+import { Db } from "./Db";
 import { usePref } from "./hooks";
 import { requestNudgePermission } from "./permissions";
 import { type Break, reviewGaps } from "./reports";
@@ -106,7 +105,7 @@ async function sync(state: HopwatchState) {
   if (scheduled) {
     await Notifications.cancelScheduledNotificationAsync(scheduled.notificationId).catch(() => {});
     scheduled = null;
-    db.setMeta("evening", null);
+    Db.setMeta("evening", null);
   }
 
   if (!want) return;
@@ -123,7 +122,7 @@ async function sync(state: HopwatchState) {
   });
 
   scheduled = { key: want.key, notificationId };
-  db.setMeta("evening", JSON.stringify(scheduled));
+  Db.setMeta("evening", JSON.stringify(scheduled));
 }
 
 /** Brings the evening check in line with the store once, for the headless task. */
@@ -144,7 +143,7 @@ function eveningDay(response: Notifications.NotificationResponse | null): number
  * from the root layout, after `startNudges` (which sets the notification handler).
  */
 export function startEveningCheck(): () => void {
-  const saved = db.getMeta("evening");
+  const saved = Db.getMeta("evening");
   scheduled = saved ? (JSON.parse(saved) as Scheduled) : null;
 
   queue = setUpChannel().catch((error) => console.warn("evening channel failed", error));

@@ -1,18 +1,15 @@
-// The native Liquid Glass tab bar: Now, Day, Week and Stuff, with SF Symbols tinted in
-// the running jelly's candy color. Away from Now, the running jelly rides above the bar
-// as a mini player. With no jellies yet, onboarding replaces the tabs. Each tab hosts its
-// own toast, since a tab's native stack covers anything layered over the tab bar.
-//
-// Android gets a Material navigation bar in Jelly's colors with Material Symbols, and the
-// mini player as a card above it inside Day, Week and Stuff (see TabStack in nav.tsx).
+// The native Liquid Glass tab bar tinted with the running jelly's color, which rides above it as a
+// mini player away from Now. Each tab hosts its own toast, since a tab's native stack covers
+// anything layered over the bar. Android gets a Material bar and the mini player as a card inside
+// Day, Week and Stuff (TabStack in nav.tsx).
 
 import { router } from "expo-router";
 import { NativeTabs } from "expo-router/unstable-native-tabs";
 import { useEffect } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 
-import { actions, useIntent, useRunning, useHopwatch, useTree } from "@/core";
-import { shellText } from "@/i18n/shell";
+import { actions, useIntent, useRunning, useHopwatch, useTree } from "#/core";
+import { shellText } from "#/i18n/shell";
 
 import { MiniPlayer } from "./MiniPlayer";
 import { showTab, useShownTab } from "./showing";

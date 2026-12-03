@@ -6,9 +6,9 @@ import { SymbolView } from "expo-symbols";
 import { useRef } from "react";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
-import { type Hue, hues } from "@/core";
-import { characterText } from "@/i18n/character";
-import { welcomeText } from "@/i18n/welcome";
+import { type Hue, hues } from "#/core";
+import { characterText } from "#/i18n/character";
+import { welcomeText } from "#/i18n/welcome";
 
 import { buzz } from "./feedback";
 import { useTheme } from "./theme";
@@ -38,19 +38,12 @@ export const EMOJI_SUGGESTIONS = [
   "🚀",
 ];
 
-/** The first user-perceived character of a string, so "🧑‍💻x" keeps the whole emoji. */
+/**
+ * The first character of a string by code point. Hermes has no `Intl.Segmenter`, so a joined
+ * emoji such as "🧑‍💻" keeps only its first part.
+ */
 export function firstGrapheme(value: string): string {
-  const trimmed = value.trim();
-
-  if (!trimmed) return "";
-
-  if ("Segmenter" in Intl) {
-    const [first] = new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(trimmed);
-
-    return first?.segment ?? "";
-  }
-
-  return Array.from(trimmed)[0] ?? "";
+  return Array.from(value.trim())[0] ?? "";
 }
 
 /** A row of gummy drops, one per hue. */

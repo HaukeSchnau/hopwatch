@@ -1,10 +1,7 @@
-// Notification permission for the forgotten-timer nudge. Onboarding asks once, right after
-// the first jelly, sample data or a restored backup, and says why first (see Welcome). The
-// nudge scheduler asks too if it's still undecided when a nudge is due.
-//
-// "Undecided" is `canAskAgain` rather than an `undetermined` status: Android 13 and later
-// report `denied` before the first request. There, unlike on iOS, a single "Don't allow"
-// still leaves one more ask, which the scheduler then uses.
+// Notification permission for the forgotten-timer nudge. Onboarding asks once, after the first
+// jelly, sample data or restored backup (see Welcome), and the nudge scheduler asks if it's still
+// undecided when a nudge is due. "Undecided" is `canAskAgain`: Android 13 and later report `denied`
+// before the first request, and one "Don't allow" there still leaves one more ask.
 
 import * as Notifications from "expo-notifications";
 

@@ -3,7 +3,7 @@
 
 import { Pressable, StyleSheet, Text } from "react-native";
 
-import { shellText } from "@/i18n/shell";
+import { shellText } from "#/i18n/shell";
 
 import { text, useTheme } from "./theme";
 

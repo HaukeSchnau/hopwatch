@@ -5,8 +5,8 @@
 
 import { Easing, withDelay, withSequence, withSpring, withTiming } from "react-native-reanimated";
 
-import type { Face } from "../Gummy";
-import { springs } from "../theme";
+import type { Face } from "#/jelly/Gummy";
+import { springs } from "#/jelly/theme";
 import type { Motion } from "./traits";
 
 type Range = readonly [number, number];

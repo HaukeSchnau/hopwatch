@@ -1,8 +1,7 @@
-// Hopwatch's jellies for the website: a port of the app's characters (src/jelly/character)
-// to SVG, with a small animation engine modeled on Reanimated (tweens, springs, sequences)
-// and the app's personalities (character/idle.ts). Body outlines and anchors come
-// pre-measured from jelly-data.js. Every `[data-jelly]` element on the page becomes a
-// character; pages script them further through `window.Jelly` (see hop.js).
+// Hopwatch's jellies for the website: the app's characters (src/jelly/character) ported to SVG,
+// with a small Reanimated-like animation engine and the app's personalities (character/idle.ts).
+// Outlines and anchors come pre-measured from jelly-data.js. Every `[data-jelly]` element becomes
+// a character, which pages script further through `window.Jelly` (see hop.js).
 (() => {
   "use strict";
 
@@ -15,7 +14,7 @@
   const TONGUE = "#FF7A9C";
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* ---------- Colors: src/jelly/theme.ts and character/paint.tsx ---------- */
+  // Colors, from src/jelly/theme.ts and character/paint.tsx.
 
   const tones = {
     red: { fill: "#FF5C6C", light: "#FF9BA6", deep: "#D2324B" },
@@ -88,7 +87,7 @@
     return h >>> 0;
   }
 
-  /* ---------- Shared paint: gradients defined once per page ---------- */
+  // Shared paint: gradients defined once per page.
 
   const NS = "http://www.w3.org/2000/svg";
   let sharedDefs = null;
@@ -164,8 +163,6 @@
     return name;
   }
 
-  /* ---------- Geometry helpers ---------- */
-
   const geoOf = (spec) => (typeof spec.geo === "string" ? DATA.geos[spec.geo] : spec.geo);
 
   /** Body width at height y, from the exported profile (one value every 2 units). */
@@ -202,7 +199,7 @@
   const g = (transform, inner, extra = "") =>
     `<g${transform ? ` transform="${transform}"` : ""}${extra}>${inner}</g>`;
 
-  /* ---------- Eyes and mouths: character/face.tsx ---------- */
+  // Eyes and mouths, from character/face.tsx.
 
   const EX = 12.5;
   const EY = -1;
@@ -472,7 +469,7 @@
     return out;
   }
 
-  /* ---------- Toppers: character/toppers.tsx ---------- */
+  // Toppers, from character/toppers.tsx.
 
   const BEHIND = new Set(["catEars", "bearEars", "bunnyEars"]);
 
@@ -882,7 +879,7 @@
     },
   };
 
-  /* ---------- Neckwear and coats: character/wear.tsx ---------- */
+  // Neckwear and coats, from character/wear.tsx.
 
   function band(geo, c, y, thickness, toneName, stripes, key) {
     const k = 1.05;
@@ -1105,7 +1102,7 @@
     }
   }
 
-  /* ---------- Drawing a whole character: Gummy.tsx ---------- */
+  // Drawing a whole character, from Gummy.tsx.
 
   let uidCounter = 0;
 
@@ -1221,7 +1218,7 @@
     return `<svg class="jelly-mould" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="${geoOf(spec).d}"/></svg>`;
   }
 
-  /* ---------- Animation engine: tweens, springs and sequences ---------- */
+  // Animation engine: tweens, springs and sequences.
 
   const springs = {
     jelly: { damping: 7, stiffness: 260, mass: 0.7 },
@@ -1411,7 +1408,7 @@
     }
   }
 
-  /* ---------- Personalities: character/idle.ts ---------- */
+  // Personalities, from character/idle.ts.
 
   function hop(ch, heights = [1]) {
     const v = ch.v;
@@ -1564,8 +1561,6 @@
       move: wiggle,
     },
   };
-
-  /* ---------- Characters ---------- */
 
   const all = new Set();
 
@@ -1870,7 +1865,7 @@
     }
   }
 
-  /* ---------- Looking at the pointer ---------- */
+  // Looking at the pointer.
 
   let pointerFrame = 0;
   const pointer = { x: 0, y: 0 };
@@ -1894,8 +1889,6 @@
     passive: true,
   });
   addEventListener("pointerdown", followPointer, { passive: true });
-
-  /* ---------- Mounting ---------- */
 
   /** A fresh copy of a cast member's spec, by key. */
   function spec(key) {

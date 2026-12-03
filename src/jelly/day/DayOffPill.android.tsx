@@ -1,12 +1,12 @@
 // The day-off pill on Android: a tonal pill that drops a Material menu. Logic and choices:
-// dayOff.ts.
+// day-off.ts.
 
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { Dropdown, MenuRow } from "../material";
-import { text, useTheme } from "../theme";
-import { dayOffChoices, useDayOffPill } from "./dayOff";
+import { Dropdown, MenuRow } from "#/jelly/material";
+import { text, useTheme } from "#/jelly/theme";
+import { dayOffChoices, useDayOffPill } from "./day-off";
 
 export function DayOffPill({ dayStart }: { dayStart: number }) {
   const t = useTheme();

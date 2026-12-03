@@ -2,7 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import type { Context, ContextId, Entry, EntryId } from "./model";
 import { jellyChoices, readSentence, type SentenceAnswer } from "./sentence";
-import { buildTree } from "./tree";
+import { Tree } from "./Tree";
 
 // Wednesday 30 September 2026, local time.
 const at = (h: number, m = 0, day = 30) => new Date(2026, 8, day, h, m).getTime();
@@ -28,7 +28,7 @@ const context = (id: string, name: string, parentId: string | null = null): Cont
   deletedAt: null,
 });
 
-const tree = buildTree([
+const tree = Tree.buildTree([
   context("deep", "Deep work"),
   context("lunch", "Lunch"),
   context("acme", "Acme"),

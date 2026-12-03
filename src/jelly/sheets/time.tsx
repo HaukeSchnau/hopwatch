@@ -4,9 +4,9 @@
 import { DateTimePicker } from "@expo/ui/community/datetime-picker";
 import { StyleSheet, View } from "react-native";
 
-import type { Hue } from "@/core";
+import type { Hue } from "#/core";
 
-import { useTheme } from "../theme";
+import { useTheme } from "#/jelly/theme";
 import { pickerLocale } from "./parts";
 
 export function TimeWheel({

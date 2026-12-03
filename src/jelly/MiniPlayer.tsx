@@ -7,9 +7,9 @@ import { router } from "expo-router";
 import { NativeTabs } from "expo-router/unstable-native-tabs";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { actions, durationParts, formatClock, type Running, useNow, useRunning } from "@/core";
-import { menuText } from "@/i18n/menus";
-import { shellText } from "@/i18n/shell";
+import { actions, durationParts, formatClock, type Running, useNow, useRunning } from "#/core";
+import { menuText } from "#/i18n/menus";
+import { shellText } from "#/i18n/shell";
 
 import { Character } from "./Character";
 import { buzz, play } from "./feedback";

@@ -1,13 +1,13 @@
 // The app state and every action that changes it. Screens read through the hooks in
-// hooks.ts and write only through `actions`; entries change only via timeline.ts.
+// hooks.ts and write only through `actions`; entries change only via Timeline.ts.
 
 import { randomUUID } from "expo-crypto";
 import { create } from "zustand";
 
-import { coreText } from "@/i18n/core";
+import { coreText } from "#/i18n/core";
 
 import type { Backup } from "./backup";
-import * as db from "./db";
+import { Db } from "./Db";
 import { initialLinkIsStale } from "./launch";
 import type { LinkAction } from "./links";
 import type {
@@ -23,9 +23,9 @@ import type {
 } from "./model";
 import { type RemoteCommand, replay } from "./remote";
 import { SLACK_APP_PREF } from "./slack";
-import * as timeline from "./timeline";
+import { Timeline } from "./Timeline";
 import { formatClock, offsetAt } from "./time";
-import * as tree from "./tree";
+import { Tree } from "./Tree";
 
 /** The most recent timeline change, for the "Switched to X · Undo" toast. */
 export interface LastAction {
@@ -55,7 +55,7 @@ export interface HopwatchState {
   /** Live days off, sorted by day. */
   daysOff: readonly DayOff[];
   /** Derived from contexts on every change. */
-  tree: tree.ContextTree;
+  tree: Tree.ContextTree;
   lastAction: LastAction | null;
   intent: Intent | null;
   /**
@@ -70,7 +70,7 @@ export const useHopwatch = create<HopwatchState>()(() => ({
   contexts: [],
   entries: [],
   daysOff: [],
-  tree: tree.buildTree([]),
+  tree: Tree.buildTree([]),
   lastAction: null,
   intent: null,
   prefs: {},
@@ -79,7 +79,7 @@ export const useHopwatch = create<HopwatchState>()(() => ({
 const get = useHopwatch.getState;
 const set = useHopwatch.setState;
 
-const clock = (): timeline.Clock => ({
+const clock = (): Timeline.Clock => ({
   now: Date.now(),
   offsetAt,
   newId: () => randomUUID() as EntryId,
@@ -95,10 +95,10 @@ export function initStore() {
   if (get().ready) return;
   // Consumes an update-reload mark even when this start has no initial link.
   initialLinkIsStale();
-  const { contexts, entries, daysOff } = db.loadAll();
+  const { contexts, entries, daysOff } = Db.loadAll();
   const prefs: Record<string, Json> = {};
 
-  for (const row of db.metaWithPrefix(PREF_PREFIX)) {
+  for (const row of Db.metaWithPrefix(PREF_PREFIX)) {
     try {
       prefs[row.key.slice(PREF_PREFIX.length)] = JSON.parse(row.value) as Json;
     } catch {
@@ -112,7 +112,7 @@ export function initStore() {
     contexts,
     entries,
     daysOff,
-    tree: tree.buildTree(contexts),
+    tree: Tree.buildTree(contexts),
   });
   const links = pendingLinks;
   pendingLinks = [];
@@ -152,12 +152,12 @@ export function drainRemote() {
     const rows = replay(entries, get().tree, command, clock());
 
     if (!rows?.length) continue;
-    entries = timeline.applyRows(entries, rows);
+    entries = Timeline.applyRows(entries, rows);
     written.push(...rows);
   }
 
   if (written.length > 0) {
-    db.writeRows({ entries: written });
+    Db.writeRows({ entries: written });
     set({ entries, lastAction: null });
   }
 
@@ -175,16 +175,16 @@ function commitEntries(rows: Entry[], action: Omit<LastAction, "at" | "undoRows"
   if (rows.length === 0) return;
   const now = Date.now();
   const before = get().entries;
-  db.writeRows({ entries: rows });
+  Db.writeRows({ entries: rows });
   set({
-    entries: timeline.applyRows(before, rows),
-    lastAction: action && { ...action, at: now, undoRows: timeline.inverse(before, rows, now) },
+    entries: Timeline.applyRows(before, rows),
+    lastAction: action && { ...action, at: now, undoRows: Timeline.inverse(before, rows, now) },
   });
 }
 
 function commitContexts(rows: Context[]) {
   if (rows.length === 0) return;
-  db.writeRows({ contexts: rows });
+  Db.writeRows({ contexts: rows });
   const byId = new Map(get().contexts.map((c) => [c.id, c]));
 
   for (const row of rows) {
@@ -193,7 +193,7 @@ function commitContexts(rows: Context[]) {
   }
 
   const contexts = [...byId.values()];
-  set({ contexts, tree: tree.buildTree(contexts) });
+  set({ contexts, tree: Tree.buildTree(contexts) });
 }
 
 const toast = coreText.toast;
@@ -221,15 +221,15 @@ export interface ContextPatch {
 export const actions = {
   /** Switches to a context. `at` backdates the start. */
   start(contextId: ContextId, opts: { at?: number } = {}) {
-    const rows = timeline.start(entriesNow(), contextId, clock(), opts.at);
+    const rows = Timeline.start(entriesNow(), contextId, clock(), opts.at);
     commitEntries(rows, { kind: "start", label: toast.switched(nameOf(contextId)), contextId });
   },
 
   /** Stops the running entry. `at` backdates the stop. */
   stop(opts: { at?: number } = {}) {
     const entries = entriesNow();
-    const open = timeline.findOpen(entries);
-    const rows = timeline.stop(entries, clock(), opts.at);
+    const open = Timeline.findOpen(entries);
+    const rows = Timeline.stop(entries, clock(), opts.at);
     commitEntries(rows, {
       kind: "stop",
       label: toast.stopped(nameOf(open?.contextId ?? null)),
@@ -243,11 +243,11 @@ export const actions = {
    */
   back(opts: { at?: number } = {}) {
     const entries = entriesNow();
-    const id = timeline.previousContextId(entries);
+    const id = Timeline.previousContextId(entries);
 
     if (!id || get().tree.byId.get(id)?.hidden) return;
-    const running = timeline.findOpen(entries) !== null;
-    const rows = timeline.start(entries, id, clock(), opts.at);
+    const running = Timeline.findOpen(entries) !== null;
+    const rows = Timeline.start(entries, id, clock(), opts.at);
     commitEntries(rows, {
       kind: running ? "back" : "resume",
       label: (running ? toast.back : toast.resumed)(nameOf(id)),
@@ -269,8 +269,8 @@ export const actions = {
   },
 
   /** Edits an entry. `label` replaces the toast's generic "Entry updated". */
-  updateEntry(id: EntryId, patch: timeline.EntryPatch, label = toast.updated) {
-    const rows = timeline.update(entriesNow(), id, patch, clock());
+  updateEntry(id: EntryId, patch: Timeline.EntryPatch, label = toast.updated) {
+    const rows = Timeline.update(entriesNow(), id, patch, clock());
     const entry = rows.find((r) => r.id === id);
     commitEntries(rows, { kind: "edit", label, contextId: entry?.contextId ?? null });
   },
@@ -278,7 +278,7 @@ export const actions = {
   deleteEntry(id: EntryId) {
     const entries = entriesNow();
     const entry = entries.find((e) => e.id === id);
-    const rows = timeline.remove(entries, id, clock());
+    const rows = Timeline.remove(entries, id, clock());
     commitEntries(rows, {
       kind: "delete",
       label: toast.deleted(nameOf(entry?.contextId ?? null)),
@@ -288,17 +288,17 @@ export const actions = {
 
   /** Creates an entry for [from, to], clamped to the gap it falls into. */
   fillGap(contextId: ContextId, from: number, to: number) {
-    const rows = timeline.fillGap(entriesNow(), contextId, from, to, clock());
+    const rows = Timeline.fillGap(entriesNow(), contextId, from, to, clock());
     commitEntries(rows, { kind: "fill", label: toast.added(nameOf(contextId)), contextId });
   },
 
   /**
    * Logs a past block for [from, to] over whatever is there, trimming or replacing it
-   * (see `timeline.place`). A null `contextId` leaves the block untracked. `previewPlace`
+   * (see `Timeline.place`). A null `contextId` leaves the block untracked. `previewPlace`
    * says what that will do.
    */
   place(contextId: ContextId | null, from: number, to: number) {
-    const rows = timeline.place(entriesNow(), contextId, from, to, clock());
+    const rows = Timeline.place(entriesNow(), contextId, from, to, clock());
 
     const label =
       contextId === null
@@ -317,9 +317,9 @@ export const actions = {
    * Creates a context. Pass an `id` from `newContextId()` when a preview needs to know it
    * before the context exists; otherwise one is generated.
    */
-  createContext(input: Omit<tree.NewContextInput, "id"> & { id?: ContextId }): ContextId {
+  createContext(input: Omit<Tree.NewContextInput, "id"> & { id?: ContextId }): ContextId {
     const id = input.id ?? newContextId();
-    commitContexts(tree.createContext(get().contexts, { ...input, id }, Date.now()));
+    commitContexts(Tree.createContext(get().contexts, { ...input, id }, Date.now()));
 
     return id;
   },
@@ -335,11 +335,11 @@ export const actions = {
 
   /** Moves a context under `parentId` (null for root) at `index` among its siblings. */
   moveContext(id: ContextId, parentId: ContextId | null, index = Number.MAX_SAFE_INTEGER) {
-    commitContexts(tree.moveContext(get().contexts, id, parentId, index, Date.now()));
+    commitContexts(Tree.moveContext(get().contexts, id, parentId, index, Date.now()));
   },
 
   pin(id: ContextId) {
-    const slot = tree.nextFreePin(get().contexts);
+    const slot = Tree.nextFreePin(get().contexts);
     updateContextRow(id, (c, now) =>
       c.pinPosition === null ? { ...c, pinPosition: slot, updatedAt: now } : c,
     );
@@ -351,20 +351,20 @@ export const actions = {
 
   /** Moves a pinned tile to `slot`, swapping with whatever is there. */
   movePin(id: ContextId, slot: number) {
-    commitContexts(tree.movePin(get().contexts, id, slot, Date.now()));
+    commitContexts(Tree.movePin(get().contexts, id, slot, Date.now()));
   },
 
   archive(id: ContextId) {
-    updateContextRow(id, tree.archive);
+    updateContextRow(id, Tree.archive);
   },
 
   unarchive(id: ContextId) {
-    updateContextRow(id, tree.unarchive);
+    updateContextRow(id, Tree.unarchive);
   },
 
   /** Deletes a context without entries or children, and archives any other. */
   deleteContext(id: ContextId): "deleted" | "archived" {
-    if (tree.canDelete(get().contexts, get().entries, id)) {
+    if (Tree.canDelete(get().contexts, get().entries, id)) {
       updateContextRow(id, (c, now) => ({
         ...c,
         deletedAt: now,
@@ -375,14 +375,14 @@ export const actions = {
       return "deleted";
     }
 
-    updateContextRow(id, tree.archive);
+    updateContextRow(id, Tree.archive);
 
     return "archived";
   },
 
   /** Stores a UI preference; null removes it. See `usePref`. */
   setPref(key: string, value: Json) {
-    db.setMeta(`${PREF_PREFIX}${key}`, value === null ? null : JSON.stringify(value));
+    Db.setMeta(`${PREF_PREFIX}${key}`, value === null ? null : JSON.stringify(value));
     const prefs = { ...get().prefs };
 
     if (value === null) delete prefs[key];
@@ -445,7 +445,7 @@ export const actions = {
       };
     }
 
-    db.writeRows({ daysOff: [row] });
+    Db.writeRows({ daysOff: [row] });
     const others = get().daysOff.filter((o) => o.id !== row.id);
     set({
       daysOff:
@@ -460,22 +460,22 @@ export const actions = {
     actions.replaceAll({ contexts, entries, daysOff });
 
     for (const [key, value] of Object.entries(prefs))
-      db.setMeta(`${PREF_PREFIX}${key}`, JSON.stringify(value));
+      Db.setMeta(`${PREF_PREFIX}${key}`, JSON.stringify(value));
     set({ prefs: { ...get().prefs, ...prefs } });
   },
 
   /** Replaces all data with the given rows. Used by restore, sample data and erase. */
   replaceAll(data: { contexts: Context[]; entries: Entry[]; daysOff?: DayOff[] }) {
-    db.eraseAll();
-    db.writeRows(data);
+    Db.eraseAll();
+    Db.writeRows(data);
     const contexts = data.contexts.filter((c) => c.deletedAt === null);
     set({
       contexts,
-      entries: timeline.applyRows([], data.entries),
+      entries: Timeline.applyRows([], data.entries),
       daysOff: (data.daysOff ?? [])
         .filter((o) => o.deletedAt === null)
         .sort((a, b) => a.day.localeCompare(b.day)),
-      tree: tree.buildTree(contexts),
+      tree: Tree.buildTree(contexts),
       lastAction: null,
     });
   },

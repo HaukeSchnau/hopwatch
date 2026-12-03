@@ -17,7 +17,7 @@ import {
 } from "@shopify/react-native-skia";
 import { type ReactNode, useMemo } from "react";
 
-import { alpha, mix } from "../theme";
+import { alpha, mix } from "#/jelly/theme";
 import { type BodyGeo, widthOf } from "./bodies";
 import type { Lod } from "./face";
 import { CandyPath, gold, INK, ivory, leaf, plum, type Tones, white } from "./paint";
@@ -791,7 +791,23 @@ export function TopperBack(props: TopperProps) {
       return <BearEars {...props} />;
     case "bunnyEars":
       return <BunnyEars {...props} />;
-    default:
+    case "none":
+    case "tuft":
+    case "sprout":
+    case "flower":
+    case "antenna":
+    case "horns":
+    case "dogEars":
+    case "bow":
+    case "partyHat":
+    case "chefHat":
+    case "crown":
+    case "headphones":
+    case "halo":
+    case "sweatband":
+    case "gradCap":
+    case "beanie":
+    case "propeller":
       return null;
   }
 }
@@ -831,7 +847,10 @@ export function TopperFront(props: TopperProps) {
       return <Beanie {...props} />;
     case "propeller":
       return <Propeller {...props} />;
-    default:
+    case "none":
+    case "catEars":
+    case "bearEars":
+    case "bunnyEars":
       return null;
   }
 }

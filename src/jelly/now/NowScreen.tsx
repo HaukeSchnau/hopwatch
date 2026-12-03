@@ -6,11 +6,11 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useRunning } from "@/core";
+import { useRunning } from "#/core";
 
-import { ScreenTab } from "../showing";
-import { alpha, useTheme } from "../theme";
-import { Toast } from "../Toast";
+import { ScreenTab } from "#/jelly/showing";
+import { alpha, useTheme } from "#/jelly/theme";
+import { Toast } from "#/jelly/Toast";
 import { BackPill } from "./BackPill";
 import { FlyerLayer } from "./Flyer";
 import { Grid } from "./Grid";

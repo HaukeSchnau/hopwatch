@@ -56,18 +56,18 @@ import {
   startOfWeek,
   useNow,
   useSlackLink,
-} from "@/core";
-import { stuffText } from "@/i18n/stuff";
+} from "#/core";
+import { stuffText } from "#/i18n/stuff";
 
-import { lookFor } from "../character/derive";
-import { LookEditor } from "../character/LookEditor";
-import { saveSuggestedLook, suggestForContext, useModelAvailable } from "../character/suggest";
-import { buzz } from "../feedback";
-import { EMOJI_SUGGESTIONS } from "../fields";
-import { HostedRow, JellyForm } from "../forms";
-import { suggestInput } from "../suggestions";
-import { pickerLocale } from "../sheets/parts";
-import { useTheme } from "../theme";
+import { lookFor } from "#/jelly/character/derive";
+import { LookEditor } from "#/jelly/character/LookEditor";
+import { saveSuggestedLook, suggestForContext, useModelAvailable } from "#/jelly/character/suggest";
+import { buzz } from "#/jelly/feedback";
+import { EMOJI_SUGGESTIONS } from "#/jelly/fields";
+import { HostedRow, JellyForm } from "#/jelly/forms";
+import { suggestInput } from "#/jelly/suggestions";
+import { pickerLocale } from "#/jelly/sheets/parts";
+import { useTheme } from "#/jelly/theme";
 import {
   type EditorTarget,
   Header,

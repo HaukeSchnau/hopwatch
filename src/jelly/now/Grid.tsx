@@ -18,19 +18,19 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-import { actions, type ContextId, type ResolvedContext, useNow, usePinned } from "@/core";
-import { menuText } from "@/i18n/menus";
-import { nowText } from "@/i18n/now";
+import { actions, type ContextId, type ResolvedContext, useNow, usePinned } from "#/core";
+import { menuText } from "#/i18n/menus";
+import { nowText } from "#/i18n/now";
 
-import { Character } from "../Character";
-import { hashSeed } from "../geometry";
-import { sleep, useFace, wake } from "../Gummy";
-import { Menu } from "../Menu";
-import { onStartMenu, useStartMenu } from "../menus";
-import { Mould } from "../Mould";
-import { useShowing } from "../showing";
-import { rounded, springs, text, useTheme } from "../theme";
-import { Squishy, useWiggle } from "../ui";
+import { Character } from "#/jelly/Character";
+import { hashSeed } from "#/jelly/geometry";
+import { sleep, useFace, wake } from "#/jelly/Gummy";
+import { Menu } from "#/jelly/Menu";
+import { onStartMenu, useStartMenu } from "#/jelly/menus";
+import { Mould } from "#/jelly/Mould";
+import { useShowing } from "#/jelly/showing";
+import { rounded, springs, text, useTheme } from "#/jelly/theme";
+import { Squishy, useWiggle } from "#/jelly/ui";
 import { isAway, noteSource, tileKey, useAnchor, useChoreo } from "./choreo";
 
 const COLUMNS = 3;

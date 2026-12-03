@@ -1,11 +1,11 @@
 // The day-off pill on iOS: a small bordered capsule that opens a native menu. Logic and
-// choices: dayOff.ts. Android: DayOffPill.android.tsx.
+// choices: day-off.ts. Android: DayOffPill.android.tsx.
 
 import { Button, Host, Menu } from "@expo/ui/swift-ui";
 import { buttonBorderShape, buttonStyle, controlSize, tint } from "@expo/ui/swift-ui/modifiers";
 
-import { useTheme } from "../theme";
-import { dayOffChoices, useDayOffPill } from "./dayOff";
+import { useTheme } from "#/jelly/theme";
+import { dayOffChoices, useDayOffPill } from "./day-off";
 
 export function DayOffPill({ dayStart }: { dayStart: number }) {
   const t = useTheme();

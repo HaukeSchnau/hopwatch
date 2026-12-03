@@ -1,12 +1,14 @@
 import { fileURLToPath } from "node:url";
 
+import { Preset } from "@schnau/oxlint";
 import { defineConfig } from "vite-plus";
+
+// The code Metro bundles for the phone: the entry, the app and its native modules' JavaScript.
+const device = ["index.ts", "src/**", "modules/**"];
 
 export default defineConfig({
   fmt: {
     ignorePatterns: [
-      // Vendored as upstream wrote it, so the next re-vendor is a plain copy.
-      "tools/oxlint/anti-slop/**",
       // Written by scripts/site-jellies/data.gen.ts.
       "site/jelly-data.js",
       // Hand-written pages that go out as they are. oxfmt's HTML printer adds whitespace between
@@ -19,154 +21,83 @@ export default defineConfig({
     sortPackageJson: {},
   },
   lint: {
+    extends: [
+      Preset.base({
+        // Reads the model command and a phrase filter from the environment.
+        configModules: ["scripts/sentence-eval.ts"],
+      }),
+      Preset.react({ files: device }),
+      Preset.expo({ files: device }),
+    ],
     ignorePatterns: [
-      // Calder's own TypeScript project, with a tsconfig package the workspace doesn't install.
-      ".calder",
-      // Vendored as upstream wrote it; upstream lints and tests it.
-      "tools/oxlint/anti-slop",
+      ...Preset.ignorePatterns,
       // Written by scripts/site-jellies/data.gen.ts.
       "site/jelly-data.js",
     ],
-    plugins: ["eslint", "oxc", "react", "typescript", "unicorn"],
-    jsPlugins: [
-      { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
-      { name: "anti-slop", specifier: "./tools/oxlint/anti-slop/index.ts" },
-      { name: "anti-slop-effect", specifier: "./tools/oxlint/anti-slop/effect/index.ts" },
-    ],
-    categories: {
-      correctness: "error",
-      perf: "error",
-      suspicious: "error",
-    },
+    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: {
       "vite-plus/prefer-vite-plus-imports": "error",
 
-      "eslint/eqeqeq": "error",
-      "react/rules-of-hooks": "error",
-      "typescript/consistent-type-imports": "error",
-      "typescript/no-explicit-any": "error",
-      "typescript/no-non-null-assertion": "error",
-      "unicorn/prefer-node-protocol": "error",
+      // Expo Router's entry registers the app as a side effect.
+      "import/no-unassigned-import": ["error", { allow: ["expo-router/entry"] }],
 
-      "oxc/no-accumulating-spread": "error",
-      "anti-slop/no-array-filter-map": "error",
-      "anti-slop/no-chained-type-assertions": "error",
-      "anti-slop/no-conditional-empty-object-spread": "error",
-      "anti-slop/no-known-value-widening": "error",
-      "anti-slop/no-module-mocking": "error",
-      "anti-slop/no-object-parameters": "error",
-      "anti-slop/no-reduce-accumulator-copy": "error",
-      "anti-slop/no-reflect-apply": "error",
-      "anti-slop/no-reflect-get": "error",
-      "anti-slop/no-shape-in-symbol-names": "error",
-      "anti-slop/no-unknown-returns": "error",
-      "anti-slop/no-unknown-type-aliases": "error",
-      "anti-slop/no-widen-then-assert": "error",
-      "anti-slop/require-readable-spacing": "error",
-
-      // Reusing a precise name in a nested callback reads better, and TypeScript resolves the
-      // scopes. 23 findings.
-      // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-shadow.html
-      "eslint/no-shadow": "off",
-
-      // Sequential awaits are deliberate: App Store uploads and their polling run in order, and the
-      // on-device model answers one request at a time. 6 findings.
-      // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-await-in-loop.html
-      "eslint/no-await-in-loop": "off",
-
-      // It asks a function that returns a value on one path to return one on all, which React's
-      // effect callbacks and the site's event handlers don't; `noImplicitReturns` covers missing
-      // returns. 29 findings.
-      // https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-return.html
-      "typescript/consistent-return": "off",
-
-      // Small immutable updates read better as spreads than as mutation. 4 findings.
-      // https://oxc.rs/docs/guide/usage/linter/rules/oxc/no-map-spread.html
-      "oxc/no-map-spread": "off",
-
-      // A small helper beside its only caller reads better than one hoisted for a tiny allocation.
-      // 44 findings.
-      // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/consistent-function-scoping.html
-      "unicorn/consistent-function-scoping": "off",
-
-      // Both push toward `toSorted` and `toReversed`, which Hermes lacks. 27 and 1 findings.
-      // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-array-sort.html
-      "unicorn/no-array-sort": "off",
-      // https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-array-reverse.html
-      "unicorn/no-array-reverse": "off",
-
-      // src/core checks what it reads by hand: the backup import, saved JSON, SQLite rows, Slack's
-      // answers and the widgets' commands go through `typeof` checks and `Record<string, unknown>`,
-      // and IDs get their brand by a cast (`randomUUID() as EntryId`). Decoding them with schemas
-      // that mint the brands is a rewrite of those boundaries, which the casts wait for under both
-      // assertion rules. 76 findings (67 in src/core), 81, 55, 15 and 10. The `unknown` parameters
-      // also include `.catch` callbacks, whose reason would otherwise be `any`.
+      // src/core reads the backup, saved JSON, SQLite rows, Slack's answers and widget commands with
+      // `typeof` checks and `Record<string, unknown>`, and brands IDs by cast. Decoding them with
+      // schemas that mint the brands rewrites those boundaries. 81, 55, 15 and 10 findings.
       // https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-type-assertion.html
       "typescript/no-unsafe-type-assertion": "off",
-      // https://github.com/dmmulroy/anti-slop/blob/63dbb09/src/rules/require-safety-comment-for-type-assertion.ts
-      "anti-slop/require-safety-comment-for-type-assertion": "off",
-      // https://github.com/dmmulroy/anti-slop/blob/63dbb09/src/rules/no-runtime-typeof.ts
+      // https://github.com/dmmulroy/anti-slop/blob/13909c9/src/rules/no-runtime-typeof.ts
       "anti-slop/no-runtime-typeof": "off",
-      // https://github.com/dmmulroy/anti-slop/blob/63dbb09/src/rules/no-unknown-parameters.ts
+      // https://github.com/dmmulroy/anti-slop/blob/13909c9/src/rules/no-unknown-parameters.ts
       "anti-slop/no-unknown-parameters": "off",
-      // https://github.com/dmmulroy/anti-slop/blob/63dbb09/src/rules/no-unsafe-dictionary-type.ts
+      // https://github.com/dmmulroy/anti-slop/blob/13909c9/src/rules/no-unsafe-dictionary-type.ts
       "anti-slop/no-unsafe-dictionary-type": "off",
-
-      // React Compiler memoizes these values (`experiments.reactCompiler` in app.json). 1 finding.
-      // https://oxc.rs/docs/guide/usage/linter/rules/react/no-object-type-as-default-prop.html
-      "react/no-object-type-as-default-prop": "off",
 
       // Some effects run on purpose only when one value changes, not on every value they read:
       // resetting a drag when `seg.start` moves (Timeline.tsx), starting a flight on `flight.key`
-      // and `go` (Flyer.tsx), saving a jelly's name when its editor closes (editor.tsx). Both
-      // rules report them, 4 and 3 findings.
+      // and `go` (Flyer.tsx), saving a jelly's name when its editor closes (editor.tsx). 5 findings.
       // https://oxc.rs/docs/guide/usage/linter/rules/react/exhaustive-effect-dependencies.html
       "react/exhaustive-effect-dependencies": "off",
-      // https://oxc.rs/docs/guide/usage/linter/rules/react/exhaustive-deps.html
-      "react/exhaustive-deps": "off",
-
-      // Gesture Handler and Skia build with capitalized factories (`Gesture.Pan()`,
-      // `Skia.Matrix()`), which it takes for components called as functions. 5 findings.
-      // https://oxc.rs/docs/guide/usage/linter/rules/react/capitalized-calls.html
-      "react/capitalized-calls": "off",
 
       // Each finding is a fixed list whose position is its identity: a face's two eyes, a coat's
       // seeded spots, confetti, grid slots and swatch rows. 14 findings.
       // https://oxc.rs/docs/guide/usage/linter/rules/react/no-array-index-key.html
       "react/no-array-index-key": "off",
 
-      // React Native styles are objects or arrays of them. 67 findings.
-      // https://oxc.rs/docs/guide/usage/linter/rules/react/style-prop-object.html
-      "react/style-prop-object": "off",
-
-      // The automatic JSX runtime needs no React import. 1402 findings.
-      // https://oxc.rs/docs/guide/usage/linter/rules/react/react-in-jsx-scope.html
-      "react/react-in-jsx-scope": "off",
+      // @expo/ui's SwiftUI and Material `Button` takes `role` as the button's kind (`destructive`,
+      // `close`), which it reads as an ARIA role. 5 findings.
+      // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/aria-role.html
+      "jsx-a11y/aria-role": "off",
     },
     overrides: [
       {
         // The UI and the website draw: a shape there is the dial's beans, a jelly's mouth or a
         // SwiftUI and Material shape (`buttonBorderShape`, `shapes.circle()`). 43 findings.
-        // https://github.com/dmmulroy/anti-slop/blob/63dbb09/src/rules/no-shape-in-symbol-names.ts
+        // https://github.com/dmmulroy/anti-slop/blob/13909c9/src/rules/no-shape-in-symbol-names.ts
         files: ["src/jelly/**", "site/**"],
         rules: { "anti-slop/no-shape-in-symbol-names": "off" },
       },
       {
-        // The Alchemy stack is the only Effect code. The app is plain TypeScript.
-        files: ["alchemy.run.ts"],
-        rules: {
-          "anti-slop-effect/no-manual-effect-error-tag": "error",
-          "anti-slop-effect/no-manual-tag-comparison": "error",
-          "anti-slop-effect/no-manual-tagged-construction": "error",
-          "anti-slop-effect/no-service-constructor-imports": "error",
-          "anti-slop-effect/prefer-effect-match": "error",
-        },
+        // Expo's fingerprint hashes the config plugins, so trimming their comments would ship new
+        // store builds. 3 findings.
+        files: ["plugins/**"],
+        rules: { "schnau/no-low-value-comments": "off" },
+      },
+      {
+        // Without Effect there is no typed error channel to move these to. The App Store script and
+        // the config plugins stop with a message, Slack's Web API failures travel as `SlackError`
+        // through promises, and the rest guard invariants the types can't see. 15 findings.
+        files: [
+          "plugins/**",
+          "scripts/app-store.mjs",
+          "src/core/sample.ts",
+          "src/core/slack-link.ts",
+          "src/jelly/character/bodies.ts",
+          "src/jelly/geometry.ts",
+        ],
+        rules: { "schnau/no-throwing-errors": "off" },
       },
     ],
-    options: {
-      typeAware: true,
-      typeCheck: true,
-    },
   },
   resolve: {
     tsconfigPaths: true,

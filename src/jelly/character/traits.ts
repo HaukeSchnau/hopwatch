@@ -2,7 +2,7 @@
 // be derived, rerolled and edited one trait at a time. Values are stored in preferences,
 // so renaming or removing one only makes stored looks fall back to the derived trait.
 
-import type { Json } from "@/core";
+import type { Json } from "#/core";
 
 export const bodies = [
   "blob",

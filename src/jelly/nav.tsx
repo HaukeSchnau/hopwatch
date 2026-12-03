@@ -5,7 +5,7 @@ import { Stack, useRoute } from "expo-router";
 import type { AndroidSymbol, SFSymbol } from "expo-symbols";
 import { type ImageSourcePropType, Platform, View } from "react-native";
 
-import { useRunning } from "@/core";
+import { useRunning } from "#/core";
 
 import { MiniPlayerCard } from "./MiniPlayer";
 import { ScreenTab } from "./showing";
@@ -26,14 +26,10 @@ export const sheet = (detents: number[] | "fitToContents", background: string) =
   }) as const;
 
 /**
- * The stack inside a tab: a transparent native header over the page, its buttons tinted
- * with the running jelly's candy color. The toast lives here, above the stack's native
- * views, and rises above the mini player that shows while something runs.
- *
- * Android's header is solid instead, so pages start below it and the status bar, and the
- * mini player is a card under the stack (see MiniPlayerCard).
- *
- * As a tab's screen, it tells the screens inside which tab they're in (see showing.ts).
+ * The stack inside a tab: a transparent native header over the page, tinted with the running
+ * jelly's color, and the toast above the stack's native views. Android's header is solid, so pages
+ * start below it, and its mini player is a card under the stack (MiniPlayerCard). As a tab's
+ * screen, it tells the screens inside which tab they're in (showing.ts).
  */
 export function TabStack() {
   const t = useTheme();

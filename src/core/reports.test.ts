@@ -19,7 +19,7 @@ import {
 } from "./reports";
 import { sampleData } from "./sample";
 import { addDays, dayKey, HOUR, MINUTE, startOfDay, startOfWeek } from "./time";
-import { buildTree } from "./tree";
+import { Tree } from "./Tree";
 import { offDaysOf } from "./workdays";
 
 const context = (id: string, parentId: string | null, extra: Partial<Context> = {}): Context => ({
@@ -61,7 +61,7 @@ const entry = (contextId: string, start: number, end: number | null): Entry => (
 // A Monday at local midnight, whatever the test machine's time zone.
 const monday = startOfWeek(new Date(2026, 8, 23, 12).getTime());
 
-const tree = buildTree([
+const tree = Tree.buildTree([
   context("job", null, { weeklyTargetMinutes: 40 * 60 }),
   context("meetings", "job"),
   context("clients", null),
@@ -198,7 +198,7 @@ describe("job hours", () => {
     deletedAt: null,
   });
 
-  const jobTree = buildTree([
+  const jobTree = Tree.buildTree([
     context("job", null, {
       weeklyTargetMinutes: 40 * 60,
       workDays: MONDAY_TO_FRIDAY,

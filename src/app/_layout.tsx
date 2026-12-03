@@ -5,21 +5,21 @@ import { useEffect } from "react";
 import { LogBox } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
-import { startEveningCheck } from "@/core/evening";
-import { startNudges } from "@/core/nudges";
-import { initStore } from "@/core/store";
-import { useDressUp } from "@/jelly/character/suggest";
-import { sheet } from "@/jelly/nav";
-import { useTheme } from "@/jelly/theme";
-import { devLaunchRoute } from "@/shell/dev-route";
-import { useHideSplash } from "@/shell/splash";
-import { startUpdates } from "@/shell/updates";
-import { startSurfaces } from "@/widgets/surfaces";
-import { startRunningNotification } from "@/widgets/running-notification";
-import { startShortcuts } from "@/widgets/shortcuts";
+import { startEveningCheck } from "#/core/evening";
+import { startNudges } from "#/core/nudges";
+import { initStore } from "#/core/store";
+import { useDressUp } from "#/jelly/character/suggest";
+import { sheet } from "#/jelly/nav";
+import { useTheme } from "#/jelly/theme";
+import { devLaunchRoute } from "#/shell/dev-route";
+import { useHideSplash } from "#/shell/splash";
+import { startUpdates } from "#/shell/updates";
+import { startSurfaces } from "#/widgets/surfaces";
+import { startRunningNotification } from "#/widgets/running-notification";
+import { startShortcuts } from "#/widgets/shortcuts";
 
 // The last resort if the frame itself fails; each route also exports its own.
-export { ErrorScreen as ErrorBoundary } from "@/jelly/ErrorScreen";
+export { ErrorScreen as ErrorBoundary } from "#/jelly/ErrorScreen";
 
 void SplashScreen.preventAutoHideAsync();
 

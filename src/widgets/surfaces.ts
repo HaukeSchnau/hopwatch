@@ -1,9 +1,7 @@
-// The app's side of switching from anywhere (src/core/remote.ts). It publishes the
-// snapshot native surfaces show, on every change to entries or jellies, and replays the
-// taps they queue: at launch, when a tap comes in while the app runs, and on every return
-// to the foreground. On iOS the snapshot feeds the Live Activity, the widgets, the
-// controls and Siri, whose app-side code (native/ios/AppSurfaces.swift) catches up on
-// each write.
+// The app's side of switching from anywhere (src/core/remote.ts): it publishes the snapshot native
+// surfaces show on every change to entries or jellies, and replays the taps they queue at launch,
+// on a tap while the app runs and on every return to the foreground. On iOS the snapshot feeds the
+// Live Activity, widgets, controls and Siri, whose app side is native/ios/AppSurfaces.swift.
 
 import { systemSurfaces } from "@modules/system-surfaces";
 import { AppState } from "react-native";
@@ -18,10 +16,10 @@ import {
   snapshotOf,
   syncSlack,
   useHopwatch,
-} from "@/core";
-import { coreText } from "@/i18n/core";
-import { widgetText } from "@/i18n/widgets";
-import { darkTheme, lightTheme, mix } from "@/jelly/theme";
+} from "#/core";
+import { coreText } from "#/i18n/core";
+import { widgetText } from "#/i18n/widgets";
+import { darkTheme, lightTheme, mix } from "#/jelly/theme";
 
 const day = lightTheme.c;
 const night = darkTheme.c;

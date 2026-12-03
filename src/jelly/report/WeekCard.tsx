@@ -18,13 +18,13 @@ import {
   type TotalsNode,
   useNow,
   useWeekReport,
-} from "@/core";
-import { weekText } from "@/i18n/week";
+} from "#/core";
+import { weekText } from "#/i18n/week";
 
-import { Character } from "../Character";
-import { buzz } from "../feedback";
-import { rounded, tabular, text, useTheme } from "../theme";
-import { JellyButton } from "../ui";
+import { Character } from "#/jelly/Character";
+import { buzz } from "#/jelly/feedback";
+import { rounded, tabular, text, useTheme } from "#/jelly/theme";
+import { JellyButton } from "#/jelly/ui";
 import { pack } from "./pack";
 import { useWeekSummary } from "./summary";
 

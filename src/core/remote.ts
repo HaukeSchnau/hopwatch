@@ -1,23 +1,12 @@
-// Switching from anywhere. Taps on the Live Activity, widgets, Control Center controls,
-// Siri, and Android's notification, tile and widget can happen while the app is closed.
-// The native code that handles them can't use SQLite or the timeline's rules, so each tap
-// appends a command to a queue: a start or a stop, stamped with the tap time and the entry
-// that was open then. The app replays the queue here through timeline.ts, which stays the
-// only writer of entries.
-//
-// A command applies only while the open entry is still the one it saw and nothing was
-// recorded after the tap. Anything else means the app moved on since, or already replayed
-// it before a crash, and the app wins. A start
-// keeps the entry id native code made for it, so the Live Activity, the nudge and Slack
-// stay keyed to the same entry, and a second replay finds it open and drops itself.
-//
-// The other direction is the snapshot: what native surfaces show, published by the app on
-// every change (see src/widgets/surfaces.ts).
+// Switching from anywhere. Taps on the Live Activity, widgets, controls, Siri and Android's
+// notification, tile and widget can come while the app is closed, so native code queues each as a
+// command, and the app replays them here through Timeline.ts. The snapshot goes the other way:
+// what native surfaces show, published on every change (src/widgets/surfaces.ts).
 
 import type { ContextId, Entry, EntryId, Hue } from "./model";
 import { type SlackWire, slackWire } from "./slack";
-import * as timeline from "./timeline";
-import type { ContextTree } from "./tree";
+import { Timeline } from "./Timeline";
+import type { Tree } from "./Tree";
 
 export interface RemoteCommand {
   /** Taps replay in this order. */
@@ -96,26 +85,27 @@ export function parseCommand(json: string): RemoteCommand | null {
 }
 
 /**
- * The rows one command writes, or null when it no longer applies: the open entry changed,
- * the timeline already reaches past the tap, or its jelly is gone or archived.
- * `clock.newId` makes ids for anything but the started entry, which keeps the command's.
+ * The rows one command writes, or null when the app moved on since the tap or already replayed it
+ * before a crash: the open entry changed, the timeline reaches past the tap, or its jelly is gone or
+ * archived. A start keeps the entry id native code made, so the Live Activity, the nudge and Slack
+ * stay keyed to it and a second replay drops itself; `clock.newId` makes all other ids.
  */
 export function replay(
   entries: readonly Entry[],
-  tree: ContextTree,
+  tree: Tree.ContextTree,
   command: RemoteCommand,
-  clock: timeline.Clock,
+  clock: Timeline.Clock,
 ): Entry[] | null {
-  const open = timeline.findOpen(entries);
+  const open = Timeline.findOpen(entries);
 
   if ((open?.id ?? null) !== command.expectOpen) return null;
   const at = Math.min(command.at, clock.now);
 
   // Time recorded after the tap means the app moved on without it. Replaying it then would
   // cut that time away: a start carves everything after it.
-  if (entries.some((e) => timeline.isLive(e) && (e.endUtc ?? e.startUtc) > at)) return null;
+  if (entries.some((e) => Timeline.isLive(e) && (e.endUtc ?? e.startUtc) > at)) return null;
 
-  if (command.kind === "stop") return open ? timeline.stop(entries, clock, at) : null;
+  if (command.kind === "stop") return open ? Timeline.stop(entries, clock, at) : null;
   const context = command.contextId ? tree.byId.get(command.contextId) : undefined;
 
   if (!context || context.hidden || !command.entryId) return null;
@@ -128,7 +118,7 @@ export function replay(
     return id;
   };
 
-  return timeline.start(entries, context.id, { ...clock, newId }, at);
+  return Timeline.start(entries, context.id, { ...clock, newId }, at);
 }
 
 /** A color for light and for dark appearance, as hex. */
@@ -196,14 +186,14 @@ const RECENT = 12;
  */
 export function snapshotOf(
   entries: readonly Entry[],
-  tree: ContextTree,
+  tree: Tree.ContextTree,
   colors: (hue: Hue) => JellyColors,
   paint: Paint,
   strings: Record<string, string>,
 ): Snapshot {
-  const open = timeline.findOpen(entries);
-  const back = timeline.previousContextId(entries);
-  const live = entries.filter(timeline.isLive);
+  const open = Timeline.findOpen(entries);
+  const back = Timeline.previousContextId(entries);
+  const live = entries.filter(Timeline.isLive);
 
   return {
     version: 1,

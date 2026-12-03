@@ -1,8 +1,7 @@
-// Typed logging in the pick sheet: "2h deep work this morning", "lunch 12:30 to 13:15",
-// "stopped at 5". Apple's on-device model pulls the parts out of the sentence and
-// src/core/sentence.ts turns them into a plan. A row under "Find a jelly" says what it
-// understood, and a card shows what will change before anything does, in the same words
-// as the backdating menus. Without the model none of this shows up.
+// Typed logging in the pick sheet: "2h deep work this morning", "lunch 12:30 to 13:15". Apple's
+// on-device model pulls the parts out of the sentence, src/core/sentence.ts turns them into a
+// plan, and a card shows the change in the backdating menus' words before anything changes.
+// Without the model none of this shows up.
 
 import { generate, lastFailure } from "@modules/on-device-model";
 import { SymbolView } from "expo-symbols";
@@ -33,13 +32,13 @@ import {
   useNow,
   useHopwatch,
   useTree,
-} from "@/core";
-import { sheetsText } from "@/i18n/sheets";
+} from "#/core";
+import { sheetsText } from "#/i18n/sheets";
 
-import { buzz, play } from "../feedback";
-import { stopConsequence } from "../menus";
-import { tabular, text, useTheme } from "../theme";
-import { JellyButton, Squishy } from "../ui";
+import { buzz, play } from "#/jelly/feedback";
+import { stopConsequence } from "#/jelly/menus";
+import { tabular, text, useTheme } from "#/jelly/theme";
+import { JellyButton, Squishy } from "#/jelly/ui";
 import { pastAt, SheetHeader } from "./parts";
 import { TimeChip } from "./time";
 

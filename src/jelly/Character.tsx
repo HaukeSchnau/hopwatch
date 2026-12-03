@@ -8,7 +8,7 @@ import type { StyleProp, ViewStyle } from "react-native";
 import { StyleSheet, Text, View } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 
-import type { ResolvedContext } from "@/core";
+import type { ResolvedContext } from "#/core";
 
 import type { LookSource } from "./character/derive";
 import { useLook } from "./character/look";

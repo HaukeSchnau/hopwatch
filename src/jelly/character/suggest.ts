@@ -14,7 +14,7 @@ import {
   type Json,
   type ResolvedContext,
   useHopwatch,
-} from "@/core";
+} from "#/core";
 
 import {
   isCurrent,

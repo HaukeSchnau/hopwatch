@@ -2,10 +2,10 @@
 // user marked, or a public holiday), and marking it. It only shows once some jelly counts
 // days off (job hours), or when the day is off anyway.
 
-import { actions, dayKey, type DayOffKind, isJobHours, useDayOff, useTree } from "@/core";
-import { dayText } from "@/i18n/day";
+import { actions, dayKey, type DayOffKind, isJobHours, useDayOff, useTree } from "#/core";
+import { dayText } from "#/i18n/day";
 
-import { buzz } from "../feedback";
+import { buzz } from "#/jelly/feedback";
 
 const s = dayText.dayOff;
 

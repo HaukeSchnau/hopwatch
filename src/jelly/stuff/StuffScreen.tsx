@@ -1,8 +1,6 @@
-// Stuff: every jelly in a native list under a large title, with search, the settings gear
-// and "+" in the header. Tap a jelly to edit it, swipe to pin, start or archive it, hold
-// for the native menu (start, backdated starts, add inside, move, delete). Starting lives
-// on Now; here it's one menu away, so a near miss never starts anything. Archived jellies
-// hide behind a switch.
+// Stuff: every jelly in a native list under a large title. Tap a jelly to edit it, swipe to pin,
+// start or archive it, hold for the native menu. Starting lives on Now; here it's one menu away,
+// so a near miss never starts anything. Archived jellies hide behind a switch.
 
 import { router, Stack } from "expo-router";
 import { useState } from "react";
@@ -28,16 +26,16 @@ import {
   useNow,
   useRunning,
   useTree,
-} from "@/core";
-import { stuffText } from "@/i18n/stuff";
+} from "#/core";
+import { stuffText } from "#/i18n/stuff";
 
-import { Character } from "../Character";
-import { buzz, play } from "../feedback";
-import { Menu } from "../Menu";
-import { onStartMenu, useStartMenu } from "../menus";
-import { useHeaderIcon } from "../nav";
-import { alpha, headerFont, text, useTheme } from "../theme";
-import { Icon, type IconName } from "../ui";
+import { Character } from "#/jelly/Character";
+import { buzz, play } from "#/jelly/feedback";
+import { Menu } from "#/jelly/Menu";
+import { onStartMenu, useStartMenu } from "#/jelly/menus";
+import { useHeaderIcon } from "#/jelly/nav";
+import { alpha, headerFont, text, useTheme } from "#/jelly/theme";
+import { Icon, type IconName } from "#/jelly/ui";
 
 const edit = (id: string) => router.push({ pathname: "/context", params: { id } });
 

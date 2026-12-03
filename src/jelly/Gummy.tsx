@@ -1,8 +1,7 @@
-// The gummy: Jelly's character for a context, drawn with Skia. A body archetype in glossy
-// candy, a face that can sleep, wake, blink, look around and yawn, and whatever the look
-// adds (hats, ears, neckwear, a coat). Everything is drawn in a 100-unit box scaled to
-// `size`; body motion (hops, tilts, puffs) happens on the wrapping view in Character, so
-// the Skia picture only redraws for face animations.
+// The gummy: Jelly's character for a context, drawn with Skia in a 100-unit box scaled to `size`.
+// A glossy body archetype, a face that sleeps, wakes, blinks, looks around and yawns, and what the
+// look adds. Body motion (hops, tilts, puffs) happens on the wrapping view in Character, so the
+// Skia picture redraws only for face animations.
 
 import {
   BlurMask,
@@ -28,7 +27,7 @@ import {
   withTiming,
 } from "react-native-reanimated";
 
-import type { Hue } from "@/core";
+import type { Hue } from "#/core";
 
 import { type BodyGeo, bodyGeo, UNIT } from "./character/bodies";
 import { Cheeks, EyesPart, type Lod, MouthPart, mouthDrop } from "./character/face";

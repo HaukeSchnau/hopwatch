@@ -1,12 +1,7 @@
-// Expo's fingerprint of the native app: the runtime version an over-the-air update must match
-// (runtimeVersion in app.json), and what decides in CI whether a commit needs new store builds
-// (.calder/ci.ts). Two adjustments to what it hashes:
-// - Build numbers stay out, since every store build stamps its own (app.config.ts). The version
-//   stays in, so a new version is a new binary.
-// - Native code that config plugins copy in, which only autolinked modules would bring in on
-//   their own: the app's Swift (plugins/with-app-surfaces.js), the widget extension
-//   (@bacons/apple-targets) and the icons only notifications use. Both platforms hash them, as
-//   the config has no per-platform sources.
+// Expo's fingerprint of the native app: the runtime version an over-the-air update must match, and
+// what tells CI a commit needs new store builds. Build numbers stay out, since every store build
+// stamps its own (app.config.ts), but the version stays in. Native code that config plugins copy
+// in (the app's Swift, the widget extension, notification icons) isn't autolinked, so it's added.
 const { version } = require("./app.json").expo;
 
 /** @type {import('expo/fingerprint').Config} */

@@ -5,14 +5,14 @@
 import { router } from "expo-router";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 
-import { actions, type ResolvedContext, useNow, useRecents } from "@/core";
-import { menuText } from "@/i18n/menus";
-import { nowText } from "@/i18n/now";
+import { actions, type ResolvedContext, useNow, useRecents } from "#/core";
+import { menuText } from "#/i18n/menus";
+import { nowText } from "#/i18n/now";
 
-import { Menu } from "../Menu";
-import { onStartMenu, useStartMenu } from "../menus";
-import { rounded, useTheme } from "../theme";
-import { CandySurface, Icon, Squishy } from "../ui";
+import { Menu } from "#/jelly/Menu";
+import { onStartMenu, useStartMenu } from "#/jelly/menus";
+import { rounded, useTheme } from "#/jelly/theme";
+import { CandySurface, Icon, Squishy } from "#/jelly/ui";
 import { beanKey, noteSource, useAnchor } from "./choreo";
 
 export function Recents() {

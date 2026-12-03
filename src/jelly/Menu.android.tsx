@@ -11,7 +11,7 @@ import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { buzz } from "./feedback";
 import { Dropdown, MenuLabel, MenuRow } from "./material";
 import type { MenuEntry, MenuItem, MenuProps } from "./Menu";
-import { menuSymbols } from "./menuSymbols";
+import { menuSymbols } from "./menu-symbols";
 import { preloadSymbolImages } from "./ui";
 
 preloadSymbolImages(Object.values(menuSymbols));

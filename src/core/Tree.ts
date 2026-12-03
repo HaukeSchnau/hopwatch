@@ -252,3 +252,5 @@ export function canDelete(
 
   return !hasChildren && !hasEntries;
 }
+
+export * as Tree from "./Tree.ts";

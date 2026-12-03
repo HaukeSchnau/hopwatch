@@ -3,7 +3,7 @@
 // the topic applies, so a new emoji or topic only changes the traits it brings and the jelly
 // stays recognisably itself.
 
-import { hashSeed, random } from "../geometry";
+import { hashSeed, random } from "#/jelly/geometry";
 import { dress, type Picked } from "./topics";
 import type { Body, Eyes, Look, Motion, Mouth, Neck, Surface, Topper } from "./traits";
 

@@ -11,10 +11,10 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-import { hues } from "@/core";
+import { hues } from "#/core";
 
-import { around, random } from "../geometry";
-import { lightTheme } from "../theme";
+import { around, random } from "#/jelly/geometry";
+import { lightTheme } from "#/jelly/theme";
 
 interface Piece {
   vx: number;

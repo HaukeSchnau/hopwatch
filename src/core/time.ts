@@ -2,8 +2,8 @@
 // current time zone; weeks start on Monday. Durations are shown as h:mm, never decimals.
 // Names of days and months are in the app's language.
 
-import { locale } from "@/i18n";
-import { coreText } from "@/i18n/core";
+import { locale } from "#/i18n";
+import { coreText } from "#/i18n/core";
 
 const text = coreText.time;
 
