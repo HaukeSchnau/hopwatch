@@ -11,7 +11,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
-import { type ResolvedContext, useTree } from "#/core";
+import { type Tree, useTree } from "#/core";
 
 import { Character } from "#/jelly/Character";
 import { sleep, useFace, wake } from "#/jelly/Gummy";
@@ -34,7 +34,7 @@ export function FlyerLayer() {
   );
 }
 
-function Flyer({ flight, context }: { flight: Flight; context: ResolvedContext }) {
+function Flyer({ flight, context }: { flight: Flight; context: Tree.ResolvedContext }) {
   const { from, to, kind } = flight;
   const size = Math.max(from.width, to.width, 1);
   const face = useFace(kind === "in" ? "asleep" : "awake");

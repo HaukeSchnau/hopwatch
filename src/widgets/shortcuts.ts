@@ -6,15 +6,7 @@
 import { type Shortcut, systemSurfaces } from "@modules/system-surfaces";
 import { Platform } from "react-native";
 
-import {
-  findOpen,
-  type HopwatchState,
-  previousContextId,
-  resumeLink,
-  startLink,
-  stopLink,
-  useHopwatch,
-} from "#/core";
+import { type HopwatchState, resumeLink, startLink, stopLink, Timeline, useHopwatch } from "#/core";
 import { androidText } from "#/i18n/android";
 import { lightTheme } from "#/jelly/theme";
 
@@ -25,9 +17,9 @@ const MAX_SHORTCUTS = 4;
 
 function describe(state: HopwatchState): Shortcut[] {
   const t = androidText.shortcuts;
-  const open = findOpen(state.entries);
+  const open = Timeline.findOpen(state.entries);
   const running = open ? state.tree.byId.get(open.contextId) : undefined;
-  const backId = previousContextId(state.entries);
+  const backId = Timeline.previousContextId(state.entries);
   const back = backId ? state.tree.byId.get(backId) : undefined;
   const shortcuts: Shortcut[] = [];
 

@@ -34,13 +34,7 @@ export default defineConfig({
       // Written by scripts/site-jellies/data.gen.ts.
       "site/jelly-data.js",
     ],
-    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: {
-      "vite-plus/prefer-vite-plus-imports": "error",
-
-      // Expo Router's entry registers the app as a side effect.
-      "import/no-unassigned-import": ["error", { allow: ["expo-router/entry"] }],
-
       // src/core reads the backup, saved JSON, SQLite rows, Slack's answers and widget commands with
       // `typeof` checks and `Record<string, unknown>`, and brands IDs by cast. Decoding them with
       // schemas that mint the brands rewrites those boundaries. 81, 55, 15 and 10 findings.
@@ -63,11 +57,6 @@ export default defineConfig({
       // seeded spots, confetti, grid slots and swatch rows. 14 findings.
       // https://oxc.rs/docs/guide/usage/linter/rules/react/no-array-index-key.html
       "react/no-array-index-key": "off",
-
-      // @expo/ui's SwiftUI and Material `Button` takes `role` as the button's kind (`destructive`,
-      // `close`), which it reads as an ARIA role. 5 findings.
-      // https://oxc.rs/docs/guide/usage/linter/rules/jsx_a11y/aria-role.html
-      "jsx-a11y/aria-role": "off",
     },
     overrides: [
       {

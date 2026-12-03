@@ -27,9 +27,9 @@ import {
   formatDayMonth,
   formatDuration,
   formatWeekday,
-  type ResolvedContext,
   type Running,
   startOfDay,
+  type Tree,
   useDayReport,
   useNow,
   useTree,
@@ -144,7 +144,7 @@ function BlobSpot({
   empty,
   onLand,
 }: {
-  shown: ResolvedContext | null;
+  shown: Tree.ResolvedContext | null;
   empty: boolean;
   onLand: () => void;
 }) {
@@ -271,7 +271,7 @@ function BlobSpot({
   );
 }
 
-function Readout({ context, since }: { context: ResolvedContext; since: number }) {
+function Readout({ context, since }: { context: Tree.ResolvedContext; since: number }) {
   const t = useTheme();
   const path = context.ancestors.map((a) => a.name).join(" › ");
 
@@ -316,7 +316,7 @@ function Idle() {
 }
 
 /** "since 09:12": tap to correct when it really started. */
-function Since({ context, since }: { context: ResolvedContext; since: number }) {
+function Since({ context, since }: { context: Tree.ResolvedContext; since: number }) {
   const t = useTheme();
 
   return (
@@ -337,7 +337,7 @@ function Since({ context, since }: { context: ResolvedContext; since: number }) 
 }
 
 /** Stop: tap to stop now, hold for the native "stopped earlier" menu. */
-function Stop({ context, since }: { context: ResolvedContext; since: number }) {
+function Stop({ context, since }: { context: Tree.ResolvedContext; since: number }) {
   const t = useTheme();
   const now = useNow(60_000);
 

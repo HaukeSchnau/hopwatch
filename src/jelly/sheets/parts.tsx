@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { formatClock, type Hue, MINUTE, type ResolvedContext } from "#/core";
+import { formatClock, type Hue, MINUTE, type Tree } from "#/core";
 import { locale } from "#/i18n";
 import { sheetsText } from "#/i18n/sheets";
 
@@ -20,7 +20,7 @@ export function SheetHeader({
   subtitle,
   mood = "awake",
 }: {
-  context: ResolvedContext | null;
+  context: Tree.ResolvedContext | null;
   title: string;
   subtitle?: ReactNode;
   mood?: "awake" | "asleep";

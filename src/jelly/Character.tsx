@@ -8,7 +8,7 @@ import type { StyleProp, ViewStyle } from "react-native";
 import { StyleSheet, Text, View } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 
-import type { ResolvedContext } from "#/core";
+import type { Tree } from "#/core";
 
 import type { LookSource } from "./character/derive";
 import { useLook } from "./character/look";
@@ -18,7 +18,7 @@ import { type Face, Gummy, useFace } from "./Gummy";
 
 export interface CharacterProps {
   /** A context, or any look-alike such as the onboarding preview. */
-  context: LookSource & { hue: ResolvedContext["hue"] };
+  context: LookSource & { hue: Tree.ResolvedContext["hue"] };
   size: number;
   face?: Face;
   /** Used when no `face` is passed. */

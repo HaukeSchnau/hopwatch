@@ -11,9 +11,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import {
   actions,
   type ContextId,
-  type ContextTree,
   type Entry,
-  findOpen,
   formatAgo,
   formatClock,
   markBreak,
@@ -23,11 +21,11 @@ import {
   MIN_ENTRY_MS,
   MINUTE,
   type Plan,
-  previewPlace,
-  previewStart,
   readSentence,
   type SentenceAnswer,
   sentenceRequest,
+  Timeline,
+  type Tree,
   useEntries,
   useNow,
   useHopwatch,
@@ -88,7 +86,7 @@ function useSentenceAnswer(sentence: string, enabled: boolean): SentenceAnswer |
 }
 
 interface Scene {
-  tree: ContextTree;
+  tree: Tree.ContextTree;
   entries: readonly Entry[];
   now: number;
 }
@@ -117,7 +115,7 @@ function words(plan: Confirmable, { tree, entries, now }: Scene) {
     };
   }
 
-  const open = findOpen(entries);
+  const open = Timeline.findOpen(entries);
 
   if (plan.kind === "stop") {
     const running = open ? name(open.contextId) : s.it;
@@ -189,7 +187,7 @@ function changesOf(plan: Confirmable, { tree, entries, now }: Scene): Change[] {
       : list.map((e) => ({ text: s.replaces(name(e), span(e)), tone: "gone" }));
 
   if (plan.kind === "place") {
-    const p = previewPlace(entries, plan.contextId, plan.from, plan.to, now);
+    const p = Timeline.previewPlace(entries, plan.contextId, plan.from, plan.to, now);
 
     return [
       ...(p.ended ? [cut(p.ended.entry, p.ended.at)] : []),
@@ -214,12 +212,12 @@ function changesOf(plan: Confirmable, { tree, entries, now }: Scene): Change[] {
   }
 
   if (plan.kind === "start") {
-    const p = previewStart(entries, plan.contextId, plan.at, now);
+    const p = Timeline.previewStart(entries, plan.contextId, plan.at, now);
 
     return [...(p.cut ? [cut(p.cut.entry, p.cut.at)] : []), ...replaced(p.replaced)];
   }
 
-  const open = findOpen(entries);
+  const open = Timeline.findOpen(entries);
 
   if (!open) return [];
 
@@ -247,7 +245,7 @@ function problemWith(plan: Confirmable, { tree, entries, now }: Scene): string |
   if (plan.at > now) return s.stillToCome;
 
   if (plan.kind === "start") return null;
-  const open = findOpen(entries);
+  const open = Timeline.findOpen(entries);
 
   if (!open) return sheetsText.nothingRunning;
   const name = tree.byId.get(open.contextId)?.name ?? s.It;
@@ -369,7 +367,7 @@ export function LogConfirm({
   const t = useTheme();
   const scene = useScene();
   const [plan, setPlan] = useState(proposed);
-  const open = findOpen(scene.entries);
+  const open = Timeline.findOpen(scene.entries);
   const contextId = plan.kind === "stop" ? open?.contextId : plan.contextId;
   const context = contextId ? (scene.tree.byId.get(contextId) ?? null) : null;
   const hue = context?.hue ?? "pink";

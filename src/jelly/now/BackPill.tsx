@@ -4,7 +4,7 @@
 
 import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 
-import { actions, type ResolvedContext, useNow, useSwitchTarget } from "#/core";
+import { actions, type Tree, useNow, useSwitchTarget } from "#/core";
 import { menuText } from "#/i18n/menus";
 import { nowText } from "#/i18n/now";
 
@@ -20,7 +20,7 @@ export function BackPill() {
   return target ? <Pill kind={target.kind} context={target.context} /> : null;
 }
 
-function Pill({ kind, context }: { kind: "back" | "resume"; context: ResolvedContext }) {
+function Pill({ kind, context }: { kind: "back" | "resume"; context: Tree.ResolvedContext }) {
   const t = useTheme();
   const anchor = useAnchor("back");
   const now = useNow(60_000);

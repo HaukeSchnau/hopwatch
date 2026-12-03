@@ -18,16 +18,14 @@ import { Keyboard, ScrollView, StyleSheet, Text, TextInput, View } from "react-n
 
 import {
   actions,
-  blockInside,
   type ContextId,
   formatClock,
   formatDuration,
   markBreak,
   MINUTE,
-  pathLabel,
   type Plan,
-  type ResolvedContext,
-  subtreeIds,
+  Timeline,
+  Tree,
   useEntries,
   usePickableContexts,
   useTree,
@@ -71,7 +69,7 @@ export function PickSheet() {
   const placing = mode === "place" && entry !== null;
 
   const blockWith = (contextId: ContextId | null): Confirmable | null =>
-    entry ? { kind: "place", contextId, ...blockInside(entry, Date.now()) } : null;
+    entry ? { kind: "place", contextId, ...Timeline.blockInside(entry, Date.now()) } : null;
 
   const [confirming, setConfirming] = useState<Confirmable | null>(() =>
     placing && params.untracked ? blockWith(null) : null,
@@ -86,12 +84,12 @@ export function PickSheet() {
   const [from, setFrom] = useState(() => aroundAt(Number(params.at), gapFrom, gapTo).from);
   const [to, setTo] = useState(() => aroundAt(Number(params.at), gapFrom, gapTo).to);
   const moving = tree.ordered.find((c) => c.id === params.id) ?? null;
-  const excluded = moving ? subtreeIds(tree, moving.id) : new Set<ContextId>();
+  const excluded = moving ? Tree.subtreeIds(tree, moving.id) : new Set<ContextId>();
 
   let title = s.title;
   let subtitle: string | null = null;
 
-  let onPick: (c: ResolvedContext | null) => void = (c) => {
+  let onPick: (c: Tree.ResolvedContext | null) => void = (c) => {
     if (!c) return;
     actions.start(c.id);
     play("pop");
@@ -122,7 +120,7 @@ export function PickSheet() {
     (c) =>
       !excluded.has(c.id) &&
       !(placing && c.id === entry.contextId) &&
-      (!q || pathLabel(c).toLowerCase().includes(q)),
+      (!q || Tree.pathLabel(c).toLowerCase().includes(q)),
   );
 
   const log = useTypedLog(query, canType && looksLikeSentence(query, list.length));
@@ -134,7 +132,7 @@ export function PickSheet() {
     setConfirming(plan);
   };
 
-  const pick = (c: ResolvedContext | null) => {
+  const pick = (c: Tree.ResolvedContext | null) => {
     buzz.tap();
 
     if (placing) return setConfirming(blockWith(c?.id ?? null));
@@ -223,7 +221,7 @@ export function PickSheet() {
           {list.map((c) => (
             <Row
               key={c.id}
-              label={q ? pathLabel(c) : c.name}
+              label={q ? Tree.pathLabel(c) : c.name}
               context={c}
               depth={q ? 0 : c.depth}
               selected={
@@ -270,7 +268,7 @@ function Row({
   onPress,
 }: {
   label: string;
-  context: ResolvedContext | null;
+  context: Tree.ResolvedContext | null;
   symbol?: SymbolViewProps["name"];
   depth: number;
   selected?: boolean;

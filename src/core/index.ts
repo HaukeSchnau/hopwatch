@@ -45,8 +45,6 @@ export {
   useSlackLink,
 } from "./slack-link";
 
-export type { SlackLine } from "./Tree";
-
 export {
   type ContextId,
   type EntryId,
@@ -128,17 +126,7 @@ export {
   formatAgo,
 } from "./time";
 
-export {
-  blockInside,
-  type EntryPatch,
-  findOpen,
-  type Gap,
-  type PlacePreview,
-  previewPlace,
-  previousContextId,
-  previewStart,
-  type StartPreview,
-} from "./Timeline";
+export { Timeline } from "./Timeline";
 
 export {
   type Plan,
@@ -148,7 +136,7 @@ export {
   sentenceRequest,
 } from "./sentence";
 
-export { type ContextTree, pathLabel, type ResolvedContext, subtreeIds } from "./Tree";
+export { Tree } from "./Tree";
 
 export type { Backup, ParseResult } from "./backup";
 
