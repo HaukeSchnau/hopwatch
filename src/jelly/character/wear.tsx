@@ -17,8 +17,8 @@ import {
 } from "@shopify/react-native-skia";
 import { useMemo } from "react";
 
-import { around, hashSeed, random } from "../geometry";
-import { alpha, mix } from "../theme";
+import { around, hashSeed, random } from "#/jelly/geometry";
+import { alpha, mix } from "#/jelly/theme";
 import type { BodyGeo } from "./bodies";
 import type { Lod } from "./face";
 import { CandyPath, gold, type Tones, white } from "./paint";
@@ -336,7 +336,10 @@ export function CoatPart({ surface, geo, tones, seed, lod }: CoatProps) {
         return lod === 0 ? [] : scatter(geo, seed, lod > 1 ? 60 : 32, 2.6, 20, 8, [0.45, 0.8]);
       case "sparkle":
         return scatter(geo, seed, lod === 0 ? 1 : 3, 16, 26, 14, [2.8, 4.4]);
-      default:
+      case "plain":
+      case "freckles":
+      case "stripes":
+      case "belly":
         return [];
     }
   }, [surface, geo, seed, lod, tones.fill]);

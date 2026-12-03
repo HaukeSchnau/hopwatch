@@ -3,9 +3,9 @@
 
 import { StyleSheet, Text, View } from "react-native";
 
-import { type DayReport, formatDuration, formatWeekday, MINUTE } from "@/core";
+import { type DayReport, formatDuration, formatWeekday, MINUTE } from "#/core";
 
-import { alpha, tabular, text, useTheme } from "../theme";
+import { alpha, tabular, text, useTheme } from "#/jelly/theme";
 
 const beadSize = (ms: number) => Math.max(7, Math.min(26, 5 + Math.sqrt(ms / MINUTE) * 1.9));
 

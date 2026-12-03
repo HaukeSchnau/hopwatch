@@ -5,13 +5,13 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Text } from "react-native";
 
-import { actions, formatClock, MINUTE, useEntries, useNow, useRunning, useTree } from "@/core";
-import { sheetsText } from "@/i18n/sheets";
+import { actions, formatClock, MINUTE, useEntries, useNow, useRunning, useTree } from "#/core";
+import { sheetsText } from "#/i18n/sheets";
 
-import { play } from "../feedback";
-import { startConsequence } from "../menus";
-import { noteSource } from "../now/choreo";
-import { JellyButton } from "../ui";
+import { play } from "#/jelly/feedback";
+import { startConsequence } from "#/jelly/menus";
+import { noteSource } from "#/jelly/now/choreo";
+import { JellyButton } from "#/jelly/ui";
 import { AGO, AgoChips, pastAt, SheetBody, SheetHeader, useSheetStyles } from "./parts";
 import { TimeWheel } from "./time";
 

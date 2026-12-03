@@ -1,17 +1,16 @@
-// A link that cold-started the app (a Live Activity or notification button, a shortcut)
-// stays the platform's initial URL for the whole process. An over-the-air update reloads
-// the JavaScript in that same process, and expo-router would hand the old link to
-// +native-intent again: a second "stop", possibly of an entry started since. So
+// A link that cold-started the app stays the platform's initial URL for the whole process. An
+// over-the-air update reloads the JavaScript in that process, and expo-router would hand the old
+// link to +native-intent again: a second "stop", maybe of an entry started since. So
 // src/shell/updates.ts marks the reload, and the next start skips its initial link once.
 
-import * as db from "./db";
+import { Db } from "./Db";
 
 const KEY = "reloadForUpdate";
 let stale: boolean | null = null;
 
 /** Called right before an update reload, and again with false if the reload fails. */
 export function markReloadForUpdate(on: boolean): void {
-  db.setMeta(KEY, on ? "1" : null);
+  Db.setMeta(KEY, on ? "1" : null);
 }
 
 /**
@@ -21,9 +20,9 @@ export function markReloadForUpdate(on: boolean): void {
  */
 export function initialLinkIsStale(): boolean {
   if (stale === null) {
-    stale = db.getMeta(KEY) !== null;
+    stale = Db.getMeta(KEY) !== null;
 
-    if (stale) db.setMeta(KEY, null);
+    if (stale) Db.setMeta(KEY, null);
   }
 
   return stale;

@@ -16,11 +16,11 @@ import {
 import { environment, lineLimit, pickerStyle, tag } from "@expo/ui/swift-ui/modifiers";
 import { router, useLocalSearchParams } from "expo-router";
 
-import { type Entry, pathLabel, useEntries } from "@/core";
-import { sheetsText } from "@/i18n/sheets";
+import { type Entry, pathLabel, useEntries } from "#/core";
+import { sheetsText } from "#/i18n/sheets";
 
-import { HostedRow, JellyForm } from "../forms";
-import { useTheme } from "../theme";
+import { HostedRow, JellyForm } from "#/jelly/forms";
+import { useTheme } from "#/jelly/theme";
 import { EntryHeader, putInside, useEntryDraft } from "./entry";
 import { pickerLocale } from "./parts";
 

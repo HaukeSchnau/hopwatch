@@ -1,9 +1,7 @@
-// The week in a few friendly sentences. Facts come from code (core/week-facts.ts);
-// Apple's on-device model only words them, and an answer with numbers or days the facts
-// don't have is turned down. Each week's summary stays in device prefs with a hash of its
-// facts, so it shows at once next time and is only written again when the facts change.
-// Without the model nothing new is written and nothing waits on it. The summary is in the
-// app's language; after a language change the prompt differs, so a new one is written.
+// The week in a few friendly sentences. Facts come from code (core/week-facts.ts); Apple's
+// on-device model only words them, and an answer with numbers or days the facts don't have is
+// turned down. A summary stays in device prefs with a hash of its facts, language included, and
+// is written again only when they change. Without the model nothing new is written.
 
 import { generate } from "@modules/on-device-model";
 import { useEffect, useMemo, useState } from "react";
@@ -21,10 +19,10 @@ import {
   useTree,
   weekFacts,
   type WeekFacts,
-} from "@/core";
-import { language } from "@/i18n";
+} from "#/core";
+import { language } from "#/i18n";
 
-import { useModelAvailable } from "../character/suggest";
+import { useModelAvailable } from "#/jelly/character/suggest";
 
 /** Asks the model to word `week`, once more when the first answer doesn't check out. */
 async function write(week: WeekFacts): Promise<string | null> {

@@ -1,9 +1,11 @@
-// What both platforms' jelly editors share: which jelly the route asks for, the draft with
-// its suggestions, and the candy header of a new jelly. Edits to an existing jelly apply as
-// you go (the name when you leave the field); a new one is drafted and made with `create`.
+// What both platforms' jelly editors share: which jelly the route asks for, the draft with its
+// suggestions, and the candy header of a new jelly. Edits to an existing jelly apply as you go
+// (the name when you leave the field); a new one is drafted and made with `create`.
+// ```
 //   /jelly/context?id=…         edit
 //   /jelly/context?parent=…     new jelly inside another
 //   /jelly/context[?pin=1]      new top-level jelly
+// ```
 
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
@@ -30,18 +32,18 @@ import {
   subtreeIds,
   useHopwatch,
   useTree,
-} from "@/core";
-import { stuffText } from "@/i18n/stuff";
+} from "#/core";
+import { stuffText } from "#/i18n/stuff";
 
-import { Character } from "../Character";
-import { saveSuggestedLook } from "../character/suggest";
-import type { Look } from "../character/traits";
-import { buzz, play } from "../feedback";
-import { firstGrapheme } from "../fields";
-import { useFace, useLively } from "../Gummy";
-import type { PreviewJelly } from "../preview";
-import { useNameSuggestion } from "../suggestions";
-import { springs, text, useTheme } from "../theme";
+import { Character } from "#/jelly/Character";
+import { saveSuggestedLook } from "#/jelly/character/suggest";
+import type { Look } from "#/jelly/character/traits";
+import { buzz, play } from "#/jelly/feedback";
+import { firstGrapheme } from "#/jelly/fields";
+import { useFace, useLively } from "#/jelly/Gummy";
+import type { PreviewJelly } from "#/jelly/preview";
+import { useNameSuggestion } from "#/jelly/suggestions";
+import { springs, text, useTheme } from "#/jelly/theme";
 
 const s = stuffText.editor;
 
@@ -345,7 +347,7 @@ export function useJellyDraft({ context, initialParent, pin }: EditorTarget) {
 function saveSlackStatus(id: ContextId, next: SlackStatus | null) {
   const current = useHopwatch.getState().contexts.find((c) => c.id === id)?.slackStatus ?? null;
 
-  if (JSON.stringify(current) !== JSON.stringify(next))
+  if (current?.text !== next?.text || current?.emoji !== next?.emoji)
     actions.updateContext(id, { slackStatus: next });
 }
 

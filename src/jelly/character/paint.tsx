@@ -4,9 +4,9 @@
 
 import { LinearGradient, Path, Shadow, type SkPath, vec } from "@shopify/react-native-skia";
 
-import type { Hue } from "@/core";
+import type { Hue } from "#/core";
 
-import { alpha, type Candy } from "../theme";
+import { alpha, type Candy } from "#/jelly/theme";
 
 /** Plum for eyes, mouths and frames, on every body color and in both appearances. */
 export const INK = "#2B1B3D";

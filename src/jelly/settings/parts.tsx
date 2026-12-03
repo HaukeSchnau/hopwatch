@@ -20,14 +20,14 @@ import {
   useHopwatch,
   useSlackAvailable,
   useSlackLink,
-} from "@/core";
-import { settingsText } from "@/i18n/settings";
+} from "#/core";
+import { settingsText } from "#/i18n/settings";
 
-import { Character } from "../Character";
-import { buzz } from "../feedback";
-import { useFace, useLively } from "../Gummy";
-import type { PreviewJelly } from "../preview";
-import { text, useTheme } from "../theme";
+import { Character } from "#/jelly/Character";
+import { buzz } from "#/jelly/feedback";
+import { useFace, useLively } from "#/jelly/Gummy";
+import type { PreviewJelly } from "#/jelly/preview";
+import { text, useTheme } from "#/jelly/theme";
 import { chooseBackup } from "./restore";
 
 const { data, slack } = settingsText;

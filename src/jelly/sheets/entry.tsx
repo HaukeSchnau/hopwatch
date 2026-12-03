@@ -18,13 +18,13 @@ import {
   useNow,
   usePickableContexts,
   useTree,
-} from "@/core";
-import { sheetsText } from "@/i18n/sheets";
+} from "#/core";
+import { sheetsText } from "#/i18n/sheets";
 
-import { Character } from "../Character";
-import { buzz } from "../feedback";
-import { useFace, useLively } from "../Gummy";
-import { rounded, tabular, text, useTheme } from "../theme";
+import { Character } from "#/jelly/Character";
+import { buzz } from "#/jelly/feedback";
+import { useFace, useLively } from "#/jelly/Gummy";
+import { rounded, tabular, text, useTheme } from "#/jelly/theme";
 
 /**
  * The pick sheet for putting a block inside `entry`, like lunch in a workday; `untracked`

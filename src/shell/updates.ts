@@ -1,16 +1,12 @@
 import { AppState } from "react-native";
 
-import { markReloadForUpdate } from "@/core/launch";
+import { markReloadForUpdate } from "#/core/launch";
 
 /**
- * Keeps release builds current with EAS Update (docs/architecture.md, Releasing). expo-updates on its
- * own applies a downloaded update at the next cold start, and iOS keeps a time tracker
- * alive for days. So: every return to the foreground checks and downloads, and once an
- * update is waiting, the app reloads into it when it goes to the background, where nobody
- * sees the restart, and marks the reload so the next start doesn't replay the link that
- * cold-started this process (src/core/launch.ts). Development builds load from Metro and
- * skip all of this.
- * Call once from the root layout; returns a cleanup function.
+ * Keeps release builds current with EAS Update: expo-updates alone applies an update at the next
+ * cold start, and iOS keeps a time tracker alive for days. So every return to the foreground
+ * downloads, and the app reloads into a waiting update in the background, marking the reload so
+ * the next start skips its cold-start link (src/core/launch.ts). Returns a cleanup function.
  */
 export function startUpdates(): () => void {
   if (__DEV__) return () => {};

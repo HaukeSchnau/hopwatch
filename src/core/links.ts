@@ -1,9 +1,11 @@
-// Deep links for Shortcuts, the Action Button and Siri:
-//   hopwatch://start?context=<id>   switch to that context
-//   hopwatch://stop                 stop the running entry
-//   hopwatch://resume               start the previous context again
-//   hopwatch://slack-app?client=<id> sign in to Slack with another Slack app than Hopwatch's
-//                                   (a personal one); without `client`, back to Hopwatch's
+// Deep links for Shortcuts, the Action Button and Siri. Without `client`, slack-app goes back to
+// Hopwatch's own Slack app.
+// ```
+//   hopwatch://start?context=<id>     switch to that context
+//   hopwatch://stop                   stop the running entry
+//   hopwatch://resume                 start the previous context again
+//   hopwatch://slack-app?client=<id>  sign in to Slack with another Slack app (a personal one)
+// ```
 
 import type { ContextId } from "./model";
 

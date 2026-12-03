@@ -1,11 +1,7 @@
-// The launcher's shortcuts on Android (long-press the app icon): "Stop" and "Back to X"
-// while something runs, "Resume X" when nothing does, then pinned jellies ("Start Job"), up
-// to the four that launchers show. Each opens a hopwatch:// link (src/core/links.ts), which
-// src/app/+native-intent.tsx runs.
-//
-// All of them are dynamic shortcuts from the store. Static ones from the manifest can't
-// change or hide, so a fixed "Stop" would linger with nothing running, and before the first
-// launch there's nothing to stop, resume or start anyway.
+// The launcher's shortcuts on Android: "Stop" and "Back to X" while something runs, "Resume X"
+// when nothing does, then pinned jellies, up to the four launchers show. Each opens a hopwatch://
+// link (src/core/links.ts). All are dynamic: static ones from the manifest can't change or hide,
+// so a fixed "Stop" would linger with nothing running.
 
 import { type Shortcut, systemSurfaces } from "@modules/system-surfaces";
 import { Platform } from "react-native";
@@ -18,9 +14,9 @@ import {
   startLink,
   stopLink,
   useHopwatch,
-} from "@/core";
-import { androidText } from "@/i18n/android";
-import { lightTheme } from "@/jelly/theme";
+} from "#/core";
+import { androidText } from "#/i18n/android";
+import { lightTheme } from "#/jelly/theme";
 
 import { jellyIcon } from "./running-notification";
 

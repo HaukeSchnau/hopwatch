@@ -4,7 +4,7 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from "expo-audio";
 import * as Haptics from "expo-haptics";
 
-import { actions, type Json, usePref, useHopwatch } from "@/core";
+import { actions, type Json, usePref, useHopwatch } from "#/core";
 
 export const buzz = {
   tap: () => void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light),

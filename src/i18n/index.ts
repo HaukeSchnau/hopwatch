@@ -1,10 +1,7 @@
-// Hopwatch speaks English and German. The language is fixed for a run of the app: iOS
-// restarts an app when its language changes, so strings resolve once at startup.
-//
-// Each area keeps its strings in its own file in this folder as `localized({ en, de })`,
-// with functions for anything that takes values ("Switched to Dog", plurals). German must
-// have the same shape as English, so a missing translation fails the type check.
-// Wording, tone and the glossary: docs/german.md.
+// Hopwatch speaks English and German. Strings resolve once at startup, since iOS restarts an app
+// when its language changes. Each area keeps its strings in a file here as `localized({ en, de })`,
+// with functions for values and plurals. German has English's shape, so a missing translation
+// fails the type check. Wording, tone and the glossary: docs/german.md.
 
 import { preferredLanguages } from "./device";
 

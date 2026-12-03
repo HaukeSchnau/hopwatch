@@ -1,8 +1,6 @@
-// The day as jelly beans on a vertical track. Beans are sized by duration; gaps are
-// dotted "untracked" beans with a "+". Each bean has little round knobs on its ends:
-// drag one to move that edge in 5-minute steps (the domain trims any neighbour). Hold a
-// bean to put something inside it, like lunch in a workday. The bean picked on the dial
-// wears a halo.
+// The day as jelly beans on a vertical track, sized by duration; gaps are dotted "untracked" beans
+// with a "+". Drag a bean's end knob to move that edge in 5-minute steps (the domain trims any
+// neighbour), or hold a bean to put something inside it, like lunch in a workday.
 
 import { router } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
@@ -28,13 +26,13 @@ import {
   formatDuration,
   MINUTE,
   type Segment,
-} from "@/core";
-import { dayText } from "@/i18n/day";
+} from "#/core";
+import { dayText } from "#/i18n/day";
 
-import { buzz } from "../feedback";
-import { putInside } from "../sheets/entry";
-import { useShowing } from "../showing";
-import { alpha, tabular, text, useTheme } from "../theme";
+import { buzz } from "#/jelly/feedback";
+import { putInside } from "#/jelly/sheets/entry";
+import { useShowing } from "#/jelly/showing";
+import { alpha, tabular, text, useTheme } from "#/jelly/theme";
 
 export const PX_PER_MIN = 1.5;
 export const GUTTER = 52;

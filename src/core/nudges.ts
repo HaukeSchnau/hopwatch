@@ -6,13 +6,13 @@
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
 
-import { coreText } from "@/i18n/core";
+import { coreText } from "#/i18n/core";
 
-import * as db from "./db";
+import { Db } from "./Db";
 import { requestNudgePermission } from "./permissions";
 import { actions, type HopwatchState, useHopwatch } from "./store";
 import { formatDuration, MINUTE } from "./time";
-import { findOpen } from "./timeline";
+import { Timeline } from "./Timeline";
 
 /**
  * The nudge's one notification id. Native code schedules under it too when a tap outside
@@ -46,7 +46,7 @@ async function setUpChannel() {
 }
 
 function desiredNudge(state: HopwatchState) {
-  const open = findOpen(state.entries);
+  const open = Timeline.findOpen(state.entries);
 
   if (!open) return null;
   const context = state.tree.byId.get(open.contextId);
@@ -69,7 +69,7 @@ async function sync(state: HopwatchState) {
   // Cancels a native one too, which the meta row doesn't know about.
   await Notifications.cancelScheduledNotificationAsync(NUDGE_ID).catch(() => {});
   scheduled = null;
-  db.setMeta("nudge", null);
+  Db.setMeta("nudge", null);
 
   if (!want || want.fireAt <= Date.now()) return;
 
@@ -89,7 +89,7 @@ async function sync(state: HopwatchState) {
     },
   });
   scheduled = { key: want.key };
-  db.setMeta("nudge", JSON.stringify(scheduled));
+  Db.setMeta("nudge", JSON.stringify(scheduled));
 }
 
 /** Brings the nudge in line with the store once, for the headless task (headless.ts). */
@@ -116,11 +116,11 @@ export function startNudges(): () => void {
     }),
   });
 
-  const saved = db.getMeta("nudge");
+  const saved = Db.getMeta("nudge");
   const parsed = saved ? (JSON.parse(saved) as Scheduled & { notificationId?: string }) : null;
 
-  // TODO: drop once 1.2.0 has been out a while. Versions up to 1.1.x scheduled the nudge
-  // under a random id; cancel that one so it can't fire next to the NUDGE_ID one.
+  // Versions up to 1.1.x scheduled the nudge under a random id; cancel that one so it can't fire
+  // next to the NUDGE_ID one. Drop this once 1.2.0 has been out a while.
   if (parsed?.notificationId)
     Notifications.cancelScheduledNotificationAsync(parsed.notificationId).catch(() => {});
   scheduled = parsed && { key: parsed.key };

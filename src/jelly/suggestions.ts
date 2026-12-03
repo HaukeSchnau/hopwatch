@@ -5,7 +5,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { type ContextId, useHopwatch } from "@/core";
+import { type ContextId, useHopwatch } from "#/core";
 
 import type { SuggestInput, Suggestion } from "./character/ask";
 import { suggestForContext, useModelAvailable } from "./character/suggest";

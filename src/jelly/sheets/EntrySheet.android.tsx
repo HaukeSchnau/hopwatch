@@ -4,12 +4,20 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 
-import { type Entry, pathLabel, useEntries } from "@/core";
-import { sheetsText } from "@/i18n/sheets";
+import { type Entry, pathLabel, useEntries } from "#/core";
+import { sheetsText } from "#/i18n/sheets";
 
-import { HostedRow, JellyForm } from "../forms";
-import { DateTimeRow, FieldRow, PickerRow, Row, Section, sentence, TonalButton } from "../material";
-import { useTheme } from "../theme";
+import { HostedRow, JellyForm } from "#/jelly/forms";
+import {
+  DateTimeRow,
+  FieldRow,
+  PickerRow,
+  Row,
+  Section,
+  sentence,
+  TonalButton,
+} from "#/jelly/material";
+import { useTheme } from "#/jelly/theme";
 import { EntryHeader, putInside, useEntryDraft } from "./entry";
 
 const s = sheetsText.entry;

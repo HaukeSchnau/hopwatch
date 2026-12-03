@@ -1,4 +1,7 @@
-// One picker for every "choose a jelly" moment, driven by the `mode` search param:
+// One picker for every "choose a jelly" moment, driven by the `mode` search param. In start mode,
+// with Apple's on-device model, the search field also takes a sentence like "2h deep work this
+// morning" and offers to log it (see TypedLog).
+// ```
 //   start   the whole tree, one tap from Now          /jelly/pick?mode=start
 //   fill    "What was this?" for a gap                /jelly/pick?mode=fill&from=…&to=…[&at=…]
 //           (`at` preselects the hour around it inside a long gap)
@@ -6,9 +9,7 @@
 //   place   put a block inside an entry, then confirm /jelly/pick?mode=place&entry=…[&untracked=1]
 //           its times (`untracked` starts at cutting out a break)
 //   parent  move a context under another one          /jelly/pick?mode=parent&id=…
-//
-// In start mode, with Apple's on-device model, the search field also takes a sentence
-// like "2h deep work this morning" and offers to log it (see TypedLog).
+// ```
 
 import { router, useLocalSearchParams } from "expo-router";
 import { SymbolView, type SymbolViewProps } from "expo-symbols";
@@ -30,18 +31,19 @@ import {
   useEntries,
   usePickableContexts,
   useTree,
-} from "@/core";
-import { sheetsText } from "@/i18n/sheets";
+} from "#/core";
+import { sheetsText } from "#/i18n/sheets";
 
-import { buzz, play } from "../feedback";
-import { Character } from "../Character";
-import { useModelAvailable } from "../character/suggest";
-import { tabular, text, useTheme } from "../theme";
-import { Squishy } from "../ui";
+import { buzz, play } from "#/jelly/feedback";
+import { Character } from "#/jelly/Character";
+import { useModelAvailable } from "#/jelly/character/suggest";
+import { tabular, text, useTheme } from "#/jelly/theme";
+import { Squishy } from "#/jelly/ui";
 import { sheetBody } from "./parts";
 import { TimeChip } from "./time";
 import { type Confirmable, LogConfirm, LogRow, looksLikeSentence, useTypedLog } from "./TypedLog";
 
+// oxlint-disable-next-line typescript/consistent-type-definitions -- search params are a Record, which only a type alias satisfies
 type Params = {
   mode?: string;
   from?: string;

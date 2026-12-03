@@ -1,12 +1,10 @@
-// Slack status sync, the parts both platforms share: the status as Slack takes it, the
-// sign-in URL and token answers, and the rule for what to do with someone's status. The client
-// itself runs where taps run: in Swift on iOS (modules/system-surfaces/ios/Slack.swift),
-// so a tap on the Live Activity reaches Slack while JavaScript sleeps, and in JavaScript
-// on Android (slack-link.ts), headless after a tap. The Swift client mirrors `slackDue`,
-// `slackPlan` and `appliedKey`. Pure, so it's tested without React Native.
+// Slack status sync, the parts both platforms share: the status as Slack takes it, the sign-in URL
+// and token answers, and what to do with someone's status. The client runs where taps run: Swift
+// on iOS (modules/system-surfaces/ios/Slack.swift), which mirrors `slackDue`, `slackPlan` and
+// `appliedKey`, and slack-link.ts on Android. Pure, so it's tested without React Native.
 
 import { addDays, dayKey, MINUTE, startOfDay } from "./time";
-import type { SlackLine } from "./tree";
+import type { Tree } from "./Tree";
 
 /** Hopwatch's Slack app. Public: the sign-in uses PKCE, no secret. */
 export const SLACK_CLIENT_ID = "12359272740515.12360250962741";
@@ -33,7 +31,7 @@ export interface SlackWire {
 }
 
 /** A jelly's resolved status as Slack takes it. Slack allows 100 characters. */
-export const slackWire = (line: SlackLine | null): SlackWire | null =>
+export const slackWire = (line: Tree.SlackLine | null): SlackWire | null =>
   line ? { text: line.text.trim().slice(0, 100), emoji: line.emoji ?? "" } : null;
 
 /**

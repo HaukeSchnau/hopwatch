@@ -10,13 +10,13 @@ import {
   formatTargetLine,
   type TargetLine,
   type TotalsNode,
-} from "@/core";
-import { weekText } from "@/i18n/week";
+} from "#/core";
+import { weekText } from "#/i18n/week";
 
-import { buzz } from "../feedback";
-import { alpha, tabular, text, useTheme } from "../theme";
-import { say } from "../Toast";
-import { CandySurface, Icon } from "../ui";
+import { buzz } from "#/jelly/feedback";
+import { alpha, tabular, text, useTheme } from "#/jelly/theme";
+import { say } from "#/jelly/Toast";
+import { CandySurface, Icon } from "#/jelly/ui";
 
 interface TotalsTreeProps {
   roots: TotalsNode[];

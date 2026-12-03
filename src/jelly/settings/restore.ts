@@ -3,8 +3,8 @@
 
 import { Alert } from "react-native";
 
-import { type Backup, formatLongDay, pickBackup } from "@/core";
-import { settingsText } from "@/i18n/settings";
+import { type Backup, formatLongDay, pickBackup } from "#/core";
+import { settingsText } from "#/i18n/settings";
 
 const { data } = settingsText;
 

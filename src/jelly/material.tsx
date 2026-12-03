@@ -1,10 +1,7 @@
-// Jelly's forms, menus and pickers on Android: React Native layout in Jelly's colors, with
-// Material 3 controls from @expo/ui/jetpack-compose where Android users expect them
-// (switches, choice chips, dropdown menus, the date and time dialogs). Only `.android.tsx`
-// files import this; iOS uses SwiftUI (forms.tsx, Menu.tsx).
-//
-// Compose views take touches natively. Ones that only show state (a row's switch, a menu's
-// anchor) sit under `pointerEvents="none"` so the React Native row around them gets the tap.
+// Jelly's forms, menus and pickers on Android: React Native layout in Jelly's colors with Material
+// 3 controls from @expo/ui/jetpack-compose. Only `.android.tsx` files import it; iOS uses SwiftUI.
+// Compose views take touches natively, so ones that only show state (a row's switch, a menu's
+// anchor) sit under `pointerEvents="none"` and the React Native row around them gets the tap.
 
 import {
   Box,
@@ -36,9 +33,9 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { formatClock, formatDayMonth, formatWeekday } from "@/core";
-import { language } from "@/i18n";
-import { sheetsText } from "@/i18n/sheets";
+import { formatClock, formatDayMonth, formatWeekday } from "#/core";
+import { language } from "#/i18n";
+import { sheetsText } from "#/i18n/sheets";
 
 import type { JellyFormProps } from "./forms";
 import { alpha, rounded, tabular, text, type Theme, useTheme } from "./theme";

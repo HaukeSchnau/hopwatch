@@ -2,7 +2,7 @@
 // before real data exists. Deterministic for a given `now`. Jelly names and notes are in
 // the app's language.
 
-import { coreText } from "@/i18n/core";
+import { coreText } from "#/i18n/core";
 
 import {
   type Context,

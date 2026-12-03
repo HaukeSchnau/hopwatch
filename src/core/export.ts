@@ -6,10 +6,10 @@ import { getDocumentAsync } from "expo-document-picker";
 import { File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
 
-import { coreText } from "@/i18n/core";
+import { coreText } from "#/i18n/core";
 
 import { backupPayload, type ParseResult, parseBackup } from "./backup";
-import * as db from "./db";
+import { Db } from "./Db";
 import { actions, useHopwatch } from "./store";
 
 /** Pref with the time of the last export, which Settings shows. */
@@ -19,7 +19,7 @@ export async function shareExport(): Promise<void> {
   const exportedAt = new Date();
 
   const payload = backupPayload(
-    { ...db.dumpAll(), prefs: { ...useHopwatch.getState().prefs } },
+    { ...Db.dumpAll(), prefs: { ...useHopwatch.getState().prefs } },
     exportedAt,
   );
 

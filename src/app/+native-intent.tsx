@@ -1,15 +1,14 @@
 import { systemSurfaces } from "@modules/system-surfaces";
 
-import { initialLinkIsStale } from "@/core/launch";
-import { parseLink } from "@/core/links";
-import { actions } from "@/core/store";
+import { initialLinkIsStale } from "#/core/launch";
+import { parseLink } from "#/core/links";
+import { actions } from "#/core/store";
 
 /**
- * Runs hopwatch://start, stop and resume as actions, then lands on Now. Other paths route
- * normally. After an over-the-air reload the initial link is the one already handled before
- * the reload, so it only lands on Now (see src/core/launch.ts). Slack's sign-in redirect
- * belongs to the browser sheet waiting for it (src/core/slack-link.ts; Android hands it to
- * the app too), so it goes nowhere.
+ * Runs hopwatch://start, stop and resume as actions, then lands on Now; other paths route
+ * normally. After an over-the-air reload the initial link was handled already, so it only lands
+ * on Now (src/core/launch.ts). Slack's sign-in redirect belongs to the browser sheet waiting for
+ * it (src/core/slack-link.ts), so it goes nowhere, though Android hands it to the app too.
  */
 export function redirectSystemPath({ path, initial }: { path: string; initial: boolean }) {
   try {

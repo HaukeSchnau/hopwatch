@@ -1,17 +1,16 @@
-// Facts about a week worth saying, for the plain-language summary on the Week tab. Code
-// decides what is true and what matters; Apple's on-device model only turns the facts
-// into a few friendly sentences (`summaryRequest`, sent by src/jelly/report/summary.ts),
-// and `checkSummary` turns down an answer that brings numbers or days the facts don't
-// have. English or German: the app's language unless a caller asks for the other.
+// Facts about a week worth saying, for the plain-language summary on the Week tab. Code decides
+// what is true and what matters; Apple's on-device model only words the facts (`summaryRequest`),
+// and `checkSummary` turns down an answer with numbers or days the facts don't have. English or
+// German: the app's language unless a caller asks for the other.
 
-import { type Language, language } from "@/i18n";
-import { factText } from "@/i18n/summary";
+import { type Language, language } from "#/i18n";
+import { factText } from "#/i18n/summary";
 
 import type { ContextId, Entry } from "./model";
 import { type Segment, type TargetLine, weekReport, type WeekReport } from "./reports";
 import { noOffDays, type OffDays } from "./workdays";
 import { addDays, HOUR, MINUTE } from "./time";
-import type { ContextTree, ResolvedContext } from "./tree";
+import type { Tree } from "./Tree";
 
 /** A week with less tracked time than this gets no summary. */
 const MIN_TRACKED = 3 * HOUR;
@@ -36,7 +35,7 @@ export function spoken(ms: number, lang: Language = language): string {
   return off < -slack ? text.almost(said) : off > slack ? text.justOver(said) : said;
 }
 
-const rootOf = (context: ResolvedContext) => context.ancestors[0] ?? context;
+const rootOf = (context: Tree.ResolvedContext) => context.ancestors[0] ?? context;
 
 const sum = (segments: readonly Segment[]) =>
   segments.reduce((total, s) => total + s.end - s.start, 0);
@@ -57,7 +56,7 @@ function mostly(
   lang: Language,
   roots = false,
 ): string {
-  const sums = new Map<ContextId, { context: ResolvedContext; ms: number }>();
+  const sums = new Map<ContextId, { context: Tree.ResolvedContext; ms: number }>();
 
   for (const s of segments) {
     const context = roots ? rootOf(s.context) : s.context;
@@ -118,15 +117,14 @@ export interface WeekFacts {
 const MAX_FACTS = 3;
 
 /**
- * What's worth saying about the week starting at `weekStart`, most important first: the
- * total against the week before, the biggest context with its target, the one most notable
- * thing about the week (late evenings, a broken-up day, a big weekend, the busiest day or
- * a long stretch), other targets, then the runner-up context. Durations are spoken
- * ("almost 38 hours"). Null when the week has too little tracked time to summarize.
+ * What's worth saying about the week starting at `weekStart`, most important first: the total
+ * against the week before, the biggest context with its target, the week's most notable thing
+ * (late evenings, a broken-up day, a big weekend, the busiest day or a long stretch), other
+ * targets, then the runner-up. Null when the week has too little tracked time to summarize.
  */
 export function weekFacts(
   entries: readonly Entry[],
-  tree: ContextTree,
+  tree: Tree.ContextTree,
   weekStart: number,
   now: number,
   lang: Language = language,
@@ -169,7 +167,7 @@ export function weekFacts(
     .filter((r) => r.total >= Math.max(30 * MINUTE, total * 0.1));
 
   /** "Job got almost 38 hours, just short of its target of 40 hours." */
-  const contextFact = (context: ResolvedContext, actual: number) => {
+  const contextFact = (context: Tree.ResolvedContext, actual: number) => {
     const line = targets.get(context.id);
     targets.delete(context.id);
 

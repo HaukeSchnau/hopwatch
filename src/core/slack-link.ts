@@ -1,8 +1,7 @@
 // Slack as the app uses it: signing in (PKCE in the system's browser sheet), the connected
 // workspace for Settings, and on Android the client that keeps the status in line with the
-// running jelly, in the app and headless after a tap. iOS runs its client natively
-// (modules/system-surfaces/ios/Slack.swift) so a tap on the Live Activity reaches Slack
-// without JavaScript; here it only hands over the tokens. The rules are in slack.ts.
+// running jelly. iOS runs its client natively (modules/system-surfaces/ios/Slack.swift) so a Live
+// Activity tap reaches Slack without JavaScript; here it only gets the tokens. Rules: slack.ts.
 
 import { systemSurfaces } from "@modules/system-surfaces";
 import * as Crypto from "expo-crypto";
@@ -33,7 +32,7 @@ import {
   slackWire,
 } from "./slack";
 import { type HopwatchState, useHopwatch } from "./store";
-import { findOpen } from "./timeline";
+import { Timeline } from "./Timeline";
 
 /** The connected workspace; `broken` once Slack refused the tokens, until signing in again. */
 export interface SlackLink {
@@ -238,17 +237,16 @@ function serially(work: () => Promise<void>): Promise<void> {
 /** The running jelly's status, or none. */
 function wanted(): SlackWire | null {
   const { entries, tree } = useHopwatch.getState();
-  const open = findOpen(entries);
+  const open = Timeline.findOpen(entries);
 
   return open ? slackWire(tree.byId.get(open.contextId)?.slack ?? null) : null;
 }
 
 /**
- * Android: brings Slack in line with the running jelly (slackDue, slackPlan). Cheap when
- * nothing changed. `eager` (the app came to the front, a scheduled wake) looks again after a
- * minute even without a switch, so a meeting's status that ended gets replaced. Each look
- * schedules the next wake; a failed call is tried again then or on the next switch. iOS's
- * native client syncs on its own.
+ * Android: brings Slack in line with the running jelly (slackDue, slackPlan), cheaply when nothing
+ * changed. `eager` (the app came to the front, a scheduled wake) looks again after a minute even
+ * without a switch, so an ended meeting's status gets replaced. Each look schedules the next wake;
+ * a failed call is tried again then or on the next switch. iOS's native client syncs on its own.
  */
 export function syncSlack({ eager = false }: { eager?: boolean } = {}): Promise<void> {
   if (Platform.OS !== "android" || !canConnect(clientId())) return Promise.resolve();

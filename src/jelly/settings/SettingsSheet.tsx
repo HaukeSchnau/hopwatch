@@ -17,13 +17,13 @@ import { type Availability, availability } from "@modules/on-device-model";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 
-import { germanStates, resumeLink, setHolidayRegion, stopLink, useHolidayRegion } from "@/core";
-import { settingsText } from "@/i18n/settings";
+import { germanStates, resumeLink, setHolidayRegion, stopLink, useHolidayRegion } from "#/core";
+import { settingsText } from "#/i18n/settings";
 
-import { setSounds, useSounds } from "../feedback";
-import { HostedRow, JellyForm } from "../forms";
-import { useTheme } from "../theme";
-import { pickerLocale } from "../sheets/parts";
+import { setSounds, useSounds } from "#/jelly/feedback";
+import { HostedRow, JellyForm } from "#/jelly/forms";
+import { useTheme } from "#/jelly/theme";
+import { pickerLocale } from "#/jelly/sheets/parts";
 import { Idea, openPage, useEveningSetting, useSettingsActions, useSlackSetting } from "./parts";
 
 /** System red, so erasing never reads like the pink actions around it. */

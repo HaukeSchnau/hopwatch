@@ -1,10 +1,7 @@
-// The landing page's life. The hero is the app's Now screen in miniature: today's candy
-// dial with the running jelly on stage and the others napping below. Tapping one plays
-// the app's signature hop (src/jelly/now/choreo.ts, Flyer.tsx, Stage.tsx): it squishes
-// under the finger, its eyes pop open and it hops along an arc onto the stage, stretching
-// mid-air and landing with a squash that jiggles out, while the old one yawns and hops
-// back into its slot. Further down, each feature has a jelly doing its thing, a jar fills
-// to the brim with confetti, and a jelly peeks over the screenshots. Needs jelly.js.
+// The landing page's life. The hero is the app's Now screen in miniature: today's candy dial with
+// the running jelly on stage and the others napping below. Tapping one plays the app's hop onto
+// the stage (src/jelly/now/choreo.ts, Flyer.tsx, Stage.tsx) while the old one hops back. Further
+// down, features each have a jelly, a jar fills with confetti, and a jelly peeks. Needs jelly.js.
 (() => {
   "use strict";
 
@@ -17,7 +14,7 @@
   const MIN = 60e3;
   const HOUR = 60 * MIN;
 
-  /* ---------- Candy confetti, for moments that earned it ---------- */
+  // Candy confetti, for moments that earned it.
 
   const CONFETTI = [
     "#FF6FB5",
@@ -96,7 +93,7 @@
     });
   }
 
-  /* ---------- The hero: dial, stage and cast ---------- */
+  // The hero: dial, stage and cast.
 
   const demo = document.querySelector("[data-demo]");
 
@@ -719,7 +716,7 @@
     setInterval(drawDial, 20e3);
   }
 
-  /* ---------- Features: one jelly each, doing its thing ---------- */
+  // Features: one jelly each, doing its thing.
 
   const feature = (name) => document.querySelector(`[data-feature="${name}"]`);
   const jellyIn = (el) => el?.querySelector("[data-jelly]")?.jelly;
@@ -960,7 +957,7 @@
     });
   }
 
-  /* ---------- A jelly peeking over the screenshots ---------- */
+  // A jelly peeking over the screenshots.
 
   {
     const peek = document.querySelector("[data-peek]");
@@ -993,7 +990,7 @@
     }
   }
 
-  /* ---------- Sections pop in with a squish ---------- */
+  // Sections pop in with a squish.
 
   if (!calm() && "IntersectionObserver" in window) {
     const items = document.querySelectorAll(".pop");

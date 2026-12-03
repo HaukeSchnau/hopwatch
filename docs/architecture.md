@@ -6,9 +6,9 @@ Hopwatch is a personal time tracker (spec: [spec.md](spec.md)) with one design, 
 ## Layers
 
 - `src/core`: everything that isn't UI. The data model (`model.ts`), the timeline domain
-  module (`timeline.ts`, the only code that writes entries; it keeps entries from
+  module (`Timeline.ts`, the only code that writes entries; it keeps entries from
   overlapping and allows at most one open entry, see the property tests), the context tree,
-  reports, a zustand store over synchronous expo-sqlite (`store.ts`, `db.ts`), read hooks
+  reports, a zustand store over synchronous expo-sqlite (`store.ts`, `Db.ts`), read hooks
   (`hooks.ts`), nudge notifications, deep links, JSON export and import, and device-local
   preferences (`actions.setPref` / `usePref`). Screens read through hooks and write through
   `actions`; nothing in the UI touches SQLite or notifications directly.
@@ -34,7 +34,7 @@ deletes, so a later last-write-wins sync needs no migration. Job hours live on t
 public holidays per state (pref `holidays.region`). Timestamps are epoch milliseconds plus the local
 UTC offset at recording time. Colors are hue keys the UI maps to its palette. A `meta` table
 holds the schema version and preferences (`pref:<area>.<name>`). Schema changes go through
-the migration steps in `db.ts`.
+the migration steps in `Db.ts`.
 
 ## Development
 
@@ -105,7 +105,7 @@ stays the only writer of entries:
 ## Slack
 
 A jelly's Slack status (`contexts.slack_status`, resolved with the jelly's emoji in
-`tree.ts`, not inherited) is set while it runs. `src/core/slack.ts` holds what both
+`Tree.ts`, not inherited) is set while it runs. `src/core/slack.ts` holds what both
 platforms share and is tested: the status as Slack takes it (the jelly's emoji as is,
 since Slack names it itself), the sign-in URL, token answers, and the sync rule.
 `slackPlan` changes only a status Hopwatch set itself or an empty one; any other (a

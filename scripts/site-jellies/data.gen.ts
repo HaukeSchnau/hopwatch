@@ -4,10 +4,10 @@
 // seeded coat spots per cast member, straight from src/jelly/character (bodies.ts, derive.ts).
 import { writeFileSync } from "node:fs";
 import { test } from "vite-plus/test";
-import { bodyGeo, widthOf, type BodyGeo } from "../../src/jelly/character/bodies";
-import { lookFor } from "../../src/jelly/character/derive";
-import { bodies } from "../../src/jelly/character/traits";
-import { around, hashSeed, random } from "../../src/jelly/geometry";
+import { bodyGeo, widthOf, type BodyGeo } from "#/jelly/character/bodies";
+import { lookFor } from "#/jelly/character/derive";
+import { bodies } from "#/jelly/character/traits";
+import { around, hashSeed, random } from "#/jelly/geometry";
 
 const SPRINKLES = ["#FFFFFF", "#FFE066", "#FF7AB8", "#5CD2FF", "#9BEA6A", "#B98CFF", "#FF9E4F"];
 const r2 = (v: number) => Math.round(v * 100) / 100;

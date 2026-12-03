@@ -1,15 +1,10 @@
-// What we ask Apple's on-device model about a jelly, how its answer is read and how the
-// picks are stored. Pure, so the tests and the prompt eval (scripts/model.sh) use exactly
-// what the app sends; suggest.ts does the asking.
-//
-// One request per jelly. The model picks a topic and a mood; for a new jelly also an emoji,
-// and for a new top-level one a color the other top-level jellies don't use yet. Measured
-// on 46 English and German names (docs/design/jelly-characters.md): topics and moods come
-// out right about nine times in ten. Asked for eyes or a mouth, it said "sparkly" or
-// "open mouth" for nearly everything, so those stay with the topic and the seed.
+// What we ask Apple's on-device model about a jelly, how its answer is read and how the picks are
+// stored. Pure, so the tests and the prompt eval (scripts/model.sh) use what the app sends. One
+// request per jelly: a topic and a mood, an emoji for a new jelly, and an unused color for a new
+// top-level one. Eyes and mouths come from topic and seed, since the model said "sparkly" for all.
 
-import type { Json } from "@/core";
-import { type Hue, hues } from "@/core/model";
+import type { Json } from "#/core";
+import { type Hue, hues } from "#/core/model";
 
 import { emojiKey, type Picked, topic, type TopicName, topics } from "./topics";
 import { member, type Motion, motions, parseLook, traitKeys } from "./traits";

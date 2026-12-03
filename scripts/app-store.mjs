@@ -323,10 +323,10 @@ async function upload(setId, file) {
 async function pushScreenshots() {
   const localizations = versionLocalizations();
 
-  for (const locale of readdirSync(frames).sort()) {
+  for (const locale of readdirSync(frames).toSorted()) {
     const files = readdirSync(join(frames, locale))
       .filter((name) => name.endsWith(".png"))
-      .sort()
+      .toSorted()
       .map((name) => join(frames, locale, name));
 
     const localizationId = localizations.get(locale);

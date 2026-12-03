@@ -12,6 +12,7 @@ patchedDependencies:
   # TODO: drop with expo-web-browser 58.0.1 or later, which has the fix (SDK 58).
   expo-web-browser@57.0.3: patches/expo-web-browser@57.0.3.patch
 minimumReleaseAgeExclude:
+  - "@schnau/oxlint"
   - "@schnau/tsconfig"
 pmOnFail: error
 catalog:

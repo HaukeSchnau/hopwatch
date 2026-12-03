@@ -6,8 +6,8 @@ import Animated, { withSpring, withTiming, ZoomOut } from "react-native-reanimat
 import { initialWindowMetrics } from "react-native-safe-area-context";
 import { create } from "zustand";
 
-import { actions, useUndoToast } from "@/core";
-import { shellText } from "@/i18n/shell";
+import { actions, useUndoToast } from "#/core";
+import { shellText } from "#/i18n/shell";
 
 import { buzz } from "./feedback";
 import { springs, text, useTheme } from "./theme";

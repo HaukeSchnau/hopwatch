@@ -24,16 +24,16 @@ import {
   useRunning,
   useTree,
   useWeekReport,
-} from "@/core";
-import { shellText } from "@/i18n/shell";
-import { weekText } from "@/i18n/week";
+} from "#/core";
+import { shellText } from "#/i18n/shell";
+import { weekText } from "#/i18n/week";
 
-import { buzz } from "../feedback";
-import { HeaderTitle } from "../HeaderTitle";
-import { useHeaderIcon } from "../nav";
-import { rounded, tabular, text, useTheme } from "../theme";
-import { dayTitles, weekTitles } from "../titles";
-import { JellyButton, SectionTitle } from "../ui";
+import { buzz } from "#/jelly/feedback";
+import { HeaderTitle } from "#/jelly/HeaderTitle";
+import { useHeaderIcon } from "#/jelly/nav";
+import { rounded, tabular, text, useTheme } from "#/jelly/theme";
+import { dayTitles, weekTitles } from "#/jelly/titles";
+import { JellyButton, SectionTitle } from "#/jelly/ui";
 import { BeadString, WeekBeads } from "./Beads";
 import { Bubbles } from "./Bubbles";
 import { Jars } from "./Jars";

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import type { Context, ContextId, Entry, EntryId } from "./model";
 import { addDays, HOUR, MINUTE, startOfWeek } from "./time";
-import { buildTree } from "./tree";
+import { Tree } from "./Tree";
 import { checkSummary, spoken, weekFacts } from "./week-facts";
 
 const context = (id: string, parentId: string | null, extra: Partial<Context> = {}): Context => ({
@@ -41,7 +41,7 @@ const entry = (contextId: string, start: number, minutes: number): Entry => ({
   deletedAt: null,
 });
 
-const tree = buildTree([
+const tree = Tree.buildTree([
   context("Job", null, { weeklyTargetMinutes: 40 * 60 }),
   context("Deep work", "Job"),
   context("Meetings", "Job"),

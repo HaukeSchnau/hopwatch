@@ -3,11 +3,11 @@
 
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { type Hue, isWorkday } from "@/core";
-import { locale } from "@/i18n";
+import { type Hue, isWorkday } from "#/core";
+import { locale } from "#/i18n";
 
-import { buzz } from "../feedback";
-import { text, useTheme } from "../theme";
+import { buzz } from "#/jelly/feedback";
+import { text, useTheme } from "#/jelly/theme";
 
 // 1 January 2024 was a Monday.
 const weekday = (i: number, style: "short" | "long") =>

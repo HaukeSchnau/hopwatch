@@ -31,20 +31,20 @@ import {
   loadSampleData,
   newContextId,
   requestNudgePermission,
-} from "@/core";
-import { welcomeText } from "@/i18n/welcome";
+} from "#/core";
+import { welcomeText } from "#/i18n/welcome";
 
-import { Character } from "../Character";
-import { lookFor } from "../character/derive";
-import { saveSuggestedLook } from "../character/suggest";
-import { buzz, play } from "../feedback";
-import { EmojiField, HuePicker } from "../fields";
-import { useFace, useLively } from "../Gummy";
-import type { PreviewJelly } from "../preview";
-import { chooseBackup } from "../settings/restore";
-import { useNameSuggestion } from "../suggestions";
-import { alpha, rounded, springs, text, useTheme } from "../theme";
-import { JellyButton } from "../ui";
+import { Character } from "#/jelly/Character";
+import { lookFor } from "#/jelly/character/derive";
+import { saveSuggestedLook } from "#/jelly/character/suggest";
+import { buzz, play } from "#/jelly/feedback";
+import { EmojiField, HuePicker } from "#/jelly/fields";
+import { useFace, useLively } from "#/jelly/Gummy";
+import type { PreviewJelly } from "#/jelly/preview";
+import { chooseBackup } from "#/jelly/settings/restore";
+import { useNameSuggestion } from "#/jelly/suggestions";
+import { alpha, rounded, springs, text, useTheme } from "#/jelly/theme";
+import { JellyButton } from "#/jelly/ui";
 
 export function Welcome() {
   const t = useTheme();

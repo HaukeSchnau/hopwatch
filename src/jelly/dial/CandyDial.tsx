@@ -1,10 +1,7 @@
-// The candy dial: Orbit's 24-hour ring in Jelly's language. A glossy candy groove holds
-// the day; each entry is a jelly bean pressed into it (rounded caps, a gloss line, a
-// colored shadow), short ones are round candy beads, and the running bean grows live
-// with a soft glowing head. Midnight sits at the bottom, noon on top.
-//
-// The head breathes all the time, so it has a small canvas of its own on top of the dial:
-// the dial itself only redraws when its beans change.
+// The candy dial: Orbit's 24-hour ring in Jelly's language, midnight at the bottom. Each entry is
+// a jelly bean pressed into a candy groove, short ones are round beads, and the running bean grows
+// live. Its breathing head has a small canvas of its own on top, so the dial itself redraws only
+// when its beans change.
 
 import {
   BlurMask,
@@ -28,10 +25,10 @@ import {
   withTiming,
 } from "react-native-reanimated";
 
-import type { DayReport, EntryId, Hue, Running } from "@/core";
+import type { DayReport, EntryId, Hue, Running } from "#/core";
 
-import { useShowing } from "../showing";
-import { type Candy, mix, text, useTheme } from "../theme";
+import { useShowing } from "#/jelly/showing";
+import { type Candy, mix, text, useTheme } from "#/jelly/theme";
 import { arcPath, type DialFrame, polar, pxToDeg, timeToDeg } from "./geometry";
 
 /** One entry on the ring. */

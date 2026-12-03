@@ -10,11 +10,11 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-import { type ContextId, formatDuration, type TotalsNode } from "@/core";
+import { type ContextId, formatDuration, type TotalsNode } from "#/core";
 
-import { buzz } from "../feedback";
-import { rounded, springs, tabular, text, useTheme } from "../theme";
-import { CandySurface, Squishy } from "../ui";
+import { buzz } from "#/jelly/feedback";
+import { rounded, springs, tabular, text, useTheme } from "#/jelly/theme";
+import { CandySurface, Squishy } from "#/jelly/ui";
 import { pack } from "./pack";
 
 export function Bubbles({

@@ -3,13 +3,13 @@
 
 import { router } from "expo-router";
 
-import { germanStates, resumeLink, setHolidayRegion, stopLink, useHolidayRegion } from "@/core";
-import { settingsText } from "@/i18n/settings";
+import { germanStates, resumeLink, setHolidayRegion, stopLink, useHolidayRegion } from "#/core";
+import { settingsText } from "#/i18n/settings";
 
-import { setSounds, useSounds } from "../feedback";
-import { HostedRow, JellyForm } from "../forms";
-import { PickerRow, Row, Section, sentence, SwitchRow, TimeRow } from "../material";
-import { useTheme } from "../theme";
+import { setSounds, useSounds } from "#/jelly/feedback";
+import { HostedRow, JellyForm } from "#/jelly/forms";
+import { PickerRow, Row, Section, sentence, SwitchRow, TimeRow } from "#/jelly/material";
+import { useTheme } from "#/jelly/theme";
 import { Idea, openPage, useEveningSetting, useSettingsActions, useSlackSetting } from "./parts";
 
 const { evening, holidays, slack, shortcuts, data, about } = settingsText;

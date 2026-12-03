@@ -8,7 +8,7 @@ import { useEffect } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { shellText } from "@/i18n/shell";
+import { shellText } from "#/i18n/shell";
 
 import { text, useTheme } from "./theme";
 

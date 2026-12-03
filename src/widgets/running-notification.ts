@@ -1,13 +1,7 @@
-// Android's counterpart of the Live Activity (live-activity.ts): a silent, ongoing
-// notification for the running entry. It shows the jelly, a system chronometer counting up
-// from the start, and buttons for hopwatch://stop and hopwatch://resume. Posted while an
-// entry runs, updated on a switch or an edit, removed on stop, and posted again on launch
-// and on every return to the foreground. That brings it back after a force stop, a swipe
-// (Android 14 and later let people dismiss it) or a newly granted permission.
-//
-// The buttons switch without opening the app: each carries a tap made when the notification
-// was posted, which Android queues and the app replays in a headless task (src/core/remote.ts,
-// src/widgets/headless.ts).
+// Android's counterpart of the Live Activity (live-activity.ts): a silent, ongoing notification
+// for the running entry with its jelly, a chronometer and stop and resume buttons. It's posted
+// again on launch and on every return to the foreground, since a force stop, a swipe or a new
+// permission removes it. Its buttons queue taps the headless task replays (src/core/remote.ts).
 
 import { systemSurfaces, type Icon, type RunningNotification } from "@modules/system-surfaces";
 import { randomUUID } from "expo-crypto";
@@ -22,9 +16,9 @@ import {
   type ResolvedContext,
   tapCommand,
   useHopwatch,
-} from "@/core";
-import { androidText } from "@/i18n/android";
-import { lightTheme } from "@/jelly/theme";
+} from "#/core";
+import { androidText } from "#/i18n/android";
+import { lightTheme } from "#/jelly/theme";
 
 /** A jelly's icon: its candy and emoji, or its initial when it has none. Shortcuts use it too. */
 export function jellyIcon(context: ResolvedContext): Icon {

@@ -5,8 +5,8 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 import Animated, { withSpring, withTiming } from "react-native-reanimated";
 
-import { durationParts, useNow } from "@/core";
-import { shellText } from "@/i18n/shell";
+import { durationParts, useNow } from "#/core";
+import { shellText } from "#/i18n/shell";
 
 import { rounded, springs, useTheme } from "./theme";
 

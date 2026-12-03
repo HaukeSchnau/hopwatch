@@ -1,21 +1,19 @@
 /// <reference types="node" />
-// Evaluates typed logging (src/core/sentence.ts) against Apple's on-device model (scripts/model.sh, or the command in HOPWATCH_MODEL_COMMAND):
-// each phrase goes through the app's own request and resolver, against the sample data's
-// jellies, at a fixed "now" (Wednesday 30 September 2026, 15:10, Berlin). Prints a Markdown
-// table of phrase, model answer, plan, verdict and latency. Run from the repo root, with
-// the `@/` paths and the React Native stub the tests use (src/i18n reads the language through
-// React Native; the stub makes it English):
-//
-//   TZ=Europe/Berlin node -e "import('vite-plus').then((v) => v.runnerImport('./scripts/sentence-eval.ts', { resolve: { tsconfigPaths: true, alias: { 'react-native': process.cwd() + '/src/test/react-native.ts' } } }))"
-//
-// Set ONLY=<substring> to run matching phrases.
+
+// Evaluates typed logging (src/core/sentence.ts) against Apple's on-device model (scripts/model.sh
+// or the command in HOPWATCH_MODEL_COMMAND) on the sample data at a fixed "now", and prints a
+// Markdown table of phrase, answer, plan, verdict and latency. ONLY=<substring> picks phrases. Run
+// it from the repo root with the tests' `#/` paths and React Native stub, which makes it English:
+// ```
+// TZ=Europe/Berlin node -e "import('vite-plus').then((v) => v.runnerImport('./scripts/sentence-eval.ts', { resolve: { tsconfigPaths: true, alias: { 'react-native': process.cwd() + '/src/test/react-native.ts' } } }))"
+// ```
 
 import { spawnSync } from "node:child_process";
 
-import { sampleData } from "../src/core/sample";
-import { type Plan, readSentence, sentenceRequest } from "../src/core/sentence";
-import { formatClock, offsetAt, startOfDay } from "../src/core/time";
-import { buildTree } from "../src/core/tree";
+import { sampleData } from "#/core/sample";
+import { type Plan, readSentence, sentenceRequest } from "#/core/sentence";
+import { formatClock, offsetAt, startOfDay } from "#/core/time";
+import { Tree } from "#/core/Tree";
 
 const NOW = new Date(2026, 8, 30, 15, 10).getTime();
 
@@ -112,7 +110,7 @@ const cases: [phrase: string, expected: Expected | Expected[]][] = [
 
 let ids = 0;
 const sample = sampleData(NOW, () => `id-${ids++}`, offsetAt);
-const tree = buildTree(sample.contexts);
+const tree = Tree.buildTree(sample.contexts);
 const entries = sample.entries.filter((e) => e.startUtc <= NOW);
 
 const name = (id: string) => tree.byId.get(id as never)?.name ?? id;
@@ -217,7 +215,7 @@ console.log("| --- | --- | --- | --- | --- |");
 
 for (const row of rows) console.log(row);
 
-const sorted = [...latencies].sort((a, b) => a - b);
+const sorted = latencies.toSorted((a, b) => a - b);
 const median = sorted[Math.floor(sorted.length / 2)];
 
 console.log(

@@ -7,7 +7,7 @@ import { type RefObject, useEffect, useRef } from "react";
 import type { View } from "react-native";
 import { create } from "zustand";
 
-import type { ContextId } from "@/core";
+import type { ContextId } from "#/core";
 
 export interface Rect {
   x: number;

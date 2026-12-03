@@ -5,14 +5,14 @@
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 
-import type { ResolvedContext } from "@/core";
-import { characterText, optionNames } from "@/i18n/character";
+import type { ResolvedContext } from "#/core";
+import { characterText, optionNames } from "#/i18n/character";
 
-import { Character } from "../Character";
-import { buzz } from "../feedback";
-import { useFace, useLively, wake } from "../Gummy";
-import { rounded, text, useTheme } from "../theme";
-import { JellyButton, Squishy } from "../ui";
+import { Character } from "#/jelly/Character";
+import { buzz } from "#/jelly/feedback";
+import { useFace, useLively, wake } from "#/jelly/Gummy";
+import { rounded, text, useTheme } from "#/jelly/theme";
+import { JellyButton, Squishy } from "#/jelly/ui";
 import { surpriseLook } from "./derive";
 import { hop, perform } from "./idle";
 import { saveCustomLook, useAutoLook, useCustomLook } from "./look";

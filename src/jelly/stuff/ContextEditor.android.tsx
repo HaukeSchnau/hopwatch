@@ -23,14 +23,14 @@ import {
   startOfWeek,
   useNow,
   useSlackLink,
-} from "@/core";
-import { stuffText } from "@/i18n/stuff";
+} from "#/core";
+import { stuffText } from "#/i18n/stuff";
 
-import { lookFor } from "../character/derive";
-import { LookEditor } from "../character/LookEditor";
-import { buzz } from "../feedback";
-import { EmojiField, HuePicker } from "../fields";
-import { HostedRow, JellyForm } from "../forms";
+import { lookFor } from "#/jelly/character/derive";
+import { LookEditor } from "#/jelly/character/LookEditor";
+import { buzz } from "#/jelly/feedback";
+import { EmojiField, HuePicker } from "#/jelly/fields";
+import { HostedRow, JellyForm } from "#/jelly/forms";
 import {
   ChoiceChips,
   DateRow,
@@ -41,8 +41,8 @@ import {
   sentence,
   StepperRow,
   SwitchRow,
-} from "../material";
-import { text, useTheme } from "../theme";
+} from "#/jelly/material";
+import { text, useTheme } from "#/jelly/theme";
 import {
   type EditorTarget,
   Header,

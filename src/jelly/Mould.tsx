@@ -3,7 +3,7 @@
 
 import { Canvas, DashPathEffect, Group, Path } from "@shopify/react-native-skia";
 
-import { useHopwatch } from "@/core";
+import { useHopwatch } from "#/core";
 
 import { bodyGeo, UNIT } from "./character/bodies";
 import type { LookSource } from "./character/derive";

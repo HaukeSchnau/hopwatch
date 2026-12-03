@@ -19,8 +19,8 @@ import {
   useEntries,
   useHopwatch,
   useTree,
-} from "@/core";
-import { menuText } from "@/i18n/menus";
+} from "#/core";
+import { menuText } from "#/i18n/menus";
 
 import { buzz, play } from "./feedback";
 import type { MenuEntry, MenuItem } from "./Menu";

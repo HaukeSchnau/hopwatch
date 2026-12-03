@@ -8,8 +8,8 @@ import {
   formatWeekRange,
   isSameDay,
   startOfWeek,
-} from "@/core";
-import { shellText } from "@/i18n/shell";
+} from "#/core";
+import { shellText } from "#/i18n/shell";
 
 /** "Today" / "Fri 25 Sep", "Yesterday" / "Thu 24 Sep", "Mon" / "22 Sep". */
 export function dayTitles(day: number, now: number) {

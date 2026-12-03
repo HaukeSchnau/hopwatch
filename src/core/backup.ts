@@ -1,12 +1,9 @@
-// The JSON backup format, written by the export and read back by the restore. Pure, so
-// the parser is tested without React Native.
-//
-// Version 1 has contexts and entries. Version 2 adds the device's preferences,
-// which hold each jelly's look. Version 3 adds job hours: days off, and each jelly's work
-// days and overtime balance; from 1.2.0 on its jellies may carry a Slack status, which older
-// versions skip. Soft-deleted rows travel too, for a later sync.
+// The JSON backup format the export writes and the restore reads, pure so it's tested without
+// React Native. Version 1 has contexts and entries, 2 adds the device's preferences (each jelly's
+// look), 3 adds job hours (days off, work days, overtime balance). From 1.2.0 on a jelly may carry
+// a Slack status, which older versions skip. Soft-deleted rows travel too, for a later sync.
 
-import { coreText } from "@/i18n/core";
+import { coreText } from "#/i18n/core";
 
 import {
   type Context,

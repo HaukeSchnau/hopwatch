@@ -33,22 +33,22 @@ import {
   useDayReport,
   useNow,
   useTree,
-} from "@/core";
-import { menuText } from "@/i18n/menus";
-import { nowText } from "@/i18n/now";
+} from "#/core";
+import { menuText } from "#/i18n/menus";
+import { nowText } from "#/i18n/now";
 
-import { Character } from "../Character";
-import { CandyDial, dayBeans } from "../dial/CandyDial";
-import { dialFrame } from "../dial/geometry";
-import { buzz, play } from "../feedback";
-import { useFace, useLively, wake } from "../Gummy";
-import { Menu } from "../Menu";
-import { onStopMenu, stopMenu } from "../menus";
-import { Mould } from "../Mould";
-import { useShowing } from "../showing";
-import { springs, tabular, text, useTheme } from "../theme";
-import { Timer } from "../Timer";
-import { Icon, RoundButton } from "../ui";
+import { Character } from "#/jelly/Character";
+import { CandyDial, dayBeans } from "#/jelly/dial/CandyDial";
+import { dialFrame } from "#/jelly/dial/geometry";
+import { buzz, play } from "#/jelly/feedback";
+import { useFace, useLively, wake } from "#/jelly/Gummy";
+import { Menu } from "#/jelly/Menu";
+import { onStopMenu, stopMenu } from "#/jelly/menus";
+import { Mould } from "#/jelly/Mould";
+import { useShowing } from "#/jelly/showing";
+import { springs, tabular, text, useTheme } from "#/jelly/theme";
+import { Timer } from "#/jelly/Timer";
+import { Icon, RoundButton } from "#/jelly/ui";
 import { choreograph, useAnchor, useChoreo } from "./choreo";
 
 export const STAGE_BLOB = 104;

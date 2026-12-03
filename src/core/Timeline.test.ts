@@ -2,12 +2,13 @@ import * as fc from "fast-check";
 import { assert, describe, expect, it } from "vite-plus/test";
 
 import { type ContextId, type Entry, type EntryId, MIN_ENTRY_MS } from "./model";
-import * as timeline from "./timeline";
+import { Timeline } from "./Timeline";
 
 const MIN = 60_000;
 const T0 = Date.UTC(2026, 8, 21, 6, 0);
-const ctx = (name: string) => name as ContextId;
-const [job, dog, client] = [ctx("job"), ctx("dog"), ctx("client")];
+const job = "job" as ContextId;
+const dog = "dog" as ContextId;
+const client = "client" as ContextId;
 
 let idCounter = 0;
 
@@ -16,11 +17,11 @@ function makeClock(now: number) {
     now,
     offsetAt: () => 120,
     newId: () => `e${idCounter++}` as EntryId,
-  } satisfies timeline.Clock;
+  } satisfies Timeline.Clock;
 }
 
 function assertInvariants(entries: readonly Entry[]) {
-  const live = entries.filter(timeline.isLive).sort((a, b) => a.startUtc - b.startUtc);
+  const live = entries.filter(Timeline.isLive).sort((a, b) => a.startUtc - b.startUtc);
   expect(live.filter((e) => e.endUtc === null).length).toBeLessThanOrEqual(1);
 
   for (const [i, e] of live.entries()) {
@@ -40,9 +41,9 @@ function assertInvariants(entries: readonly Entry[]) {
 
 describe("switching", () => {
   it("ends the running entry and starts the next at the same instant", () => {
-    let entries = timeline.applyRows([], timeline.start([], job, makeClock(T0)));
+    let entries = Timeline.applyRows([], Timeline.start([], job, makeClock(T0)));
     const at = T0 + 90 * MIN;
-    entries = timeline.applyRows(entries, timeline.start(entries, dog, makeClock(at)));
+    entries = Timeline.applyRows(entries, Timeline.start(entries, dog, makeClock(at)));
     expect(entries.map((e) => [e.contextId, e.startUtc, e.endUtc])).toEqual([
       [job, T0, at],
       [dog, at, null],
@@ -50,17 +51,17 @@ describe("switching", () => {
   });
 
   it("discards a running entry shorter than 30 seconds", () => {
-    let entries = timeline.applyRows([], timeline.start([], job, makeClock(T0)));
-    entries = timeline.applyRows(entries, timeline.start(entries, dog, makeClock(T0 + 10_000)));
+    let entries = Timeline.applyRows([], Timeline.start([], job, makeClock(T0)));
+    entries = Timeline.applyRows(entries, Timeline.start(entries, dog, makeClock(T0 + 10_000)));
     expect(entries.map((e) => e.contextId)).toEqual([dog]);
   });
 
   it("trims the earlier entry when a start is backdated into it", () => {
-    let entries = timeline.applyRows([], timeline.start([], job, makeClock(T0)));
+    let entries = Timeline.applyRows([], Timeline.start([], job, makeClock(T0)));
     const now = T0 + 60 * MIN;
-    entries = timeline.applyRows(
+    entries = Timeline.applyRows(
       entries,
-      timeline.start(entries, dog, makeClock(now), now - 20 * MIN),
+      Timeline.start(entries, dog, makeClock(now), now - 20 * MIN),
     );
     expect(entries.map((e) => [e.contextId, e.endUtc])).toEqual([
       [job, now - 20 * MIN],
@@ -69,11 +70,11 @@ describe("switching", () => {
   });
 
   it("moves the start earlier when backdating the running context", () => {
-    let entries = timeline.applyRows([], timeline.start([], job, makeClock(T0)));
-    entries = timeline.applyRows(entries, timeline.start(entries, dog, makeClock(T0 + 60 * MIN)));
-    entries = timeline.applyRows(
+    let entries = Timeline.applyRows([], Timeline.start([], job, makeClock(T0)));
+    entries = Timeline.applyRows(entries, Timeline.start(entries, dog, makeClock(T0 + 60 * MIN)));
+    entries = Timeline.applyRows(
       entries,
-      timeline.start(entries, dog, makeClock(T0 + 70 * MIN), T0 + 50 * MIN),
+      Timeline.start(entries, dog, makeClock(T0 + 70 * MIN), T0 + 50 * MIN),
     );
     expect(entries.map((e) => [e.contextId, e.startUtc, e.endUtc])).toEqual([
       [job, T0, T0 + 50 * MIN],
@@ -85,31 +86,31 @@ describe("switching", () => {
 describe("previewing a backdated start", () => {
   // Job 06:00–06:30, then Client running since 06:30; now is 07:00.
   const now = T0 + 60 * MIN;
-  let entries = timeline.applyRows([], timeline.start([], job, makeClock(T0)));
-  entries = timeline.applyRows(entries, timeline.start(entries, client, makeClock(T0 + 30 * MIN)));
+  let entries = Timeline.applyRows([], Timeline.start([], job, makeClock(T0)));
+  entries = Timeline.applyRows(entries, Timeline.start(entries, client, makeClock(T0 + 30 * MIN)));
 
-  const summary = (p: timeline.StartPreview) => ({
+  const summary = (p: Timeline.StartPreview) => ({
     cut: p.cut && [p.cut.entry.contextId, p.cut.at],
     replaced: p.replaced.map((e) => e.contextId),
   });
 
   it("names the entry it cuts short and the ones it swallows, like the start would", () => {
-    expect(summary(timeline.previewStart(entries, dog, T0 + 50 * MIN, now))).toEqual({
+    expect(summary(Timeline.previewStart(entries, dog, T0 + 50 * MIN, now))).toEqual({
       cut: [client, T0 + 50 * MIN],
       replaced: [],
     });
-    expect(summary(timeline.previewStart(entries, dog, T0 + 20 * MIN, now))).toEqual({
+    expect(summary(Timeline.previewStart(entries, dog, T0 + 20 * MIN, now))).toEqual({
       cut: [job, T0 + 20 * MIN],
       replaced: [client],
     });
   });
 
   it("leaves out the running entry when it's the one moving earlier", () => {
-    expect(summary(timeline.previewStart(entries, client, T0 + 20 * MIN, now))).toEqual({
+    expect(summary(Timeline.previewStart(entries, client, T0 + 20 * MIN, now))).toEqual({
       cut: [job, T0 + 20 * MIN],
       replaced: [],
     });
-    expect(summary(timeline.previewStart(entries, client, T0 + 45 * MIN, now))).toEqual({
+    expect(summary(Timeline.previewStart(entries, client, T0 + 45 * MIN, now))).toEqual({
       cut: null,
       replaced: [],
     });
@@ -118,9 +119,9 @@ describe("previewing a backdated start", () => {
 
 describe("stopping", () => {
   it("clamps a backdated stop to the start of the entry", () => {
-    let entries = timeline.applyRows([], timeline.start([], job, makeClock(T0)));
-    const rows = timeline.stop(entries, makeClock(T0 + 60 * MIN), T0 - 60 * MIN);
-    entries = timeline.applyRows(entries, rows);
+    let entries = Timeline.applyRows([], Timeline.start([], job, makeClock(T0)));
+    const rows = Timeline.stop(entries, makeClock(T0 + 60 * MIN), T0 - 60 * MIN);
+    entries = Timeline.applyRows(entries, rows);
     // Clamped to a zero-length entry, which is then discarded.
     expect(entries).toEqual([]);
   });
@@ -129,16 +130,16 @@ describe("stopping", () => {
 describe("editing", () => {
   it("splits a neighbour when an entry is moved into its middle", () => {
     let entries: Entry[] = [];
-    entries = timeline.applyRows(entries, timeline.start(entries, job, makeClock(T0)));
-    entries = timeline.applyRows(entries, timeline.stop(entries, makeClock(T0 + 8 * 60 * MIN)));
+    entries = Timeline.applyRows(entries, Timeline.start(entries, job, makeClock(T0)));
+    entries = Timeline.applyRows(entries, Timeline.stop(entries, makeClock(T0 + 8 * 60 * MIN)));
     const now = T0 + 9 * 60 * MIN;
-    const gapRows = timeline.fillGap(entries, dog, now - 30 * MIN, now, makeClock(now));
-    entries = timeline.applyRows(entries, gapRows);
+    const gapRows = Timeline.fillGap(entries, dog, now - 30 * MIN, now, makeClock(now));
+    entries = Timeline.applyRows(entries, gapRows);
     const walk = entries.find((e) => e.contextId === dog);
     assert(walk);
-    entries = timeline.applyRows(
+    entries = Timeline.applyRows(
       entries,
-      timeline.update(
+      Timeline.update(
         entries,
         walk.id,
         { startUtc: T0 + 3 * 60 * MIN, endUtc: T0 + 4 * 60 * MIN },
@@ -154,14 +155,14 @@ describe("editing", () => {
 
   it("clamps a filled gap to its neighbours", () => {
     let entries: Entry[] = [];
-    entries = timeline.applyRows(entries, timeline.start(entries, job, makeClock(T0)));
-    entries = timeline.applyRows(entries, timeline.stop(entries, makeClock(T0 + 60 * MIN)));
-    entries = timeline.applyRows(
+    entries = Timeline.applyRows(entries, Timeline.start(entries, job, makeClock(T0)));
+    entries = Timeline.applyRows(entries, Timeline.stop(entries, makeClock(T0 + 60 * MIN)));
+    entries = Timeline.applyRows(
       entries,
-      timeline.start(entries, client, makeClock(T0 + 120 * MIN)),
+      Timeline.start(entries, client, makeClock(T0 + 120 * MIN)),
     );
 
-    const rows = timeline.fillGap(
+    const rows = Timeline.fillGap(
       entries,
       dog,
       T0 + 30 * MIN,
@@ -178,18 +179,18 @@ describe("placing a block", () => {
   const now = T0 + 5 * 60 * MIN;
   const at = (minutes: number) => T0 + minutes * MIN;
   let entries: Entry[] = [];
-  entries = timeline.applyRows(entries, timeline.start(entries, job, makeClock(at(0))));
-  entries = timeline.applyRows(entries, timeline.start(entries, dog, makeClock(at(120))));
-  entries = timeline.applyRows(entries, timeline.stop(entries, makeClock(at(150))));
-  entries = timeline.applyRows(entries, timeline.start(entries, client, makeClock(at(180))));
+  entries = Timeline.applyRows(entries, Timeline.start(entries, job, makeClock(at(0))));
+  entries = Timeline.applyRows(entries, Timeline.start(entries, dog, makeClock(at(120))));
+  entries = Timeline.applyRows(entries, Timeline.stop(entries, makeClock(at(150))));
+  entries = Timeline.applyRows(entries, Timeline.start(entries, client, makeClock(at(180))));
   entries = entries.map((e) => (e.contextId === job ? { ...e, note: "Standup" } : e));
 
   const placed = (from: number, to: number, context: ContextId | null = dog) =>
-    timeline.applyRows(entries, timeline.place(entries, context, from, to, makeClock(now)));
+    Timeline.applyRows(entries, Timeline.place(entries, context, from, to, makeClock(now)));
 
   const spans = (list: readonly Entry[]) => list.map((e) => [e.contextId, e.startUtc, e.endUtc]);
 
-  const summary = (p: timeline.PlacePreview) => ({
+  const summary = (p: Timeline.PlacePreview) => ({
     ended: p.ended && [p.ended.entry.contextId, p.ended.at],
     started: p.started && [p.started.entry.contextId, p.started.at],
     split: p.split?.contextId ?? null,
@@ -203,7 +204,7 @@ describe("placing a block", () => {
       [client, at(90), at(200)],
       [client, at(200), null],
     ]);
-    expect(summary(timeline.previewPlace(entries, client, at(90), at(200), now))).toEqual({
+    expect(summary(Timeline.previewPlace(entries, client, at(90), at(200), now))).toEqual({
       ended: [job, at(90)],
       started: [client, at(200)],
       split: null,
@@ -222,7 +223,7 @@ describe("placing a block", () => {
       [client, at(180), null],
     ]);
     expect(after.map((e) => e.note)).toEqual(["Standup", null, "Standup", null, null]);
-    expect(summary(timeline.previewPlace(entries, dog, at(30), at(60), now))).toEqual({
+    expect(summary(Timeline.previewPlace(entries, dog, at(30), at(60), now))).toEqual({
       ended: null,
       started: null,
       split: job,
@@ -238,7 +239,7 @@ describe("placing a block", () => {
       [dog, at(120), at(150)],
       [client, at(180), null],
     ]);
-    expect(summary(timeline.previewPlace(entries, null, at(30), at(60), now))).toEqual({
+    expect(summary(Timeline.previewPlace(entries, null, at(30), at(60), now))).toEqual({
       ended: null,
       started: null,
       split: job,
@@ -254,7 +255,7 @@ describe("placing a block", () => {
       [dog, at(200), at(230)],
       [client, at(230), null],
     ]);
-    expect(summary(timeline.previewPlace(entries, dog, at(200), at(230), now)).split).toBe(client);
+    expect(summary(Timeline.previewPlace(entries, dog, at(200), at(230), now)).split).toBe(client);
     assertInvariants(after);
   });
 
@@ -264,7 +265,7 @@ describe("placing a block", () => {
       [client, at(180), at(240)],
       [dog, at(240), now],
     ]);
-    expect(summary(timeline.previewPlace(entries, dog, at(240), now + 60 * MIN, now))).toEqual({
+    expect(summary(Timeline.previewPlace(entries, dog, at(240), now + 60 * MIN, now))).toEqual({
       ended: [client, at(240)],
       started: null,
       split: null,
@@ -274,9 +275,9 @@ describe("placing a block", () => {
   });
 
   it("changes nothing for a block shorter than 30 seconds or in the future", () => {
-    expect(timeline.place(entries, dog, at(60), at(60) + 20_000, makeClock(now))).toEqual([]);
-    expect(timeline.place(entries, dog, now + MIN, now + 60 * MIN, makeClock(now))).toEqual([]);
-    expect(summary(timeline.previewPlace(entries, dog, at(60), at(60) + 20_000, now))).toEqual({
+    expect(Timeline.place(entries, dog, at(60), at(60) + 20_000, makeClock(now))).toEqual([]);
+    expect(Timeline.place(entries, dog, now + MIN, now + 60 * MIN, makeClock(now))).toEqual([]);
+    expect(summary(Timeline.previewPlace(entries, dog, at(60), at(60) + 20_000, now))).toEqual({
       ended: null,
       started: null,
       split: null,
@@ -288,12 +289,12 @@ describe("placing a block", () => {
 describe("back to previous", () => {
   it("names the last different context while something runs, else the last one", () => {
     let entries: Entry[] = [];
-    entries = timeline.applyRows(entries, timeline.start(entries, job, makeClock(T0)));
-    expect(timeline.previousContextId(entries)).toBeNull();
-    entries = timeline.applyRows(entries, timeline.start(entries, dog, makeClock(T0 + 60 * MIN)));
-    expect(timeline.previousContextId(entries)).toBe(job);
-    entries = timeline.applyRows(entries, timeline.stop(entries, makeClock(T0 + 90 * MIN)));
-    expect(timeline.previousContextId(entries)).toBe(dog);
+    entries = Timeline.applyRows(entries, Timeline.start(entries, job, makeClock(T0)));
+    expect(Timeline.previousContextId(entries)).toBeNull();
+    entries = Timeline.applyRows(entries, Timeline.start(entries, dog, makeClock(T0 + 60 * MIN)));
+    expect(Timeline.previousContextId(entries)).toBe(job);
+    entries = Timeline.applyRows(entries, Timeline.stop(entries, makeClock(T0 + 90 * MIN)));
+    expect(Timeline.previousContextId(entries)).toBe(dog);
   });
 });
 
@@ -344,20 +345,20 @@ const stepArb = fc.record({
   advance: fc.integer({ min: 0, max: 240 }).map((m) => m * MIN + 7_000),
 });
 
-function run(entries: Entry[], op: Op, clock: timeline.Clock): Entry[] {
+function run(entries: Entry[], op: Op, clock: Timeline.Clock): Entry[] {
   const pick = (i: number) => entries[i % Math.max(entries.length, 1)];
 
   switch (op.kind) {
     case "start":
-      return timeline.start(entries, op.context, clock, clock.now - op.backdate);
+      return Timeline.start(entries, op.context, clock, clock.now - op.backdate);
     case "stop":
-      return timeline.stop(entries, clock, clock.now - op.backdate);
+      return Timeline.stop(entries, clock, clock.now - op.backdate);
     case "update": {
       const e = pick(op.pick);
 
       if (!e) return [];
 
-      return timeline.update(
+      return Timeline.update(
         entries,
         e.id,
         {
@@ -370,7 +371,7 @@ function run(entries: Entry[], op: Op, clock: timeline.Clock): Entry[] {
     }
 
     case "fill":
-      return timeline.fillGap(
+      return Timeline.fillGap(
         entries,
         op.context,
         clock.now - op.offset,
@@ -378,7 +379,7 @@ function run(entries: Entry[], op: Op, clock: timeline.Clock): Entry[] {
         clock,
       );
     case "place":
-      return timeline.place(
+      return Timeline.place(
         entries,
         op.context,
         clock.now - op.offset,
@@ -388,7 +389,7 @@ function run(entries: Entry[], op: Op, clock: timeline.Clock): Entry[] {
     case "remove": {
       const e = pick(op.pick);
 
-      return e ? timeline.remove(entries, e.id, clock) : [];
+      return e ? Timeline.remove(entries, e.id, clock) : [];
     }
   }
 }
@@ -401,37 +402,37 @@ describe("a block inside an entry", () => {
   const at = (h: number, m = 0) => new Date(day).setHours(h, m, 0, 0);
 
   const entry = (start: number, end: number | null): Entry => {
-    const [started] = timeline.start([], job, makeClock(start));
+    const [started] = Timeline.start([], job, makeClock(start));
     assert(started);
 
     return { ...started, endUtc: end };
   };
 
   it("starts at lunchtime when the entry covers it, on its last day first", () => {
-    expect(timeline.blockInside(entry(at(9), at(17, 30)), at(18))).toEqual({
+    expect(Timeline.blockInside(entry(at(9), at(17, 30)), at(18))).toEqual({
       from: at(12),
       to: at(12, 30),
     });
     const yesterday = (h: number) => at(h) - 24 * 60 * MIN;
-    expect(timeline.blockInside(entry(yesterday(9), null), at(18))).toEqual({
+    expect(Timeline.blockInside(entry(yesterday(9), null), at(18))).toEqual({
       from: at(12),
       to: at(12, 30),
     });
   });
 
   it("otherwise takes the middle half hour, on 5-minute marks", () => {
-    expect(timeline.blockInside(entry(at(14, 2), at(16, 2)), at(18))).toEqual({
+    expect(Timeline.blockInside(entry(at(14, 2), at(16, 2)), at(18))).toEqual({
       from: at(14, 45),
       to: at(15, 15),
     });
   });
 
   it("takes half of a short entry, and counts a running one up to now", () => {
-    expect(timeline.blockInside(entry(at(14), at(14, 40)), at(18))).toEqual({
+    expect(Timeline.blockInside(entry(at(14), at(14, 40)), at(18))).toEqual({
       from: at(14, 10),
       to: at(14, 30),
     });
-    expect(timeline.blockInside(entry(at(15), null), at(16))).toEqual({
+    expect(Timeline.blockInside(entry(at(15), null), at(16))).toEqual({
       from: at(15, 15),
       to: at(15, 45),
     });
@@ -449,15 +450,15 @@ describe("invariants", () => {
           now += advance;
           const clock = makeClock(now);
           const rows = run(entries, op, clock);
-          const next = timeline.applyRows(entries, rows);
+          const next = Timeline.applyRows(entries, rows);
           assertInvariants(next);
 
-          const undone = timeline.applyRows(next, timeline.inverse(entries, rows, now));
+          const undone = Timeline.applyRows(next, Timeline.inverse(entries, rows, now));
           expect(contentOf(undone)).toEqual(contentOf(entries));
 
           if (op.kind === "place") {
             // The preview names exactly the existing entries the block changes.
-            const p = timeline.previewPlace(
+            const p = Timeline.previewPlace(
               entries,
               op.context,
               now - op.offset,
