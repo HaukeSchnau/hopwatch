@@ -8,14 +8,13 @@ import { router } from "expo-router";
 import {
   actions,
   type ContextId,
-  type ContextTree,
   type Entry,
   formatClock,
   formatDuration,
   MIN_ENTRY_MS,
   MINUTE,
-  previewStart,
-  type ResolvedContext,
+  Timeline,
+  type Tree,
   useEntries,
   useHopwatch,
   useTree,
@@ -40,12 +39,12 @@ const capitalized = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
  */
 export function startConsequence(
   entries: readonly Entry[],
-  tree: ContextTree,
+  tree: Tree.ContextTree,
   contextId: ContextId,
   at: number,
   now: number,
 ): { text: string; replaces: boolean } | null {
-  const { cut, replaced } = previewStart(entries, contextId, at, now);
+  const { cut, replaced } = Timeline.previewStart(entries, contextId, at, now);
   const name = (e: Entry) => tree.byId.get(e.contextId)?.name ?? menuText.something;
   const parts: string[] = [];
 
@@ -74,7 +73,11 @@ export function stopConsequence(name: string, since: number, at: number): string
  * Menu for anything that starts `context`. For the running context the same choices move
  * its start instead.
  */
-export function useStartMenu(context: ResolvedContext, now: number, running: boolean): MenuEntry[] {
+export function useStartMenu(
+  context: Tree.ResolvedContext,
+  now: number,
+  running: boolean,
+): MenuEntry[] {
   const entries = useEntries();
   const tree = useTree();
   // Only entries that end after the earliest choice can be touched; Stuff renders a menu per row.

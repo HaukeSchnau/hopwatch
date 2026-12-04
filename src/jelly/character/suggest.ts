@@ -7,14 +7,7 @@ import { type Availability, availability, generate } from "@modules/on-device-mo
 import { useEffect, useState } from "react";
 import { AppState } from "react-native";
 
-import {
-  actions,
-  type ContextId,
-  type ContextTree,
-  type Json,
-  type ResolvedContext,
-  useHopwatch,
-} from "#/core";
+import { actions, type ContextId, type Json, type Tree, useHopwatch } from "#/core";
 
 import {
   isCurrent,
@@ -89,8 +82,8 @@ export function useModelAvailable(): boolean {
 
 /** What the model hears about an existing context: its name, emoji, group and neighbours. */
 export function suggestInputFor(
-  tree: ContextTree,
-  context: ResolvedContext,
+  tree: Tree.ContextTree,
+  context: Tree.ResolvedContext,
   wantEmoji = false,
 ): SuggestInput {
   const siblingIds = context.parentId
@@ -116,7 +109,10 @@ export function suggestInputFor(
 }
 
 /** Whether a context still needs the model's picks for its current name and emoji. */
-function wantsDressUp(context: ResolvedContext, prefs: Readonly<Record<string, Json>>): boolean {
+function wantsDressUp(
+  context: Tree.ResolvedContext,
+  prefs: Readonly<Record<string, Json>>,
+): boolean {
   const stored = prefs[suggestedKey(context.id)];
 
   if (stored !== undefined && isCurrent(parseSuggestion(stored), context)) return false;
@@ -167,7 +163,7 @@ export function useDressUp(): void {
   useEffect(() => {
     if (!ready) return;
 
-    const visit = (tree: ContextTree) => {
+    const visit = (tree: Tree.ContextTree) => {
       const { prefs } = useHopwatch.getState();
 
       for (const context of tree.ordered) {

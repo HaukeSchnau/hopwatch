@@ -5,7 +5,7 @@
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 
-import type { ResolvedContext } from "#/core";
+import type { Tree } from "#/core";
 import { characterText, optionNames } from "#/i18n/character";
 
 import { Character } from "#/jelly/Character";
@@ -21,7 +21,7 @@ import { type Look, type Trait, traitKeys, traitOptions, withTraits } from "./tr
 const { traits: traitNames, moods } = characterText;
 
 export interface LookEditorProps {
-  context: ResolvedContext;
+  context: Tree.ResolvedContext;
   /** The big live preview; turn it off when the sheet already shows the jelly. */
   preview?: boolean;
 }
@@ -136,7 +136,7 @@ export function LookEditor({ context, preview = true }: LookEditorProps) {
 
 interface StripProps<K extends Trait> {
   trait: K;
-  context: ResolvedContext;
+  context: Tree.ResolvedContext;
   look: Look;
   auto: Look;
   onPick: (value: Look[K]) => void;

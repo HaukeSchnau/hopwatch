@@ -16,11 +16,10 @@ import {
   formatSignedDuration,
   MINUTE,
   MONDAY_TO_FRIDAY,
-  pathLabel,
-  type ResolvedContext,
   startLink,
   startOfDay,
   startOfWeek,
+  Tree,
   useNow,
   useSlackLink,
 } from "#/core";
@@ -113,7 +112,7 @@ function Editor(props: EditorTarget) {
               look={d.suggested ? lookFor(d.draft, d.suggested.suggestion) : undefined}
               title={d.name.trim() || s.unnamed}
               bump={d.bump}
-              subtitle={parent ? s.inside(pathLabel(parent)) : s.topLevel}
+              subtitle={parent ? s.inside(Tree.pathLabel(parent)) : s.topLevel}
               suggested={d.suggestedEmoji !== null || d.suggestedHue !== null}
             />
           )}
@@ -178,7 +177,7 @@ function Editor(props: EditorTarget) {
             { value: ROOT, label: s.topLevel },
             ...d.parents.map((p) => ({
               value: p.id,
-              label: `${p.glyph ? `${p.glyph} ` : ""}${pathLabel(p)}`,
+              label: `${p.glyph ? `${p.glyph} ` : ""}${Tree.pathLabel(p)}`,
             })),
           ]}
           value={d.parentId ?? ROOT}
@@ -312,7 +311,7 @@ function Editor(props: EditorTarget) {
   );
 }
 
-function ExistingSections({ context }: { context: ResolvedContext }) {
+function ExistingSections({ context }: { context: Tree.ResolvedContext }) {
   const t = useTheme();
   const [copied, setCopied] = useState(false);
   const link = startLink(context.id);

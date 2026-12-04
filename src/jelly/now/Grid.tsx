@@ -18,7 +18,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-import { actions, type ContextId, type ResolvedContext, useNow, usePinned } from "#/core";
+import { actions, type ContextId, type Tree, useNow, usePinned } from "#/core";
 import { menuText } from "#/i18n/menus";
 import { nowText } from "#/i18n/now";
 
@@ -70,7 +70,7 @@ function Tile({
   width,
   now,
 }: {
-  context: ResolvedContext;
+  context: Tree.ResolvedContext;
   running: boolean;
   width: number;
   now: number;

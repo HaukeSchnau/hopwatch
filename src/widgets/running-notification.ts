@@ -7,21 +7,12 @@ import { systemSurfaces, type Icon, type RunningNotification } from "@modules/sy
 import { randomUUID } from "expo-crypto";
 import { AppState, Platform } from "react-native";
 
-import {
-  findOpen,
-  formatClock,
-  type HopwatchState,
-  pathLabel,
-  previousContextId,
-  type ResolvedContext,
-  tapCommand,
-  useHopwatch,
-} from "#/core";
+import { formatClock, type HopwatchState, tapCommand, Timeline, Tree, useHopwatch } from "#/core";
 import { androidText } from "#/i18n/android";
 import { lightTheme } from "#/jelly/theme";
 
 /** A jelly's icon: its candy and emoji, or its initial when it has none. Shortcuts use it too. */
-export function jellyIcon(context: ResolvedContext): Icon {
+export function jellyIcon(context: Tree.ResolvedContext): Icon {
   const { light, fill, deep, on } = lightTheme.candy[context.hue];
 
   return { mark: context.glyph ?? context.name.slice(0, 1).toUpperCase(), light, fill, deep, on };
@@ -38,16 +29,16 @@ const backEntryId = (open: string) => {
 
 /** The notification for the running entry, or null when nothing runs. */
 function describe(state: HopwatchState): RunningNotification | null {
-  const open = findOpen(state.entries);
+  const open = Timeline.findOpen(state.entries);
   const context = open && state.tree.byId.get(open.contextId);
 
   if (!open || !context) return null;
-  const backId = previousContextId(state.entries);
+  const backId = Timeline.previousContextId(state.entries);
   const back = backId ? state.tree.byId.get(backId) : undefined;
   const text = androidText.running;
 
   return {
-    title: pathLabel(context),
+    title: Tree.pathLabel(context),
     text: text.since(formatClock(open.startUtc)),
     since: open.startUtc,
     icon: jellyIcon(context),

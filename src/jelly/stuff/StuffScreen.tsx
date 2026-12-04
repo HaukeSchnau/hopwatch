@@ -17,16 +17,7 @@ import {
 } from "react-native";
 import Swipeable, { type SwipeableMethods } from "react-native-gesture-handler/ReanimatedSwipeable";
 
-import {
-  actions,
-  formatDuration,
-  MINUTE,
-  pathLabel,
-  type ResolvedContext,
-  useNow,
-  useRunning,
-  useTree,
-} from "#/core";
+import { actions, formatDuration, MINUTE, Tree, useNow, useRunning, useTree } from "#/core";
 import { stuffText } from "#/i18n/stuff";
 
 import { Character } from "#/jelly/Character";
@@ -54,7 +45,7 @@ export function StuffScreen() {
   const q = query.trim().toLowerCase();
 
   const visible = tree.ordered.filter(
-    (c) => (showArchived || !c.hidden) && (!q || pathLabel(c).toLowerCase().includes(q)),
+    (c) => (showArchived || !c.hidden) && (!q || Tree.pathLabel(c).toLowerCase().includes(q)),
   );
 
   const live = tree.ordered.filter((c) => !c.hidden).length;
@@ -140,7 +131,7 @@ export function StuffScreen() {
 }
 
 interface RowProps {
-  context: ResolvedContext;
+  context: Tree.ResolvedContext;
   running: boolean;
   last: boolean;
   width: number;
@@ -246,7 +237,7 @@ function Row({ context, running, last, width, now, flat }: RowProps) {
       )}
     >
       <Menu
-        title={pathLabel(context)}
+        title={Tree.pathLabel(context)}
         onPress={onMenu}
         items={[
           ...(context.hidden || running
@@ -300,7 +291,7 @@ function Row({ context, running, last, width, now, flat }: RowProps) {
                 style={[text.body, { color: context.hidden ? t.c.muted : t.c.ink }]}
                 numberOfLines={1}
               >
-                {flat ? pathLabel(context) : context.name}
+                {flat ? Tree.pathLabel(context) : context.name}
               </Text>
               {meta.length > 0 && (
                 <Text
@@ -364,7 +355,7 @@ function Guides({ depth, color }: { depth: number; color: string }) {
   );
 }
 
-export function confirmDelete(context: ResolvedContext, after?: () => void) {
+export function confirmDelete(context: Tree.ResolvedContext, after?: () => void) {
   Alert.alert(stuffText.deleteTitle(context.name), stuffText.deleteMessage, [
     { text: stuffText.cancel, style: "cancel" },
     {

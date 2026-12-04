@@ -5,7 +5,7 @@
 import { router } from "expo-router";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 
-import { actions, type ResolvedContext, useNow, useRecents } from "#/core";
+import { actions, type Tree, useNow, useRecents } from "#/core";
 import { menuText } from "#/i18n/menus";
 import { nowText } from "#/i18n/now";
 
@@ -49,7 +49,7 @@ export function Recents() {
   );
 }
 
-function Bean({ context, now }: { context: ResolvedContext; now: number }) {
+function Bean({ context, now }: { context: Tree.ResolvedContext; now: number }) {
   const t = useTheme();
   const anchor = useAnchor(beanKey(context.id));
   const c = t.candy[context.hue];

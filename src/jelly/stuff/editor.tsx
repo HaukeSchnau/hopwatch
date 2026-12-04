@@ -26,10 +26,8 @@ import {
   DEFAULT_NUDGE_MINUTES,
   type Hue,
   newContextId,
-  type ResolvedContext,
-  type SlackLine,
   type SlackStatus,
-  subtreeIds,
+  Tree,
   useHopwatch,
   useTree,
 } from "#/core";
@@ -52,7 +50,7 @@ export const TARGET_CHIPS = [0, 5, 10, 20, 30, 40].map((h) => h * 60);
 export const NUDGE_CHIPS = [0, 30, 60, 120, 180];
 
 export interface EditorTarget {
-  context: ResolvedContext | null;
+  context: Tree.ResolvedContext | null;
   initialParent: ContextId | null;
   /** New jellies only: start pinned. */
   pin: boolean;
@@ -133,11 +131,11 @@ export function useJellyDraft({ context, initialParent, pin }: EditorTarget) {
     : null;
 
   /** What Slack shows while it runs, for the footer. */
-  const slackShown: SlackLine | null = slackStatus
+  const slackShown: Tree.SlackLine | null = slackStatus
     ? { text: slackStatus.text, emoji: slackStatus.emoji ?? glyph }
     : null;
 
-  const excluded = context ? subtreeIds(tree, context.id) : new Set<ContextId>();
+  const excluded = context ? Tree.subtreeIds(tree, context.id) : new Set<ContextId>();
   const parents = tree.ordered.filter((p) => !p.hidden && !excluded.has(p.id));
 
   // An existing jelly keeps its typed name and Slack status when the sheet goes away mid-edit.
@@ -352,7 +350,7 @@ function saveSlackStatus(id: ContextId, next: SlackStatus | null) {
 }
 
 /** "🐕 Walking the dog", as the editor's footer quotes a status. */
-export const slackLabel = (line: SlackLine) =>
+export const slackLabel = (line: Tree.SlackLine) =>
   line.emoji ? `${line.emoji} ${line.text}` : line.text;
 
 /** The candy header of a new jelly: the live draft, its name and where it will live. */

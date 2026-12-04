@@ -50,10 +50,9 @@ import {
   hues,
   MINUTE,
   MONDAY_TO_FRIDAY,
-  pathLabel,
-  type ResolvedContext,
   startLink,
   startOfWeek,
+  Tree,
   useNow,
   useSlackLink,
 } from "#/core";
@@ -190,7 +189,7 @@ function Editor(props: EditorTarget) {
               look={suggested ? lookFor(draft, suggested.suggestion) : undefined}
               title={name.trim() || s.unnamed}
               bump={bump}
-              subtitle={parent ? s.inside(pathLabel(parent)) : s.topLevel}
+              subtitle={parent ? s.inside(Tree.pathLabel(parent)) : s.topLevel}
               suggested={suggestedEmoji !== null || suggestedHue !== null}
             />
           )}
@@ -285,7 +284,7 @@ function Editor(props: EditorTarget) {
           <SwiftText modifiers={[tag(ROOT)]}>{s.topLevel}</SwiftText>
           {parents.map((p) => (
             <SwiftText key={p.id} modifiers={[tag(p.id)]}>
-              {`${p.glyph ? `${p.glyph} ` : ""}${pathLabel(p)}`}
+              {`${p.glyph ? `${p.glyph} ` : ""}${Tree.pathLabel(p)}`}
             </SwiftText>
           ))}
         </Picker>
@@ -453,7 +452,7 @@ function SuggestButton({
   parentId,
   onEmoji,
 }: {
-  context: ResolvedContext;
+  context: Tree.ResolvedContext;
   name: string;
   parentId: ContextId | null;
   onEmoji: (emoji: string) => void;
@@ -526,7 +525,7 @@ function Swatches({ value, onChange }: { value: Hue | null; onChange: (hue: Hue)
   );
 }
 
-function ExistingSections({ context }: { context: ResolvedContext }) {
+function ExistingSections({ context }: { context: Tree.ResolvedContext }) {
   const [copied, setCopied] = useState(false);
   const link = startLink(context.id);
 

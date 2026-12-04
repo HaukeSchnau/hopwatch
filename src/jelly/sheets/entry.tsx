@@ -9,12 +9,12 @@ import {
   actions,
   type ContextId,
   type Entry,
-  type EntryPatch,
   formatClock,
   formatDayMonth,
   formatDuration,
   formatWeekday,
-  type ResolvedContext,
+  type Timeline,
+  type Tree,
   useNow,
   usePickableContexts,
   useTree,
@@ -56,7 +56,7 @@ export function useEntryDraft(entry: Entry) {
   /** Saves what changed, with the note as typed, and closes the sheet. */
   const save = (typedNote: string) => {
     if (invalid) return buzz.warn();
-    const patch: EntryPatch = {};
+    const patch: Timeline.EntryPatch = {};
 
     if (contextId !== entry.contextId) patch.contextId = contextId;
 
@@ -106,7 +106,7 @@ export function EntryHeader({
   end,
 }: {
   width: number;
-  context: ResolvedContext;
+  context: Tree.ResolvedContext;
   start: number;
   end: number | null;
 }) {

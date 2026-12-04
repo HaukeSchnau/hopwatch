@@ -16,7 +16,7 @@ import {
 import { environment, lineLimit, pickerStyle, tag } from "@expo/ui/swift-ui/modifiers";
 import { router, useLocalSearchParams } from "expo-router";
 
-import { type Entry, pathLabel, useEntries } from "#/core";
+import { type Entry, Tree, useEntries } from "#/core";
 import { sheetsText } from "#/i18n/sheets";
 
 import { HostedRow, JellyForm } from "#/jelly/forms";
@@ -93,7 +93,7 @@ function EntryForm({ entry }: { entry: Entry }) {
         >
           {options.map((c) => (
             <SwiftText key={c.id} modifiers={[tag(c.id)]}>
-              {`${c.glyph ? `${c.glyph} ` : ""}${pathLabel(c)}`}
+              {`${c.glyph ? `${c.glyph} ` : ""}${Tree.pathLabel(c)}`}
             </SwiftText>
           ))}
         </Picker>

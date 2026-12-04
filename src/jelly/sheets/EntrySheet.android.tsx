@@ -4,7 +4,7 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 
-import { type Entry, pathLabel, useEntries } from "#/core";
+import { type Entry, Tree, useEntries } from "#/core";
 import { sheetsText } from "#/i18n/sheets";
 
 import { HostedRow, JellyForm } from "#/jelly/forms";
@@ -79,7 +79,7 @@ function EntryForm({ entry }: { entry: Entry }) {
           label={s.jelly}
           choices={options.map((c) => ({
             value: c.id,
-            label: `${c.glyph ? `${c.glyph} ` : ""}${pathLabel(c)}`,
+            label: `${c.glyph ? `${c.glyph} ` : ""}${Tree.pathLabel(c)}`,
           }))}
           value={contextId}
           onChange={setContextId}
