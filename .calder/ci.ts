@@ -29,10 +29,7 @@ const website = Project.alchemy({
 const ios = Expo.runtimeVersion("ios", { shell, setup: install });
 const android = Expo.runtimeVersion("android", { shell, setup: install });
 
-/**
- * The Mac agent, in Hauke's GUI session, where Xcode and the signing keychain work. Its store builds
- * install in the `ci` shell, whose pnpm is the one `packageManager` names.
- */
+/** The Mac agent, whose PATH has `node`, `asc` and `gplay`: the store submissions run there. */
 const mac = { platform: "aarch64-darwin" } as const;
 
 /** Exports on the tower, x86_64 Linux, where React Native's hermesc runs. */
@@ -66,9 +63,8 @@ const testflight = Expo.testflight({
   after: checks,
 }).pipe(Step.timeout("90 minutes"));
 
-/** On the Mac until the tower has an Android SDK, a JDK and gplay. */
+/** On the tower, whose default-branch jobs have the Android SDK, a JDK and gplay. */
 const play = Expo.playInternal({
-  ...mac,
   shell,
   runtime: android,
   keystore: "play-upload-keystore",
