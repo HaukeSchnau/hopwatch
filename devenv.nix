@@ -6,7 +6,12 @@
   ];
 
   # Node and pnpm for Expo/Metro, the checks and Alchemy. Native builds need a Mac (iOS) or the Android SDK.
-  packages = builtins.attrValues (import (inputs.projectSdk + "/lib/toolchain.nix") { inherit pkgs; });
+  packages = builtins.attrValues (
+    import (inputs.projectSdk + "/lib/toolchain.nix") {
+      inherit pkgs;
+      root = ./.;
+    }
+  );
 
   project = {
     enable = true;
