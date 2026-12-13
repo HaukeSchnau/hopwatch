@@ -9,17 +9,17 @@ is public at git.schnau.dev/schnau/hopwatch, mirrored to github.com/HaukeSchnau/
 nothing secret, internal or tied to one machine goes in it. `docs/architecture.md` explains
 how the app is built and released.
 
-For store, signing or Mac builder work, read Hauke's private notes and tooling first: the
-fleet repository's `docs/agent-notes/hopwatch/`, its README.md first. Account, credential and
-host details belong there.
+For store, signing or builder work, read Hauke's private notes and tooling first: the fleet
+repository's `docs/expo-apps.md`, how all of Hauke's Expo apps are set up and
+released. Account, credential and host details belong there.
 
 - `src/core`: data model, timeline domain module (the only writer of entries), store,
   hooks, reports, nudges, deep links, export and import. Tests: `pnpm test`.
 - `src/jelly`: the UI. `src/app`: expo-router routes.
 - `modules/on-device-model`: Apple Foundation Models bridge.
 - Releases run through Calder (`.calder/ci.ts`, `@calder-ci/std/Expo`) for every push to
-  `main` that passes the checks: an OTA update exported on the tower, plus TestFlight and Play
-  internal builds on the Mac builder when Expo's fingerprint of the native code changed
+  `main` that passes the checks: an OTA update exported on the tower, plus a TestFlight build on
+  the Mac builder and a Play internal build on the tower when Expo's fingerprint of the native code changed
   (`fingerprint.config.js`). Store builds don't use EAS Build; EAS only hosts the OTA updates.
   Store submission is a manual Calder run. See Releasing in `docs/architecture.md`.
 - `scripts/app-store.mjs`: pushes the App Store listing in `store/` through the `asc` CLI.

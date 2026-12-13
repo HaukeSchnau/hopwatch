@@ -162,13 +162,13 @@ it. The release steps come from Calder's `@calder-ci/std/Expo`:
   ships the same way; `ota-production` never reuses an earlier result.
 - **Native changes** change the runtime version, and the store builds are keyed by it, so
   only a push with a runtime version not built before builds again. The others reuse the
-  last build's result in Calder. On the Mac agent:
-  - iOS: `testflight` archives, uploads and waits until App Store Connect has
+  last build's result in Calder:
+  - iOS: `testflight` archives on the Mac agent, uploads and waits until App Store Connect has
     processed the build, which reaches Hauke's internal TestFlight group on its own. It
     fails before building when app.json's `version` already passed App Store review; raise
     it then.
-  - Android: `play` builds a signed AAB and releases it to the internal testing track. It
-    moves to the tower once that has an Android SDK, a JDK and `gplay`. Managed publishing is off, so that commit also sends every change queued
+  - Android: `play` builds a signed AAB on the tower and releases it to the internal testing
+    track. Managed publishing is off, so that commit also sends every change queued
     in the Play Console for review (`store/README.md`): don't leave changes queued there.
   - Both stamp a build number that `app.config.ts` reads and check that the binary embeds
     the runtime version CI computed, and `ota-production` checks that eas resolves the same

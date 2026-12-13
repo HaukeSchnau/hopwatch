@@ -24,7 +24,7 @@ pnpm expo run:android  # development build with the Android SDK
 
 Every push to `main` that passes the checks releases itself through Calder: its JavaScript
 and assets over the air to installed builds with the same native code, exported on the tower,
-and new TestFlight and Play internal testing builds from the Mac when the native code changed (Expo's fingerprint,
+and new TestFlight (from the Mac) and Play internal testing builds (from the tower) when the native code changed (Expo's fingerprint,
 `fingerprint.config.js`). It also deploys the website. See `docs/architecture.md`, Releasing.
 
 ```sh
