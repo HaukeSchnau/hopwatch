@@ -30,11 +30,17 @@
 
   tasks."hopwatch:dependencies" = {
     before = [ "devenv:enterShell" ];
-    exec = "bun install --frozen-lockfile";
+    # Bun keeps a pnpm install's node_modules/.pnpm layout and symlinks, so a checkout that pnpm installed starts over.
+    exec = ''
+      if [ -d node_modules/.pnpm ]; then rm -rf node_modules; fi
+      bun install --frozen-lockfile
+    '';
     # Bun writes no install marker, so a bin it links stands in: deleting node_modules invalidates setup.
     execIfModified = [
       "package.json"
       "bun.lock"
+      "bunfig.toml"
+      "patches/*.patch"
       "node_modules/.bin/expo"
     ];
   };
