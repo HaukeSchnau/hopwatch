@@ -1,5 +1,5 @@
 // Exports the app's jelly geometry for the website (site/jelly-data.js). Run from the repo root:
-//   pnpm exec vp test run --config scripts/site-jellies/vite.config.mts
+//   bun vp test run --config scripts/site-jellies/vite.config.mts
 // Rerun it when the characters change. It exports outlines, anchors, a width profile and
 // seeded coat spots per cast member, straight from src/jelly/character (bodies.ts, derive.ts).
 import { writeFileSync } from "node:fs";

@@ -9,15 +9,15 @@ little jelly character; the one you're on lives in the middle of today's 24-hour
 
 ## Develop
 
-`devenv shell` brings Node and pnpm.
+`devenv shell` brings Bun, and Node for Expo CLI and Metro.
 
 ```sh
-pnpm install
-pnpm test              # domain tests
-pnpm check             # format, lint and type check
-pnpm start --dev-client
-pnpm expo run:ios      # development build on a Mac with Xcode
-pnpm expo run:android  # development build with the Android SDK
+bun install
+bun run test          # domain tests
+bun run check         # format, lint and type check
+bun run start --dev-client
+bun expo run:ios      # development build on a Mac with Xcode
+bun expo run:android  # development build with the Android SDK
 ```
 
 ## Release
