@@ -64,10 +64,15 @@
     "effect": "4.2.0",
     "fast-check": "^4.10.2",
     "tsrs": "7.1.0-beta.tsrs4",
-    "vite-plus": "catalog:"
+    "vite-plus": "1.8.0"
   },
-  "engines": {
-    "node": ">=26"
+  "overrides": {
+    "vite@*": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
   },
-  "packageManager": "pnpm@12.9.0"
+  "patchedDependencies": {
+    "expo-web-browser@57.0.3": "patches/expo-web-browser@57.0.3.patch"
+  },
+  "trustedDependencies": [
+    "@shopify/react-native-skia"
+  ]
 }

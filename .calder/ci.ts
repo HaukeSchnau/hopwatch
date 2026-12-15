@@ -1,10 +1,10 @@
 import { Calder, On, Secret, Step, Task, cmd } from "@calder-ci/core";
-import { Expo, Pnpm, Project, Vp } from "@calder-ci/std";
+import { Bun, Expo, Project, Vp } from "@calder-ci/std";
 import { Schema } from "effect";
 import { flake } from "./flake.ts";
 
 const shell = flake.devShells.ci;
-const install = Pnpm.install({ shell });
+const install = Bun.install({ shell });
 /** `vp check` (format, lint and type check) and `vp test run`, which gate the OTA and the store builds. */
 const checks = Vp.tasks({ shell, setup: install });
 
@@ -31,14 +31,14 @@ const android = Expo.runtimeVersion("android", { shell, setup: install });
 
 /**
  * The Mac agent, in Hauke's GUI session, where Xcode and the signing keychain work. Its store builds
- * install in the `ci` shell, whose pnpm is the one `packageManager` names.
+ * install with Bun in the `ci` shell.
  */
 const mac = { platform: "aarch64-darwin" } as const;
 
 /** Exports on the tower, x86_64 Linux, where React Native's hermesc runs. */
 const update = Expo.exportUpdate({
   shell,
-  setup: Pnpm.install({ platform: "x86_64-linux", shell, name: "install-tower" }),
+  setup: Bun.install({ platform: "x86_64-linux", shell, name: "install-tower" }),
   after: checks,
 }).pipe(Step.timeout("30 minutes"));
 
@@ -59,6 +59,7 @@ const appStoreConnect = {
 };
 
 const testflight = Expo.testflight({
+  packageManager: "bun",
   shell,
   runtime: ios,
   appId: "6818526671",
@@ -68,6 +69,7 @@ const testflight = Expo.testflight({
 
 /** On the Mac until the tower has an Android SDK, a JDK and gplay. */
 const play = Expo.playInternal({
+  packageManager: "bun",
   ...mac,
   shell,
   runtime: android,
