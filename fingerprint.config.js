@@ -7,7 +7,8 @@ const { version } = require("./app.json").expo;
 const maskedViewManifest =
   "node_modules/@react-native-masked-view/masked-view/android/src/main/AndroidManifest.xml";
 
-let maskedViewChunks = [];
+// Expo can read the manifest twice at once, so each read, keyed by its source, buffers on its own.
+const maskedViewChunks = new WeakMap();
 
 /** @type {import('expo/fingerprint').Config} */
 module.exports = {
@@ -22,14 +23,14 @@ module.exports = {
     if (source.type !== "file" || source.filePath !== maskedViewManifest) return chunk;
 
     if (!isEndOfFile) {
-      maskedViewChunks.push(Buffer.from(chunk));
+      maskedViewChunks.set(source, [...(maskedViewChunks.get(source) ?? []), Buffer.from(chunk)]);
 
       return null;
     }
 
-    const manifest = Buffer.concat(maskedViewChunks).toString("utf8");
+    const manifest = Buffer.concat(maskedViewChunks.get(source) ?? []).toString("utf8");
 
-    maskedViewChunks = [];
+    maskedViewChunks.delete(source);
 
     return manifest.replace(
       '<manifest  xmlns:android="',
