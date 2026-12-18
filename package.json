@@ -63,8 +63,8 @@
     "eas-cli": "25.3.0",
     "effect": "4.2.0",
     "fast-check": "^4.10.2",
-    "tsrs": "7.1.0-beta.tsrs4",
-    "vite-plus": "1.8.0"
+    "tsrs": "7.1.0-rc.5",
+    "vite-plus": "1.11.0"
   },
   "overrides": {
     "vite@*": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
