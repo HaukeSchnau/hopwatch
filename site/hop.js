@@ -273,7 +273,7 @@
     function boing(el) {
       if (calm()) return;
       el.classList.remove("boing");
-      void el.offsetWidth;
+      el.getBoundingClientRect();
       el.classList.add("boing");
     }
 
@@ -949,7 +949,7 @@
 
       for (const x of bubbles) {
         x.classList.remove("boing");
-        void x.offsetWidth;
+        x.getBoundingClientRect();
         x.classList.add("boing");
       }
 
