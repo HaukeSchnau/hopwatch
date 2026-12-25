@@ -36,11 +36,9 @@ calder trigger hopwatch --inputs '{"release":"dry-run"}' # runtime versions and 
 ## Website
 
 `site/` is the website at https://hopwatch.schnau.dev, which the stores link for privacy and
-support. `alchemy.run.ts` serves it from Cloudflare. Calder deploys it on every push to `main`,
-and each pull request gets a preview at `https://pr-<number>-hopwatch.hauke-911.workers.dev`
-that closes with it. `devenv up` serves it locally with `alchemy dev` on port 3000 (workerd,
-production's headers, edits show up on reload); `project dev up` gives a checkout or workspace
-its own instance and URL.
+support. `alchemy.run.ts` serves it from Cloudflare. Calder deploys it on every push to `main`.
+`devenv up` serves it locally with `alchemy dev` on port 3000 (workerd, production's headers,
+edits show up on reload); `project dev up` gives a checkout or workspace its own instance and URL.
 
 ## License
 

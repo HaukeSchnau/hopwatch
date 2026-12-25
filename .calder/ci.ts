@@ -8,7 +8,7 @@ const install = Bun.install({ shell });
 /** `vp check` (format, lint and type check) and `vp test run`, which gate the OTA and the store builds. */
 const checks = Vp.tasks({ shell, setup: install });
 
-/** The website under site/ on Cloudflare (alchemy.run.ts): production on push, previews per pull request. */
+/** The website under site/ on Cloudflare (alchemy.run.ts), deployed on every push to main. */
 const website = Project.alchemy({
   flake,
   stack: {
@@ -18,7 +18,6 @@ const website = Project.alchemy({
     outputs: { name: "Hopwatch", schema: Schema.Struct({ url: Schema.String }) },
   },
   checks,
-  previews: { url: (_pr, outputs) => outputs.url },
 });
 
 /**
