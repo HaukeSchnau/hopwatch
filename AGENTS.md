@@ -27,8 +27,8 @@ host details belong there.
   shell (`flake.nix`). Bun installs; the real Node runs Expo CLI, Metro and the checks
   (`realNode = true`).
 - `site/`: the website at hopwatch.schnau.dev, on Cloudflare through `alchemy.run.ts`; Calder
-  deploys it on push to `main` and previews pull requests. `project dev up` serves it with
-  `alchemy dev`, one instance per checkout.
+  deploys it on push to `main`. `project dev up` serves it with `alchemy dev`, one instance per
+  checkout.
 
 ## Native code and Expo
 

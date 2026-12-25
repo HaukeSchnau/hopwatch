@@ -144,7 +144,7 @@ minute. Each look returns when to look next: the other status's end, or half an 
 
 Every push to `main` releases what it changed, once check and test pass
 (`.calder/ci.ts`); the same push deploys the website (`site/`) to Cloudflare with
-`alchemy.run.ts`, and a pull request gets a preview of it that's destroyed when it closes.
+`alchemy.run.ts`.
 Follow a run with `calder status` and `calder logs`, or at https://calder.schnau.dev/app/.
 
 The app's runtime version on each platform is Expo's fingerprint of its native code
