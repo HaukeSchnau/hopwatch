@@ -5,7 +5,7 @@ Store name "Hopwatch: Time Tracker", publisher Urbs UG on both the App Store and
 (`store/`). IDs: dev.schnau.hopwatch (iOS and Android), hopwatch://, Expo project
 @haukeschnau/hopwatch. The app was called Stint before its launch, and exports from then
 (app: 'stint') still restore. Open source under the MIT license (`LICENSE`): the repository
-is public at git.schnau.dev/schnau/hopwatch, mirrored to github.com/HaukeSchnau/hopwatch, so
+is public at tangled.schnau.dev/schnau.dev/hopwatch, mirrored to github.com/HaukeSchnau/hopwatch, so
 nothing secret, internal or tied to one machine goes in it. `docs/architecture.md` explains
 how the app is built and released.
 
